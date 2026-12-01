@@ -2265,7 +2265,7 @@ tbody td.tabular { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; 
 }
 
 .invoice-logo-block { display: flex; flex-direction: column; gap: 10px; }
-.invoice-logo { height: 40px; width: auto; object-fit: contain; }
+.invoice-logo { height: 40px; width: auto; align-self: flex-start; flex: none; }
 .invoice-logo-placeholder { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1.1rem; color: #1a1a1a; }
 .invoice-issuer-block p { margin: 0; font-size: 0.72rem; color: #333; line-height: 1.5; }
 
@@ -2338,9 +2338,8 @@ tbody td.tabular { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; 
   left: 50%;
   bottom: 18px;
   transform: translateX(-50%);
-  max-height: 52px;
-  max-width: 190px;
-  object-fit: contain;
+  height: 52px;
+  width: auto;
 }
 
 .invoice-footer {
