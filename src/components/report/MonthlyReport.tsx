@@ -155,6 +155,9 @@ export function MonthlyReport({ client, campaignRows, campaignByMonth, sales }: 
 
   const salesTarget = salesTargets.find((t) => t.month.slice(0, 7) === activeMonth) ?? null;
   const monthSales = sales.filter((s) => s.date.startsWith(activeMonth)).reduce((sum, s) => sum + s.total_sales, 0);
+  // Meta de ventas: la del mes si existe; si no, la meta mensual del cliente.
+  // Así las ventas se muestran aunque no haya una meta cargada para ese mes.
+  const salesGoal = salesTarget?.sales_goal ?? (client.monthly_goal && client.monthly_goal > 0 ? client.monthly_goal : 0);
 
   // "Qué hicimos este mes" = notas de cliente creadas en el mes activo.
   // "Plan próximo mes" = notas de tipo 'strategy' más recientes (son
@@ -250,21 +253,25 @@ export function MonthlyReport({ client, campaignRows, campaignByMonth, sales }: 
             <p className="portal-kpi-label">Costo por {primaryLabel === 'Mensajes' ? 'mensaje' : 'lead'}</p>
             <p className="portal-kpi-value">{costPerResult != null ? formatCopExact(costPerResult) : '—'}</p>
           </div>
+          {(monthSales > 0 || salesTarget) && (
+            <div className="card-glass portal-kpi-card">
+              <p className="portal-kpi-label">{salesGoal > 0 ? 'Ventas vs meta' : 'Ventas del mes'}</p>
+              <p className="portal-kpi-value">{formatCopExact(monthSales)}</p>
+              {salesGoal > 0 && (
+                <>
+                  <p className="portal-kpi-sub" style={{ marginBottom: 6 }}>meta {formatCopExact(salesGoal)}</p>
+                  <ProgressBar value={monthSales} goal={salesGoal} color={CHART.green} />
+                </>
+              )}
+            </div>
+          )}
           {salesTarget && (
-            <>
-              <div className="card-glass portal-kpi-card">
-                <p className="portal-kpi-label">Ventas vs meta</p>
-                <p className="portal-kpi-value">{formatCopExact(monthSales)}</p>
-                <p className="portal-kpi-sub" style={{ marginBottom: 6 }}>meta {formatCopExact(salesTarget.sales_goal)}</p>
-                <ProgressBar value={monthSales} goal={salesTarget.sales_goal} color={CHART.green} />
-              </div>
-              <div className="card-glass portal-kpi-card">
-                <p className="portal-kpi-label">Presupuesto vs meta</p>
-                <p className="portal-kpi-value">{formatCopExact(thisMonth.spend)}</p>
-                <p className="portal-kpi-sub" style={{ marginBottom: 6 }}>meta {formatCopExact(salesTarget.budget_goal)}</p>
-                <ProgressBar value={thisMonth.spend} goal={salesTarget.budget_goal} color={CHART.cyan} />
-              </div>
-            </>
+            <div className="card-glass portal-kpi-card">
+              <p className="portal-kpi-label">Presupuesto vs meta</p>
+              <p className="portal-kpi-value">{formatCopExact(thisMonth.spend)}</p>
+              <p className="portal-kpi-sub" style={{ marginBottom: 6 }}>meta {formatCopExact(salesTarget.budget_goal)}</p>
+              <ProgressBar value={thisMonth.spend} goal={salesTarget.budget_goal} color={CHART.cyan} />
+            </div>
           )}
         </div>
       )}
