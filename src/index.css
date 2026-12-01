@@ -2331,6 +2331,16 @@ tbody td.tabular { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; 
   padding-bottom: 6px;
   font-size: 0.66rem;
   color: #999;
+  position: relative;
+}
+.invoice-signature-img {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  max-height: 52px;
+  max-width: 190px;
+  object-fit: contain;
 }
 
 .invoice-footer {
