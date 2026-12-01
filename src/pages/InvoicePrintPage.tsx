@@ -5,6 +5,11 @@ import { getClientByIdOrSlug } from '../services/clients';
 import type { BillingInvoice, BillingIssuer, Client } from '../lib/supabase';
 import { formatCopPlain } from '../lib/utils';
 import brandLogo from '../assets/brand-logo.png';
+import firmaSamuel from '../assets/firma-samuel.png';
+import firmaJuanca from '../assets/firma-juanca.png';
+
+// Firma del emisor de la cuenta de cobro (según billing_invoices.issuer_key).
+const SIGNATURES: Record<string, string> = { samuel: firmaSamuel, juanca: firmaJuanca };
 
 // Nombre de archivo sin caracteres raros (espacios, tildes aparte ya
 // permitidas, símbolos) — mismo criterio que OrganigramaOutput.tsx.
@@ -82,19 +87,18 @@ export function InvoicePrintPage() {
     element.style.minHeight = '296mm';
 
     try {
-      const logo = element.querySelector('img');
-      if (logo) {
-        if (!logo.complete) {
+      // Esperar a que carguen TODAS las imágenes de la hoja (logo y firma).
+      for (const img of Array.from(element.querySelectorAll('img'))) {
+        if (!img.complete) {
           await new Promise<void>((resolve) => {
-            logo.addEventListener('load', () => resolve(), { once: true });
-            logo.addEventListener('error', () => resolve(), { once: true });
+            img.addEventListener('load', () => resolve(), { once: true });
+            img.addEventListener('error', () => resolve(), { once: true });
           });
         }
         try {
-          await logo.decode();
+          await img.decode();
         } catch {
-          // Si decode() falla (navegador sin soporte o imagen ya cacheada
-          // de forma rara), seguimos — el load/complete de arriba ya basta.
+          // Si decode() falla seguimos — el load/complete de arriba ya basta.
         }
       }
 
@@ -116,13 +120,16 @@ export function InvoicePrintPage() {
           scale: 2,
           useCORS: true,
           // html2canvas 1.4.1 no entiende oklch() (los tokens de la app lo usan
-          // en el fondo del body y en la barra/pie de la hoja) y aborta con
-          // "unsupported color function". En el clon que renderiza lo
-          // reemplazamos por hex equivalentes; la pantalla real no se toca.
+          // en body —fondo, color, borde y outline—, en la barra/pie de la hoja
+          // y en el borde de los <th>) y aborta con "unsupported color
+          // function". En el clon que renderiza lo reemplazamos por hex
+          // equivalentes; la pantalla real no se toca.
           onclone: (clonedDoc: Document) => {
             const style = clonedDoc.createElement('style');
             style.textContent =
-              'html, body { background: #ffffff !important; }' +
+              'html, body { background: #ffffff !important; color: #1a1a1a !important;' +
+              ' border-color: #cccccc !important; outline-color: #cccccc !important; }' +
+              ' .invoice-items-table th { border-color: #555555 !important; }' +
               ' .invoice-sheet { box-shadow: none !important; }' +
               ' .invoice-sheet-topbar, .invoice-footer { background: #0b1220 !important; }';
             clonedDoc.head.appendChild(style);
@@ -254,6 +261,9 @@ export function InvoicePrintPage() {
         </div>
 
         <div className="invoice-signature-box">
+          {SIGNATURES[invoice.issuer_key] && (
+            <img src={SIGNATURES[invoice.issuer_key]} alt="Firma" className="invoice-signature-img" />
+          )}
           <span>Firma</span>
         </div>
 
