@@ -24,6 +24,7 @@ import {
   Share2,
   Receipt,
   FileBarChart,
+  LayoutGrid,
 } from 'lucide-react';
 import { useAlerts } from '../hooks/useAlerts';
 import { useAuth } from '../hooks/useAuth';
@@ -43,6 +44,7 @@ type NavItem = {
 const INTERNAL_NAV: NavItem[] = [
   { to: '/', icon: LayoutDashboard, label: 'Dashboard' },
   { to: '/clients', icon: Users, label: 'Clientes' },
+  { to: '/espacio', icon: LayoutGrid, label: 'Espacio de trabajo' },
   // { to: '/calendar', icon: Calendar, label: 'Calendario' },
   { to: '/sales', icon: TrendingUp, label: 'Ventas' },
   { to: '/portal-cliente', icon: Share2, label: 'Portal Cliente' },

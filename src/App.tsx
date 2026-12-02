@@ -16,6 +16,8 @@ import { LoginPage } from './pages/LoginPage';
 // import { AlertsPage } from './pages/AlertsPage';
 import { ClientDetailPage } from './pages/ClientDetailPage';
 import { ClientsPage } from './pages/ClientsPage';
+import { WorkspacePage } from './pages/WorkspacePage';
+import { WorkspaceClientPage } from './pages/WorkspaceClientPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { MetricsPage } from './pages/MetricsPage';
 import { SalesPage } from './pages/SalesPage';
@@ -115,6 +117,8 @@ function AppContent() {
       <Route path="/sales" element={<RequireSignedIn><SalesPage /></RequireSignedIn>} />
       <Route path="/strategies" element={<RequireSignedIn><StrategiesPage /></RequireSignedIn>} />
       {/* <Route path="/calendar" element={<RequireInternal><CalendarPage /></RequireInternal>} /> */}
+      <Route path="/espacio" element={<RequireInternal><WorkspacePage /></RequireInternal>} />
+      <Route path="/espacio/:clientId" element={<RequireInternal><WorkspaceClientPage /></RequireInternal>} />
       <Route path="/portal-cliente" element={<RequireInternal><PortalClientAdminPage /></RequireInternal>} />
       <Route path="/admin/facturacion" element={<RequireAgencyAdmin><FacturacionPage /></RequireAgencyAdmin>} />
       <Route path="/admin/emisores" element={<RequireAgencyAdmin><BillingIssuersPage /></RequireAgencyAdmin>} />
@@ -290,19 +294,19 @@ const SETTINGS_ITEM: CSSProperties = {
   justifyContent: 'space-between',
   alignItems: 'center',
   padding: '10px 0',
-  borderBottom: '1px solid rgba(255,255,255,0.05)',
+  borderBottom: '1px solid var(--border)',
   gap: 12,
 };
 
 const SETTINGS_LABEL: CSSProperties = {
   fontSize: '0.74rem',
-  color: 'hsl(215,15%,48%)',
+  color: 'var(--fg-muted)',
   flexShrink: 0,
 };
 
 const SETTINGS_VALUE: CSSProperties = {
   fontSize: '0.8rem',
-  color: 'hsl(215,15%,82%)',
+  color: 'var(--fg-2)',
   textAlign: 'right' as const,
   fontFamily: 'JetBrains Mono, monospace',
 };
@@ -311,9 +315,9 @@ function StatusBadge({ ok, label }: { ok: boolean; label: string }) {
   return (
     <span style={{
       padding: '2px 9px', borderRadius: 20, fontSize: '0.66rem', fontWeight: 700,
-      background: ok ? 'hsl(145 100% 45% / 0.12)' : 'hsl(215 15% 38% / 0.15)',
-      color: ok ? 'hsl(145,100%,55%)' : 'hsl(215,15%,52%)',
-      border: `1px solid ${ok ? 'hsl(145 100% 45% / 0.2)' : 'rgba(255,255,255,0.07)'}`,
+      background: ok ? 'var(--success-dim)' : 'var(--surface-2)',
+      color: ok ? 'var(--success)' : 'var(--fg-muted)',
+      border: `1px solid ${ok ? 'var(--success)' : 'var(--border)'}`,
     }}>
       {ok ? '● ' : '○ '}{label}
     </span>
@@ -349,9 +353,9 @@ function SettingsPage() {
       <div className="settings-grid">
         {/* ── Card 1: Cuenta ── */}
         <section style={{
-          background: 'rgba(255,255,255,0.03)',
+          background: 'var(--surface)',
           backdropFilter: 'blur(12px)',
-          border: '1px solid rgba(255,255,255,0.08)',
+          border: '1px solid var(--border)',
           borderRadius: 12,
           padding: '20px 22px',
         }}>
@@ -359,16 +363,16 @@ function SettingsPage() {
           <div style={{ display: 'flex', gap: 14, alignItems: 'center', marginBottom: 20 }}>
             <div style={{
               width: 46, height: 46, borderRadius: '50%',
-              background: 'hsl(180 100% 50% / 0.15)',
-              border: '2px solid hsl(180 100% 50% / 0.3)',
+              background: 'var(--cyan-dim)',
+              border: '2px solid var(--cyan-border)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: '1.1rem', fontWeight: 700, color: 'hsl(180,100%,60%)',
+              fontSize: '1.1rem', fontWeight: 700, color: 'var(--cyan-glow)',
               flexShrink: 0,
             }}>
               {initial}
             </div>
             <div style={{ minWidth: 0 }}>
-              <div style={{ fontSize: '0.9rem', fontWeight: 600, color: 'hsl(215,15%,88%)', marginBottom: 3, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <div style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--fg)', marginBottom: 3, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {displayName ?? 'Sesión local'}
               </div>
               <StatusBadge ok label={roleLabel(role)} />
@@ -384,7 +388,7 @@ function SettingsPage() {
             </div>
             <div style={SETTINGS_ITEM}>
               <span style={SETTINGS_LABEL}>Membresías activas</span>
-              <span style={{ ...SETTINGS_VALUE, color: activeMemberships.length > 0 ? 'hsl(145,100%,55%)' : 'hsl(215,15%,48%)' }}>
+              <span style={{ ...SETTINGS_VALUE, color: activeMemberships.length > 0 ? 'var(--success)' : 'var(--fg-muted)' }}>
                 {activeMemberships.length}
               </span>
             </div>
@@ -397,13 +401,13 @@ function SettingsPage() {
 
         {/* ── Card 2: Sistema ── */}
         <section style={{
-          background: 'rgba(255,255,255,0.03)',
+          background: 'var(--surface)',
           backdropFilter: 'blur(12px)',
-          border: '1px solid rgba(255,255,255,0.08)',
+          border: '1px solid var(--border)',
           borderRadius: 12,
           padding: '20px 22px',
         }}>
-          <p className="number-label" style={{ fontSize: '0.6rem', marginBottom: 16, color: 'hsl(180,100%,50%)', letterSpacing: '0.12em' }}>
+          <p className="number-label" style={{ fontSize: '0.6rem', marginBottom: 16, color: 'var(--cyan)', letterSpacing: '0.12em' }}>
             SISTEMA
           </p>
 
@@ -415,7 +419,7 @@ function SettingsPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
             <div style={SETTINGS_ITEM}>
               <span style={SETTINGS_LABEL}>Meta Ads</span>
-              <span style={{ ...SETTINGS_VALUE, color: 'hsl(180,100%,55%)' }}>Sync diario</span>
+              <span style={{ ...SETTINGS_VALUE, color: 'var(--cyan)' }}>Sync diario</span>
             </div>
             <div style={SETTINGS_ITEM}>
               <span style={SETTINGS_LABEL}>Ventas</span>
@@ -429,7 +433,7 @@ function SettingsPage() {
             </div>
             <div style={{ ...SETTINGS_ITEM, borderBottom: 'none' }}>
               <span style={SETTINGS_LABEL}>Versión</span>
-              <span style={{ ...SETTINGS_VALUE, color: 'hsl(215,15%,42%)', fontSize: '0.7rem' }}>
+              <span style={{ ...SETTINGS_VALUE, color: 'var(--fg-muted)', fontSize: '0.7rem' }}>
                 Growth Strategy
               </span>
             </div>
