@@ -12,9 +12,10 @@ function fmtCompact(v: number): string {
 interface ProgressBarProps {
   current: number;
   target:  number;
+  label?:  string;
 }
 
-export function ProgressBar({ current, target }: ProgressBarProps) {
+export function ProgressBar({ current, target, label = 'Meta mensual' }: ProgressBarProps) {
   const raw     = target > 0 ? (current / target) * 100 : 0;
   const pct     = Math.min(Math.round(raw), 120);
   const barPct  = Math.min(pct, 100);
@@ -33,7 +34,7 @@ export function ProgressBar({ current, target }: ProgressBarProps) {
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
         <span style={{ fontSize: '0.52rem', color: 'var(--color-text-muted)', fontFamily: 'JetBrains Mono, monospace', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-          Meta mensual
+          {label}
         </span>
         <span style={{ fontSize: '0.78rem', fontWeight: 700, fontFamily: 'JetBrains Mono, monospace', color, fontVariantNumeric: 'tabular-nums' }}>
           {pct}%

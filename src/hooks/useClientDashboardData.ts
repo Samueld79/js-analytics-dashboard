@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import type { Client, DailySale, AdCampaignMetric } from '../lib/supabase';
+import type { Client, DailySale, AdCampaignMetric, MonthlySalesTarget } from '../lib/supabase';
 import {
   aggregateCampaignMetricsByCampaign,
   aggregateCampaignMetricsByObjective,
@@ -23,14 +23,24 @@ interface UseClientDashboardDataInput {
   visibleClients: Client[];
   scopedSales:    DailySale[];
   campaignRows:   AdCampaignMetric[];
+  /** Mes a mostrar (YYYY-MM) o 'all' para el año completo. Por defecto, el mes actual. */
+  period?:        string;
+  /** Metas por mes (monthly_sales_targets); si no hay, se usa clients.monthly_goal. */
+  targets?:       MonthlySalesTarget[];
 }
 
 export function useClientDashboardData({
   visibleClients,
   scopedSales,
   campaignRows,
+  period,
+  targets,
 }: UseClientDashboardDataInput): ClientCardData[] {
-  const currentMonthKey = getCurrentMonthKey();
+  const realMonthKey    = getCurrentMonthKey();
+  const isAll           = period === 'all';
+  // Mes que se está mirando: el seleccionado en el dashboard (o el actual).
+  const currentMonthKey = isAll || !period ? realMonthKey : period;
+  const isCurrentMonth  = !isAll && currentMonthKey === realMonthKey;
   const todayStr        = getTodayStr();
   const weekStart       = getWeekStart();
 
@@ -50,6 +60,26 @@ export function useClientDashboardData({
     const prevWeekEnd   = (() => { const d = new Date(weekStart); d.setDate(d.getDate() - 1); return d.toISOString().slice(0, 10); })();
     const prevWeekStart = (() => { const d = new Date(weekStart); d.setDate(d.getDate() - 7); return d.toISOString().slice(0, 10); })();
 
+    const inPeriod = (date: string) => (isAll ? date.startsWith(String(y)) : date.startsWith(currentMonthKey));
+
+    // Meta del periodo: la del mes (monthly_sales_targets) si existe; si no, la
+    // meta mensual general del cliente. En 'año completo' se suman los meses del año.
+    const targetByClientMonth = new Map<string, number>();
+    (targets ?? []).forEach((t) => {
+      if (t.sales_goal > 0) targetByClientMonth.set(`${t.client_id}|${t.month.slice(0, 7)}`, Number(t.sales_goal));
+    });
+    function goalFor(c: Client): number {
+      const base = c.monthly_goal && c.monthly_goal > 0 ? c.monthly_goal : 0;
+      if (!isAll) return targetByClientMonth.get(`${c.id}|${currentMonthKey}`) ?? base;
+      const lastMonth = String(y) === realMonthKey.slice(0, 4) ? Number(realMonthKey.slice(5)) : 12;
+      let total = 0;
+      for (let mo = 1; mo <= lastMonth; mo++) {
+        const key = `${y}-${String(mo).padStart(2, '0')}`;
+        total += targetByClientMonth.get(`${c.id}|${key}`) ?? base;
+      }
+      return total;
+    }
+
     // ── Per-client sales aggregation ─────────────────────────────────────────
     const monthSalesMap    = new Map<string, number>();
     const weekSalesMap     = new Map<string, number>();
@@ -57,7 +87,7 @@ export function useClientDashboardData({
     const prevWeekSalesMap = new Map<string, number>();
 
     scopedSales.forEach((s) => {
-      if (s.date.startsWith(currentMonthKey))
+      if (inPeriod(s.date))
         monthSalesMap.set(s.client_id, (monthSalesMap.get(s.client_id) ?? 0) + s.total_sales);
       if (s.date >= weekStart && s.date <= todayStr)
         weekSalesMap.set(s.client_id, (weekSalesMap.get(s.client_id) ?? 0) + s.total_sales);
@@ -75,7 +105,7 @@ export function useClientDashboardData({
     const prevRowsByClient = new Map<string, AdCampaignMetric[]>();
 
     campaignRows.forEach((r) => {
-      if (r.date.startsWith(currentMonthKey)) {
+      if (inPeriod(r.date)) {
         const prev = monthCampMap.get(r.client_id) ?? { impressions: 0, clicks: 0, spend: 0 };
         monthCampMap.set(r.client_id, {
           impressions: prev.impressions + (r.impressions ?? 0),
@@ -140,18 +170,24 @@ export function useClientDashboardData({
 
         const adSparkline = spendSparkline(c.id);
 
+        // Meta del periodo seleccionado (mes elegido, o suma del año)
+        const periodGoal = goalFor(c);
+
         // Badge
         const hasData = monthlySales > 0 || monthSpend > 0;
         let badge: BadgeStatus;
         if (!hasData) badge = 'inactivo';
-        else if (c.monthly_goal && c.monthly_goal > 0) {
-          const pct = monthlySales / c.monthly_goal;
+        else if (periodGoal > 0) {
+          const pct = monthlySales / periodGoal;
           badge = pct >= 0.8 ? 'objetivo' : pct >= 0.5 ? 'riesgo' : 'accion';
         } else badge = 'objetivo';
 
         return {
           client: c,
           badge,
+          periodGoal: periodGoal > 0 ? periodGoal : null,
+          isCurrentPeriod: isCurrentMonth,
+          isAllYear: isAll,
           monthlySales,
           daySales,
           weekSales,
@@ -169,5 +205,5 @@ export function useClientDashboardData({
         };
       })
       .sort((a, b) => b.monthlySales - a.monthlySales);
-  }, [visibleClients, scopedSales, campaignRows, currentMonthKey, todayStr, weekStart]);
+  }, [visibleClients, scopedSales, campaignRows, currentMonthKey, todayStr, weekStart, isAll, isCurrentMonth, realMonthKey, targets]);
 }

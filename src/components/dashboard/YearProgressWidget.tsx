@@ -21,7 +21,7 @@ export function YearProgressWidget() {
 
       {/* ── Ring ── */}
       <div className="ypw-ring-col">
-        <svg viewBox="0 0 180 180" width={180} height={180}>
+        <svg viewBox="0 0 180 180" width={104} height={104}>
           <circle className="ypw-ring-bg" cx={RING_CENTER} cy={RING_CENTER} r={RING_RADIUS} />
           <circle
             className="ypw-ring-progress"

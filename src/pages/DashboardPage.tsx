@@ -41,6 +41,7 @@ import { SparklineChart } from '../components/dashboard/SparklineChart';
 import { YearProgressWidget } from '../components/dashboard/YearProgressWidget';
 import { HiddenClientsMenu } from '../components/dashboard/HiddenClientsMenu';
 import { useClientDashboardData } from '../hooks/useClientDashboardData';
+import { useMonthlySalesTargets } from '../hooks/useMonthlySalesTargets';
 import {
   formatCop,
   // isAlertSnoozed, // only used by the disabled Alertas widgets below
@@ -110,6 +111,7 @@ export function DashboardPage() {
   const { metrics: rawAdMetrics, loading: metricsLoading } = useAdMetrics(scopedClientId, 180);
   const { sales, loading: salesLoading } = useDailySales({ clientId: scopedClientId, days: scopedClientId === undefined ? 200 : 365 });
   const { rows: campaignRows, byMonth: campaignByMonth } = useCampaignSummary(scopedClientId);
+  const { targets: salesTargets } = useMonthlySalesTargets(scopedClientId);
 
   // ── Period selector ───────────────────────────────────────────────────────────
   const [selectedPeriod, setSelectedPeriod] = useState<string | 'all' | null>(null);
@@ -184,15 +186,6 @@ export function DashboardPage() {
   const todayStr = getTodayStr();
   const pendingTasks = scopedTasks.filter((t) => t.status === 'pending').length;
 
-  const monthSalesByClient = useMemo(() => {
-    const map = new Map<string, number>();
-    scopedSales.forEach((s) => {
-      if (s.date.startsWith(currentMonthKey)) map.set(s.client_id, (map.get(s.client_id) ?? 0) + s.total_sales);
-    });
-    return map;
-  }, [scopedSales, currentMonthKey]);
-
-
   // ── NEW: current month campaign stats per client (impressions, clicks, spend) ─
   const monthCampaignByClient = useMemo(() => {
     type Acc = { impressions: number; clicks: number; spend: number };
@@ -208,19 +201,6 @@ export function DashboardPage() {
     });
     return map;
   }, [campaignRows, currentMonthKey]);
-
-  // ── NEW: goal stats (en objetivo ≥80%, en riesgo <50%) ───────────────────────
-  const goalStats = useMemo(() => {
-    let onTarget = 0, atRisk = 0;
-    visibleClients.forEach((c) => {
-      if (c.status !== 'active' || !c.monthly_goal || c.monthly_goal <= 0) return;
-      const s = monthSalesByClient.get(c.id) ?? 0;
-      const pct = s / c.monthly_goal;
-      if (pct >= 0.8) onTarget++;
-      else if (pct < 0.5) atRisk++;
-    });
-    return { onTarget, atRisk };
-  }, [visibleClients, monthSalesByClient]);
 
   // ── Monthly chart data (last 6 months) ───────────────────────────────────────
   const monthlyChartData = useMemo(() => {
@@ -258,8 +238,27 @@ export function DashboardPage() {
   }, [campaignRows, todayStr, weekStart, visibleClients, monthCampaignByClient]);
 
   // ── Client card data (computed by hook) ──────────────────────────────────────
-  const clientCards = useClientDashboardData({ visibleClients, scopedSales, campaignRows });
+  // Las tarjetas siguen el mes elegido en el selector de arriba (o el año completo).
+  const clientCards = useClientDashboardData({
+    visibleClients,
+    scopedSales,
+    campaignRows,
+    period: activePeriod,
+    targets: salesTargets,
+  });
   const visibleClientCards = useMemo(() => clientCards.filter((cd) => !cd.client.dashboard_hidden), [clientCards]);
+
+  // ── Goal stats del periodo elegido (en objetivo ≥80%, en riesgo <50%) ───────
+  const goalStats = useMemo(() => {
+    let onTarget = 0, atRisk = 0;
+    clientCards.forEach((cd) => {
+      if (cd.client.status !== 'active' || !cd.periodGoal) return;
+      const pct = cd.monthlySales / cd.periodGoal;
+      if (pct >= 0.8) onTarget++;
+      else if (pct < 0.5) atRisk++;
+    });
+    return { onTarget, atRisk };
+  }, [clientCards]);
   const hiddenClients = useMemo(() => visibleClients.filter((c) => c.dashboard_hidden), [visibleClients]);
 
   // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -379,8 +378,8 @@ export function DashboardPage() {
 
       {/* ── Secondary KPIs ── */}
       <motion.div {...fadeUp(0.18)} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12, padding: '0 24px' }}>
-        <div style={{ padding: '14px 18px', borderRadius: 10, display: 'flex', alignItems: 'center', gap: 14, background: 'var(--surface)', border: '1px solid var(--border)' }}>
-          <div style={{ width: 36, height: 36, borderRadius: 8, background: 'var(--success-dim)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+        <div style={{ padding: '8px 14px', borderRadius: 10, display: 'flex', alignItems: 'center', gap: 10, background: 'var(--surface)', border: '1px solid var(--border)' }}>
+          <div style={{ width: 28, height: 28, borderRadius: 8, background: 'var(--success-dim)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
             <CheckCircle size={17} style={{ color: 'var(--success)' }} />
           </div>
           <div>
@@ -388,13 +387,13 @@ export function DashboardPage() {
               Clientes en objetivo
             </p>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
-              <span style={{ fontFamily: 'JetBrains Mono', fontSize: '1.5rem', fontWeight: 700, color: 'var(--success)', letterSpacing: '-0.02em', lineHeight: 1 }}>{goalStats.onTarget}</span>
+              <span style={{ fontFamily: 'JetBrains Mono', fontSize: '1.15rem', fontWeight: 700, color: 'var(--success)', letterSpacing: '-0.02em', lineHeight: 1 }}>{goalStats.onTarget}</span>
               <span style={{ fontSize: '0.63rem', color: 'var(--fg-muted)', fontFamily: 'JetBrains Mono' }}>≥ 80% de meta</span>
             </div>
           </div>
         </div>
-        <div style={{ padding: '14px 18px', borderRadius: 10, display: 'flex', alignItems: 'center', gap: 14, background: 'var(--surface)', border: '1px solid var(--border)' }}>
-          <div style={{ width: 36, height: 36, borderRadius: 8, background: 'var(--danger-dim)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+        <div style={{ padding: '8px 14px', borderRadius: 10, display: 'flex', alignItems: 'center', gap: 10, background: 'var(--surface)', border: '1px solid var(--border)' }}>
+          <div style={{ width: 28, height: 28, borderRadius: 8, background: 'var(--danger-dim)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
             <AlertCircle size={17} style={{ color: 'var(--danger)' }} />
           </div>
           <div>
@@ -402,7 +401,7 @@ export function DashboardPage() {
               Clientes en riesgo
             </p>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 6 }}>
-              <span style={{ fontFamily: 'JetBrains Mono', fontSize: '1.5rem', fontWeight: 700, color: 'var(--danger)', letterSpacing: '-0.02em', lineHeight: 1 }}>{goalStats.atRisk}</span>
+              <span style={{ fontFamily: 'JetBrains Mono', fontSize: '1.15rem', fontWeight: 700, color: 'var(--danger)', letterSpacing: '-0.02em', lineHeight: 1 }}>{goalStats.atRisk}</span>
               <span style={{ fontSize: '0.63rem', color: 'var(--fg-muted)', fontFamily: 'JetBrains Mono' }}>{'< 50% de meta'}</span>
             </div>
           </div>
@@ -413,7 +412,7 @@ export function DashboardPage() {
       <motion.div {...fadeUp(0.24)} style={{ display: 'grid', gridTemplateColumns: '60% 40%', gap: 16, padding: '0 24px' }}>
 
         {/* AreaChart — ventas mensuales */}
-        <div style={{ padding: '20px 22px', borderRadius: 16, background: 'var(--surface)', border: '1px solid var(--border)' }}>
+        <div style={{ padding: '12px 16px', borderRadius: 14, background: 'var(--surface)', border: '1px solid var(--border)' }}>
           {(() => {
             const cur = monthlyChartData[monthlyChartData.length - 1]?.sales ?? 0;
             const prev = monthlyChartData[monthlyChartData.length - 2]?.sales ?? 0;
@@ -424,7 +423,7 @@ export function DashboardPage() {
                   <div>
                     <p style={{ margin: '0 0 6px', fontSize: '0.56rem', fontFamily: 'JetBrains Mono', letterSpacing: '0.12em', color: 'var(--text-muted)', textTransform: 'uppercase' }}>VENTAS TOTALES</p>
                     <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}>
-                      <span style={{ fontSize: '1.7rem', fontWeight: 700, color: 'var(--color-text-primary)', fontFamily: 'JetBrains Mono', letterSpacing: '-0.03em', lineHeight: 1 }}>
+                      <span style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--color-text-primary)', fontFamily: 'JetBrains Mono', letterSpacing: '-0.03em', lineHeight: 1 }}>
                         {cur > 0 ? formatCop(cur) : '—'}
                       </span>
                       {delta !== null && (
@@ -439,11 +438,11 @@ export function DashboardPage() {
                     <span style={{ fontSize: '0.56rem', fontFamily: 'JetBrains Mono', color: 'var(--fg-muted)' }}>Ventas</span>
                   </div>
                 </div>
-                <p style={{ margin: '4px 0 14px', fontSize: '0.6rem', color: 'var(--color-text-muted)', fontFamily: 'JetBrains Mono' }}>vs mes anterior · Últimos 6 meses</p>
+                <p style={{ margin: '2px 0 6px', fontSize: '0.56rem', color: 'var(--color-text-muted)', fontFamily: 'JetBrains Mono' }}>vs mes anterior · Últimos 6 meses</p>
               </>
             );
           })()}
-          <ResponsiveContainer width="100%" height={200}>
+          <ResponsiveContainer width="100%" height={120}>
             <AreaChart data={monthlyChartData} margin={{ top: 4, right: 4, left: 0, bottom: 0 }}>
               <defs>
                 <linearGradient id="salesAreaGrad" x1="0" y1="0" x2="0" y2="1">
@@ -461,7 +460,7 @@ export function DashboardPage() {
         </div>
 
         {/* AreaChart — inversión mensual */}
-        <div style={{ padding: '20px 22px', borderRadius: 16, background: 'var(--surface)', border: '1px solid var(--border)' }}>
+        <div style={{ padding: '12px 16px', borderRadius: 14, background: 'var(--surface)', border: '1px solid var(--border)' }}>
           {(() => {
             const cur = monthlyChartData[monthlyChartData.length - 1]?.spend ?? 0;
             const prev = monthlyChartData[monthlyChartData.length - 2]?.spend ?? 0;
@@ -472,7 +471,7 @@ export function DashboardPage() {
                   <div>
                     <p style={{ margin: '0 0 6px', fontSize: '0.56rem', fontFamily: 'JetBrains Mono', letterSpacing: '0.12em', color: 'var(--text-muted)', textTransform: 'uppercase' }}>INVERSIÓN EN ADS</p>
                     <div style={{ display: 'flex', alignItems: 'baseline', gap: 10 }}>
-                      <span style={{ fontSize: '1.7rem', fontWeight: 700, color: 'var(--color-text-primary)', fontFamily: 'JetBrains Mono', letterSpacing: '-0.03em', lineHeight: 1 }}>
+                      <span style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--color-text-primary)', fontFamily: 'JetBrains Mono', letterSpacing: '-0.03em', lineHeight: 1 }}>
                         {cur > 0 ? formatCop(cur) : '—'}
                       </span>
                       {delta !== null && (
@@ -487,11 +486,11 @@ export function DashboardPage() {
                     <span style={{ fontSize: '0.56rem', fontFamily: 'JetBrains Mono', color: 'var(--fg-muted)' }}>Spend</span>
                   </div>
                 </div>
-                <p style={{ margin: '4px 0 14px', fontSize: '0.6rem', color: 'var(--color-text-muted)', fontFamily: 'JetBrains Mono' }}>vs mes anterior · Últimos 6 meses</p>
+                <p style={{ margin: '2px 0 6px', fontSize: '0.56rem', color: 'var(--color-text-muted)', fontFamily: 'JetBrains Mono' }}>vs mes anterior · Últimos 6 meses</p>
               </>
             );
           })()}
-          <ResponsiveContainer width="100%" height={200}>
+          <ResponsiveContainer width="100%" height={120}>
             <AreaChart data={monthlyChartData} margin={{ top: 4, right: 4, left: 0, bottom: 0 }}>
               <defs>
                 <linearGradient id="spendAreaGrad" x1="0" y1="0" x2="0" y2="1">
@@ -555,7 +554,7 @@ export function DashboardPage() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <Users size={13} style={{ color: 'var(--color-text-muted)' }} />
             <span style={{ fontSize: '0.6rem', fontFamily: 'JetBrains Mono', letterSpacing: '0.1em', color: 'var(--color-text-muted)', textTransform: 'uppercase', fontWeight: 700 }}>
-              Clientes · {getMonthLabel(currentMonthKey)}
+              Clientes · {activePeriodLabel}
             </span>
           </div>
           <span style={{ fontSize: '0.6rem', fontFamily: 'JetBrains Mono', color: 'var(--color-text-muted)' }}>{visibleClientCards.length} clientes</span>
