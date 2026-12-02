@@ -29,7 +29,7 @@ import {
   inferObjectiveFromName,
   sumCampaignMonthAggregates,
 } from '../services/adCampaignMetrics';
-import { formatCop, formatNumber } from '../lib/utils';
+import { formatCop, formatNumber, withAlpha } from '../lib/utils';
 import { getMonthKey, getMonthLabel } from '../utils/monthLabel';
 import { CHART, TOOLTIP_STYLE } from '../lib/chartColors';
 import { RangeSelector } from '../components/RangeSelector';
@@ -130,7 +130,7 @@ const SpendBarChart = memo(function SpendBarChart({
             formatter={(v: unknown) => [formatCop(v as number), 'Inversión']}
             labelFormatter={(l: unknown) => shortMonthLabel(String(l))}
             contentStyle={TOOLTIP_STYLE}
-            cursor={{ fill: 'rgba(255,255,255,0.04)' }}
+            cursor={{ fill: 'color-mix(in srgb, var(--fg) 4%, transparent)' }}
           />
           <Bar dataKey="spend" fill="url(#barSpendGrad)" radius={[4, 4, 0, 0]} animationDuration={700} animationEasing="ease-out">
             <LabelList
@@ -195,7 +195,7 @@ const ConvCpmChart = memo(function ConvCpmChart({
               String(name),
             ]}
             labelFormatter={(l: unknown) => shortMonthLabel(String(l))}
-            cursor={{ fill: 'rgba(255,255,255,0.04)' }}
+            cursor={{ fill: 'color-mix(in srgb, var(--fg) 4%, transparent)' }}
           />
           <Bar yAxisId="msgs" dataKey="messages" name="Mensajes" fill={CHART.violet} fillOpacity={0.6} radius={[4, 4, 0, 0]} animationDuration={700} />
           <Area
@@ -264,7 +264,7 @@ const Top5ClientChart = memo(function Top5ClientChart({
           <Tooltip
             contentStyle={TOOLTIP_STYLE}
             formatter={(v: unknown) => [formatCop(v as number), 'Inversión']}
-            cursor={{ fill: 'rgba(255,255,255,0.04)' }}
+            cursor={{ fill: 'color-mix(in srgb, var(--fg) 4%, transparent)' }}
           />
           <Bar dataKey="spend" fill="url(#top5ClientGrad)" radius={[0, 4, 4, 0]} animationDuration={900} animationBegin={100} animationEasing="ease-out">
             <LabelList
@@ -441,13 +441,13 @@ export function MetricsPage() {
     for (const [clientId, kpi] of campaignByClient.entries()) {
       const name = clients.find((c) => c.id === clientId)?.name ?? clientId.slice(0, 8);
       if (kpi.spend === 0) {
-        result.push({ emoji: '⚪', color: 'hsl(215,15%,48%)', msg: `Sin datos este mes para ${name}` });
+        result.push({ emoji: '⚪', color: 'var(--fg-muted)', msg: `Sin datos este mes para ${name}` });
         continue;
       }
       if (kpi.frequency > 3.0)
-        result.push({ emoji: '🔴', color: 'hsl(0,84%,60%)', msg: `Frecuencia alta en ${name} — riesgo de fatiga (${kpi.frequency.toFixed(1)}x)` });
+        result.push({ emoji: '🔴', color: 'var(--danger)', msg: `Frecuencia alta en ${name} — riesgo de fatiga (${kpi.frequency.toFixed(1)}x)` });
       if (kpi.cpm > 15_000)
-        result.push({ emoji: '🟠', color: 'hsl(30,100%,55%)', msg: `CPM elevado en ${name} — ${formatCop(kpi.cpm)}` });
+        result.push({ emoji: '🟠', color: 'var(--warning)', msg: `CPM elevado en ${name} — ${formatCop(kpi.cpm)}` });
       if (kpi.messages < 50)
         result.push({ emoji: '🟡', color: 'hsl(50,100%,55%)', msg: `Bajo volumen de conversaciones en ${name} (${kpi.messages} msgs)` });
     }
@@ -600,7 +600,7 @@ export function MetricsPage() {
       {campaignByMonth.length > 0 && (
         <div style={{ padding: '0 24px 12px' }}>
           {autoAlerts.length === 0 ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', borderRadius: 8, background: 'hsl(145 100% 45% / 0.07)', border: '1px solid hsl(145 100% 45% / 0.2)', fontSize: '0.76rem', color: 'hsl(145,100%,55%)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px', borderRadius: 8, background: 'color-mix(in srgb, var(--success) 7%, transparent)', border: '1px solid color-mix(in srgb, var(--success) 20%, transparent)', fontSize: '0.76rem', color: 'var(--success)' }}>
               🟢 Todas las métricas en rango normal
             </div>
           ) : (
@@ -608,10 +608,10 @@ export function MetricsPage() {
               {autoAlerts.map((a, i) => (
                 <div
                   key={i}
-                  style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 14px', borderRadius: 8, background: `${a.color}10`, border: `1px solid ${a.color}35`, fontSize: '0.76rem' }}
+                  style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '8px 14px', borderRadius: 8, background: `${withAlpha(a.color, '10')}`, border: `1px solid ${withAlpha(a.color, '35')}`, fontSize: '0.76rem' }}
                 >
                   <span>{a.emoji}</span>
-                  <span style={{ color: 'hsl(215,15%,75%)' }}>{a.msg}</span>
+                  <span style={{ color: 'var(--fg-2)' }}>{a.msg}</span>
                 </div>
               ))}
             </div>
@@ -752,7 +752,7 @@ export function MetricsPage() {
       {/* ── Comparison Charts ── */}
       {campaignByMonth.length > 0 && (
         <div ref={chartsRef} style={{ padding: '0 24px 24px' }}>
-          <p className="number-label" style={{ marginBottom: 12, marginTop: 4, color: 'hsl(215,15%,36%)' }}>
+          <p className="number-label" style={{ marginBottom: 12, marginTop: 4, color: 'var(--fg-muted)' }}>
             ANÁLISIS COMPARATIVO
           </p>
           {chartsVisible && (
@@ -772,17 +772,17 @@ export function MetricsPage() {
       {/* ── Campaign table (hidden) ── */}
       {false && campaignsByCampaign.length > 0 && (
         <div style={{ padding: '0 24px 32px' }}>
-          <p className="number-label" style={{ marginBottom: 10, color: 'hsl(215,15%,36%)' }}>
+          <p className="number-label" style={{ marginBottom: 10, color: 'var(--fg-muted)' }}>
             CAMPAÑAS — {activePeriod === 'all' ? 'Total año' : getMonthLabel(activePeriod)}
-            <span style={{ marginLeft: 8, color: 'hsl(180,100%,50%)' }}>({campaignsByCampaign.length})</span>
+            <span style={{ marginLeft: 8, color: 'var(--cyan)' }}>({campaignsByCampaign.length})</span>
           </p>
           <div className="card-glass" style={{ overflow: 'hidden' }}>
             <div style={{ overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
                 <thead>
-                  <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
+                  <tr style={{ borderBottom: '1px solid color-mix(in srgb, var(--fg) 7%, transparent)' }}>
                     {['Campaña', 'Tipo', 'Estado', 'Inversión', 'Mensajes', 'Costo/Msg'].map((h, i) => (
-                      <th key={h} style={{ padding: '9px 12px', color: 'hsl(215,15%,42%)', fontWeight: 500, textAlign: i >= 3 ? 'right' : 'left', whiteSpace: 'nowrap', fontFamily: 'JetBrains Mono', fontSize: '0.6rem', letterSpacing: '0.06em' }}>{h}</th>
+                      <th key={h} style={{ padding: '9px 12px', color: 'var(--fg-muted)', fontWeight: 500, textAlign: i >= 3 ? 'right' : 'left', whiteSpace: 'nowrap', fontFamily: 'JetBrains Mono', fontSize: '0.6rem', letterSpacing: '0.06em' }}>{h}</th>
                     ))}
                   </tr>
                 </thead>
@@ -797,27 +797,27 @@ export function MetricsPage() {
                     })();
                     return campaignsByCampaign.map((c) => {
                       const tipo = inferObjectiveFromName(c.campaignName);
-                      const tipoColors: Record<string, string> = { Interacción: CHART.violet, Tráfico: CHART.cyan, Ventas: CHART.green, Reconocimiento: '#8b5cf6', Presentación: '#38bdf8', Evaluación: CHART.orange, 'Clientes Potenciales': '#f59e0b', 'Generación de leads': '#6366f1', Mensajes: '#6366f1' };
+                      const tipoColors: Record<string, string> = { Interacción: CHART.violet, Tráfico: CHART.cyan, Ventas: CHART.green, Reconocimiento: 'var(--orange)', Presentación: '#38bdf8', Evaluación: CHART.orange, 'Clientes Potenciales': 'var(--warning)', 'Generación de leads': 'var(--orange)', Mensajes: 'var(--orange)' };
                       const tipoColor = tipoColors[tipo] ?? '#94a3b8';
                       const isActive = c.effectiveStatus === 'ACTIVE';
                       const costPerMsg = c.messages > 0 ? c.spend / c.messages : null;
                       const isHighCost = avgCostPerMsg != null && costPerMsg != null && costPerMsg > avgCostPerMsg * 1.5;
                       return (
-                        <tr key={c.campaignId} style={{ borderBottom: '1px solid rgba(255,255,255,0.04)', background: isHighCost ? 'hsl(0 84% 60% / 0.05)' : 'transparent' }}>
+                        <tr key={c.campaignId} style={{ borderBottom: '1px solid color-mix(in srgb, var(--fg) 4%, transparent)', background: isHighCost ? 'color-mix(in srgb, var(--danger) 5%, transparent)' : 'transparent' }}>
                           <td style={{ padding: '8px 12px', maxWidth: 280, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', fontSize: '0.78rem' }}>
                             {c.campaignName}
                           </td>
                           <td style={{ padding: '8px 12px' }}>
-                            <span style={{ fontSize: '0.62rem', padding: '2px 7px', borderRadius: 4, background: `${tipoColor}18`, color: tipoColor, border: `1px solid ${tipoColor}30` }}>{tipo}</span>
+                            <span style={{ fontSize: '0.62rem', padding: '2px 7px', borderRadius: 4, background: `${withAlpha(tipoColor, '18')}`, color: tipoColor, border: `1px solid ${withAlpha(tipoColor, '30')}` }}>{tipo}</span>
                           </td>
                           <td style={{ padding: '8px 12px' }}>
-                            <span style={{ fontSize: '0.62rem', padding: '2px 7px', borderRadius: 4, background: isActive ? 'hsl(145 100% 45% / 0.1)' : 'rgba(255,255,255,0.05)', color: isActive ? 'hsl(145,100%,50%)' : 'hsl(215,15%,45%)' }}>
+                            <span style={{ fontSize: '0.62rem', padding: '2px 7px', borderRadius: 4, background: isActive ? 'color-mix(in srgb, var(--success) 10%, transparent)' : 'color-mix(in srgb, var(--fg) 5%, transparent)', color: isActive ? 'var(--success)' : 'var(--fg-muted)' }}>
                               {isActive ? '🟢 Activa' : (c.effectiveStatus ?? '⚫ —')}
                             </span>
                           </td>
-                          <td style={{ padding: '8px 12px', textAlign: 'right', fontFamily: 'JetBrains Mono', fontSize: '0.76rem', color: 'hsl(180,100%,50%)' }}>{formatCop(c.spend)}</td>
-                          <td style={{ padding: '8px 12px', textAlign: 'right', fontFamily: 'JetBrains Mono', fontSize: '0.76rem', color: 'hsl(215,15%,60%)' }}>{c.messages > 0 ? formatNumber(c.messages) : '—'}</td>
-                          <td style={{ padding: '8px 12px', textAlign: 'right', fontFamily: 'JetBrains Mono', fontSize: '0.72rem', color: isHighCost ? 'hsl(0,84%,65%)' : 'hsl(215,15%,55%)' }}>
+                          <td style={{ padding: '8px 12px', textAlign: 'right', fontFamily: 'JetBrains Mono', fontSize: '0.76rem', color: 'var(--cyan)' }}>{formatCop(c.spend)}</td>
+                          <td style={{ padding: '8px 12px', textAlign: 'right', fontFamily: 'JetBrains Mono', fontSize: '0.76rem', color: 'var(--fg-2)' }}>{c.messages > 0 ? formatNumber(c.messages) : '—'}</td>
+                          <td style={{ padding: '8px 12px', textAlign: 'right', fontFamily: 'JetBrains Mono', fontSize: '0.72rem', color: isHighCost ? 'var(--danger)' : 'var(--fg-2)' }}>
                             {costPerMsg != null ? formatCop(costPerMsg) : '—'}
                           </td>
                         </tr>

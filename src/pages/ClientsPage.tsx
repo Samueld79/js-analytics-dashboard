@@ -186,7 +186,7 @@ export function ClientsPage() {
             style={{
               position: 'absolute',
               left: '10px',
-              color: 'hsl(215,15%,45%)',
+              color: 'var(--fg-muted)',
               pointerEvents: 'none',
             }}
           />
@@ -259,10 +259,10 @@ export function ClientsPage() {
             style={{
               fontFamily: 'JetBrains Mono',
               fontSize: '0.72rem',
-              color: 'hsl(0,84%,65%)',
+              color: 'var(--danger)',
               padding: '10px 14px',
-              background: 'hsl(0 84% 60% / 0.08)',
-              border: '1px solid hsl(0 84% 60% / 0.15)',
+              background: 'color-mix(in srgb, var(--danger) 8%, transparent)',
+              border: '1px solid color-mix(in srgb, var(--danger) 15%, transparent)',
               borderRadius: '4px',
             }}
           >
@@ -283,7 +283,7 @@ export function ClientsPage() {
               textAlign: 'center',
               fontFamily: 'JetBrains Mono',
               fontSize: '0.72rem',
-              color: 'hsl(215,15%,40%)',
+              color: 'var(--fg-muted)',
             }}
           >
             Cargando clientes...
@@ -376,7 +376,7 @@ export function ClientsPage() {
                               {client.niche ?? '—'}
                             </span>
                             {openAlerts > 0 && (
-                              <span style={{ fontFamily: 'JetBrains Mono', fontSize: '0.55rem', letterSpacing: '0.06em', color: 'hsl(0,84%,65%)', display: 'block' }}>
+                              <span style={{ fontFamily: 'JetBrains Mono', fontSize: '0.55rem', letterSpacing: '0.06em', color: 'var(--danger)', display: 'block' }}>
                                 {openAlerts} alerta{openAlerts > 1 ? 's' : ''}
                               </span>
                             )}
@@ -386,7 +386,7 @@ export function ClientsPage() {
 
                       {/* Inversión */}
                       <td style={{ padding: '9px 14px' }}>
-                        <span style={{ fontFamily: 'JetBrains Mono', fontSize: '0.76rem', color: kpi ? 'var(--color-accent-cyan)' : 'hsl(215,15%,35%)', fontWeight: 500 }}>
+                        <span style={{ fontFamily: 'JetBrains Mono', fontSize: '0.76rem', color: kpi ? 'var(--color-accent-cyan)' : 'var(--fg-muted)', fontWeight: 500 }}>
                           {kpi ? formatCop(kpi.spend) : '—'}
                         </span>
                       </td>
@@ -407,7 +407,7 @@ export function ClientsPage() {
                             {formatNumber(Math.round(kpi.cpm))}
                           </span>
                         ) : (
-                          <span style={{ fontFamily: 'JetBrains Mono', fontSize: '0.7rem', color: 'hsl(215,15%,35%)' }}>—</span>
+                          <span style={{ fontFamily: 'JetBrains Mono', fontSize: '0.7rem', color: 'var(--fg-muted)' }}>—</span>
                         )}
                       </td>
 
@@ -438,13 +438,13 @@ export function ClientsPage() {
                                 style={{
                                   width: `${kpi ? Math.min(100, (kpi.spend / client.monthly_ad_budget) * 100) : 0}%`,
                                   height: '100%',
-                                  background: kpi && kpi.spend > client.monthly_ad_budget ? 'hsl(0,84%,60%)' : 'var(--color-accent-cyan)',
+                                  background: kpi && kpi.spend > client.monthly_ad_budget ? 'var(--danger)' : 'var(--color-accent-cyan)',
                                 }}
                               />
                             </div>
                           </div>
                         ) : (
-                          <span style={{ fontFamily: 'JetBrains Mono', fontSize: '0.7rem', color: 'hsl(215,15%,35%)' }}>—</span>
+                          <span style={{ fontFamily: 'JetBrains Mono', fontSize: '0.7rem', color: 'var(--fg-muted)' }}>—</span>
                         )}
                       </td>
 
@@ -455,8 +455,8 @@ export function ClientsPage() {
                             className="status-pill"
                             style={
                               client.has_whatsapp_api
-                                ? { background: 'hsl(145 100% 45% / 0.12)', color: 'hsl(145,100%,45%)', border: '1px solid hsl(145 100% 45% / 0.2)' }
-                                : { background: 'hsl(215 15% 38% / 0.15)', color: 'hsl(215,15%,52%)', border: '1px solid rgba(255,255,255,0.07)' }
+                                ? { background: 'color-mix(in srgb, var(--success) 12%, transparent)', color: 'var(--success)', border: '1px solid color-mix(in srgb, var(--success) 20%, transparent)' }
+                                : { background: 'color-mix(in srgb, var(--fg-muted) 15%, transparent)', color: 'var(--fg-muted)', border: '1px solid color-mix(in srgb, var(--fg) 7%, transparent)' }
                             }
                           >
                             {client.has_whatsapp_api ? 'API ✓' : 'Sin API'}
@@ -498,7 +498,7 @@ export function ClientsPage() {
                           flexDirection: 'column',
                           alignItems: 'center',
                           gap: '10px',
-                          color: 'hsl(215,15%,40%)',
+                          color: 'var(--fg-muted)',
                         }}
                       >
                         <Users size={28} style={{ opacity: 0.5 }} />
@@ -546,9 +546,9 @@ function fmtCompact(n: number): string {
 }
 
 function cpmBadgeStyle(cpm: number): React.CSSProperties {
-  if (cpm < 5_000) return { background: 'hsl(145 100% 45% / 0.12)', color: 'hsl(145,100%,45%)', border: '1px solid hsl(145 100% 45% / 0.2)' };
-  if (cpm <= 10_000) return { background: 'hsl(38 100% 50% / 0.12)', color: 'hsl(38,100%,60%)', border: '1px solid hsl(38 100% 50% / 0.2)' };
-  return { background: 'hsl(0 84% 60% / 0.12)', color: 'hsl(0,84%,65%)', border: '1px solid hsl(0 84% 60% / 0.2)' };
+  if (cpm < 5_000) return { background: 'color-mix(in srgb, var(--success) 12%, transparent)', color: 'var(--success)', border: '1px solid color-mix(in srgb, var(--success) 20%, transparent)' };
+  if (cpm <= 10_000) return { background: 'color-mix(in srgb, var(--warning) 12%, transparent)', color: 'var(--warning)', border: '1px solid color-mix(in srgb, var(--warning) 20%, transparent)' };
+  return { background: 'color-mix(in srgb, var(--danger) 12%, transparent)', color: 'var(--danger)', border: '1px solid color-mix(in srgb, var(--danger) 20%, transparent)' };
 }
 
 /** Formats "2026-03-17" → "17 Mar" */

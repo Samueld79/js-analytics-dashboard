@@ -73,14 +73,14 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
             marginTop: 4,
           }}
         >
-          Growth Strategy<span style={{ color: '#06b6d4' }}>.</span>
+          Growth Strategy<span style={{ color: 'var(--cyan)' }}>.</span>
         </div>
 
         <div style={{ width: 220, marginTop: 22 }}>
           <div
             style={{
               height: 2,
-              background: 'rgba(255,255,255,0.08)',
+              background: 'color-mix(in srgb, var(--fg) 8%, transparent)',
               borderRadius: 1,
               overflow: 'hidden',
             }}
@@ -89,8 +89,8 @@ export function SplashScreen({ onDone }: { onDone: () => void }) {
               style={{
                 height: '100%',
                 width: `${progress * 100}%`,
-                background: 'linear-gradient(90deg, #06b6d4, #a855f7)',
-                boxShadow: '0 0 6px #06b6d4',
+                background: 'linear-gradient(90deg, var(--cyan), #a855f7)',
+                boxShadow: '0 0 6px var(--cyan)',
                 borderRadius: 1,
                 transition: 'width 0.05s linear',
               }}

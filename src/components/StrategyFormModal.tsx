@@ -234,12 +234,12 @@ const LEADS_CONTACT_CHANNELS = ['WhatsApp (recomendado)', 'Llamada telefónica',
 const LEADS_RESPONSE_TIMES = ['Inmediato (automatizado)', 'Menos de 5 minutos', 'Menos de 1 hora', 'Mismo día'];
 
 const CAMPAIGN_OBJ_COLORS: Record<string, string> = {
-  Reconocimiento: 'hsl(180,100%,50%)',
-  Tráfico: 'hsl(215,80%,65%)',
+  Reconocimiento: 'var(--cyan)',
+  Tráfico: 'var(--fg-2)',
   Interacción: 'hsl(280,80%,70%)',
-  Ventas: 'hsl(145,100%,55%)',
-  'Clientes Potenciales': '#f59e0b',
-  'Generación de leads': 'hsl(38,100%,60%)',
+  Ventas: 'var(--success)',
+  'Clientes Potenciales': 'var(--warning)',
+  'Generación de leads': 'var(--warning)',
   Mensajes: 'hsl(320,80%,65%)',
 };
 
@@ -675,7 +675,7 @@ const FIELD_STYLE: React.CSSProperties = { display: 'flex', flexDirection: 'colu
 
 const LABEL_STYLE: React.CSSProperties = {
   fontSize: '0.68rem',
-  color: 'hsl(215,15%,55%)',
+  color: 'var(--fg-2)',
   fontWeight: 600,
   letterSpacing: '0.04em',
 };
@@ -683,8 +683,8 @@ const LABEL_STYLE: React.CSSProperties = {
 const INPUT_STYLE: React.CSSProperties = {
   padding: '7px 10px',
   fontSize: '0.84rem',
-  background: 'rgba(255,255,255,0.04)',
-  border: '1px solid hsl(180 100% 50% / 0.15)',
+  background: 'color-mix(in srgb, var(--fg) 4%, transparent)',
+  border: '1px solid color-mix(in srgb, var(--cyan) 15%, transparent)',
   borderRadius: 7,
   color: 'inherit',
   outline: 'none',
@@ -702,7 +702,7 @@ const SELECT_COMPACT: React.CSSProperties = {
   padding: '4px 6px',
   fontSize: '0.78rem',
   background: 'hsl(220,22%,10%)',
-  border: '1px solid hsl(180 100% 50% / 0.2)',
+  border: '1px solid color-mix(in srgb, var(--cyan) 20%, transparent)',
   borderRadius: 6,
   color: 'inherit',
   outline: 'none',
@@ -719,13 +719,13 @@ function SectionHeading({ label }: { label: string }) {
           fontSize: '0.58rem',
           fontWeight: 700,
           letterSpacing: '0.12em',
-          color: 'hsl(180,100%,50%)',
+          color: 'var(--cyan)',
           fontFamily: 'JetBrains Mono',
         }}
       >
         {label}
       </span>
-      <div style={{ flex: 1, height: 1, background: 'hsl(180 100% 50% / 0.12)' }} />
+      <div style={{ flex: 1, height: 1, background: 'color-mix(in srgb, var(--cyan) 12%, transparent)' }} />
     </div>
   );
 }
@@ -757,7 +757,7 @@ function AgeDropdowns({
           </option>
         ))}
       </select>
-      <span style={{ color: 'hsl(215,15%,40%)', fontSize: '0.8rem' }}>—</span>
+      <span style={{ color: 'var(--fg-muted)', fontSize: '0.8rem' }}>—</span>
       <select
         value={ageMax}
         onChange={(e) => {
@@ -779,9 +779,9 @@ function AgeDropdowns({
           fontSize: '0.72rem',
           fontFamily: 'JetBrains Mono, monospace',
           fontWeight: 700,
-          background: 'hsl(180 100% 50% / 0.12)',
-          color: 'hsl(180,100%,65%)',
-          border: '1px solid hsl(180 100% 50% / 0.25)',
+          background: 'color-mix(in srgb, var(--cyan) 12%, transparent)',
+          color: 'var(--cyan)',
+          border: '1px solid color-mix(in srgb, var(--cyan) 25%, transparent)',
         }}
       >
         {ageMin} – {ageMax === 65 ? '65+' : ageMax} años
@@ -816,10 +816,10 @@ function PillToggle({
               borderRadius: 5,
               fontSize: '0.72rem',
               border: isActive
-                ? '1px solid hsl(180,100%,50%)'
-                : '1px solid rgba(255,255,255,0.1)',
-              background: isActive ? 'hsl(180 100% 50% / 0.15)' : 'transparent',
-              color: isActive ? 'hsl(180,100%,70%)' : 'hsl(215,15%,50%)',
+                ? '1px solid var(--cyan)'
+                : '1px solid color-mix(in srgb, var(--fg) 10%, transparent)',
+              background: isActive ? 'color-mix(in srgb, var(--cyan) 15%, transparent)' : 'transparent',
+              color: isActive ? 'var(--cyan)' : 'var(--fg-muted)',
               cursor: 'pointer',
               fontWeight: isActive ? 600 : 400,
             }}
@@ -883,7 +883,7 @@ function AdBlock({
       style={{
         padding: '10px 12px',
         borderRadius: 7,
-        border: '1px solid rgba(255,255,255,0.06)',
+        border: '1px solid color-mix(in srgb, var(--fg) 6%, transparent)',
         background: 'rgba(0,0,0,0.15)',
         display: 'flex',
         flexDirection: 'column',
@@ -894,7 +894,7 @@ function AdBlock({
         <span
           style={{
             fontSize: '0.62rem',
-            color: 'hsl(215,15%,40%)',
+            color: 'var(--fg-muted)',
             fontFamily: 'JetBrains Mono, monospace',
           }}
         >
@@ -906,7 +906,7 @@ function AdBlock({
           style={{
             background: 'transparent',
             border: 'none',
-            color: 'hsl(0,80%,55%)',
+            color: 'var(--danger)',
             cursor: 'pointer',
             padding: 2,
             lineHeight: 1,
@@ -940,10 +940,10 @@ function AdBlock({
                 borderRadius: 5,
                 fontSize: '0.72rem',
                 border: isActive
-                  ? '1px solid hsl(180,100%,50%)'
-                  : '1px solid rgba(255,255,255,0.1)',
-                background: isActive ? 'hsl(180 100% 50% / 0.15)' : 'transparent',
-                color: isActive ? 'hsl(180,100%,70%)' : 'hsl(215,15%,50%)',
+                  ? '1px solid var(--cyan)'
+                  : '1px solid color-mix(in srgb, var(--fg) 10%, transparent)',
+                background: isActive ? 'color-mix(in srgb, var(--cyan) 15%, transparent)' : 'transparent',
+                color: isActive ? 'var(--cyan)' : 'var(--fg-muted)',
                 cursor: 'pointer',
                 fontWeight: isActive ? 600 : 400,
               }}
@@ -976,9 +976,9 @@ function AdBlock({
       {/* Reference URL — only for nueva */}
       {ad.publicationType === 'nueva' && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
-          <label style={{ ...LABEL_STYLE, color: 'hsl(180,100%,60%)' }}>
+          <label style={{ ...LABEL_STYLE, color: 'var(--cyan)' }}>
             🔗 URL de referencia creativa
-            <span style={{ fontWeight: 400, color: 'hsl(215,15%,45%)', marginLeft: 6 }}>(opcional)</span>
+            <span style={{ fontWeight: 400, color: 'var(--fg-muted)', marginLeft: 6 }}>(opcional)</span>
           </label>
           <input
             value={ad.referenceUrl}
@@ -1019,7 +1019,7 @@ function AdBlock({
                 height: 80,
                 objectFit: 'cover',
                 borderRadius: 6,
-                border: '1px solid rgba(255,255,255,0.1)',
+                border: '1px solid color-mix(in srgb, var(--fg) 10%, transparent)',
                 flexShrink: 0,
               }}
             />
@@ -1027,7 +1027,7 @@ function AdBlock({
               <span
                 style={{
                   fontSize: '0.72rem',
-                  color: 'hsl(215,15%,55%)',
+                  color: 'var(--fg-2)',
                   overflow: 'hidden',
                   textOverflow: 'ellipsis',
                   whiteSpace: 'nowrap',
@@ -1041,9 +1041,9 @@ function AdBlock({
                 style={{
                   alignSelf: 'flex-start',
                   background: 'transparent',
-                  border: '1px solid hsl(0 70% 50% / 0.4)',
+                  border: '1px solid color-mix(in srgb, var(--danger) 40%, transparent)',
                   borderRadius: 5,
-                  color: 'hsl(0,80%,60%)',
+                  color: 'var(--danger)',
                   cursor: 'pointer',
                   padding: '2px 8px',
                   fontSize: '0.68rem',
@@ -1059,9 +1059,9 @@ function AdBlock({
             onClick={() => fileInputRef.current?.click()}
             style={{
               background: 'transparent',
-              border: '1px dashed rgba(255,255,255,0.15)',
+              border: '1px dashed color-mix(in srgb, var(--fg) 15%, transparent)',
               borderRadius: 6,
-              color: 'hsl(215,15%,50%)',
+              color: 'var(--fg-muted)',
               cursor: 'pointer',
               padding: '6px 12px',
               fontSize: '0.72rem',
@@ -1104,19 +1104,19 @@ function AdBlock({
       {/* Leads copy — only for Clientes Potenciales objective */}
       {campaignObjective === 'Clientes Potenciales' && (
         <>
-          <div style={{ borderTop: '1px solid rgba(245,158,11,0.15)', paddingTop: 8, display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <span style={{ fontSize: '0.6rem', fontWeight: 700, color: '#f59e0b', letterSpacing: '0.1em', fontFamily: 'JetBrains Mono, monospace' }}>COPY DEL ANUNCIO</span>
+          <div style={{ borderTop: '1px solid color-mix(in srgb, var(--warning) 15%, transparent)', paddingTop: 8, display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <span style={{ fontSize: '0.6rem', fontWeight: 700, color: 'var(--warning)', letterSpacing: '0.1em', fontFamily: 'JetBrains Mono, monospace' }}>COPY DEL ANUNCIO</span>
 
             {/* 3 copy versions */}
             {(['copyV1', 'copyV2', 'copyV3'] as const).map((field, i) => (
               <div key={field} style={FIELD_STYLE}>
-                <label style={{ ...LABEL_STYLE, color: '#f59e0b' }}>Texto principal V{i + 1}</label>
+                <label style={{ ...LABEL_STYLE, color: 'var(--warning)' }}>Texto principal V{i + 1}</label>
                 <textarea
                   rows={3}
                   value={ad[field]}
                   onChange={(e) => set(field, e.target.value)}
                   placeholder={`Versión ${i + 1} del copy principal...`}
-                  style={{ ...TEXTAREA_STYLE, fontSize: '0.78rem', borderColor: 'rgba(245,158,11,0.2)' }}
+                  style={{ ...TEXTAREA_STYLE, fontSize: '0.78rem', borderColor: 'color-mix(in srgb, var(--warning) 20%, transparent)' }}
                 />
               </div>
             ))}
@@ -1146,8 +1146,8 @@ function AdBlock({
             </div>
           </div>
 
-          <div style={{ borderTop: '1px solid rgba(245,158,11,0.15)', paddingTop: 8, display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <span style={{ fontSize: '0.6rem', fontWeight: 700, color: '#f59e0b', letterSpacing: '0.1em', fontFamily: 'JetBrains Mono, monospace' }}>CREATIVO</span>
+          <div style={{ borderTop: '1px solid color-mix(in srgb, var(--warning) 15%, transparent)', paddingTop: 8, display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <span style={{ fontSize: '0.6rem', fontWeight: 700, color: 'var(--warning)', letterSpacing: '0.1em', fontFamily: 'JetBrains Mono, monospace' }}>CREATIVO</span>
 
             {/* Creative type */}
             <div style={FIELD_STYLE}>
@@ -1158,13 +1158,13 @@ function AdBlock({
                 onToggle={(v) => set('creativeType', ad.creativeType === v ? '' : v)}
               />
               {ad.creativeType === 'Imagen' && (
-                <span style={{ fontSize: '0.66rem', color: 'hsl(215,15%,40%)', fontStyle: 'italic' }}>1080×1080px o 1080×1920px para Stories/Reels</span>
+                <span style={{ fontSize: '0.66rem', color: 'var(--fg-muted)', fontStyle: 'italic' }}>1080×1080px o 1080×1920px para Stories/Reels</span>
               )}
               {ad.creativeType === 'Video' && (
-                <span style={{ fontSize: '0.66rem', color: 'hsl(215,15%,40%)', fontStyle: 'italic' }}>Máx 15 seg para Reels, subtítulos obligatorios</span>
+                <span style={{ fontSize: '0.66rem', color: 'var(--fg-muted)', fontStyle: 'italic' }}>Máx 15 seg para Reels, subtítulos obligatorios</span>
               )}
               {ad.creativeType === 'Carrusel' && (
-                <span style={{ fontSize: '0.66rem', color: 'hsl(215,15%,40%)', fontStyle: 'italic' }}>Mín 2, máx 10 tarjetas, 1080×1080px</span>
+                <span style={{ fontSize: '0.66rem', color: 'var(--fg-muted)', fontStyle: 'italic' }}>Mín 2, máx 10 tarjetas, 1080×1080px</span>
               )}
             </div>
 
@@ -1176,7 +1176,7 @@ function AdBlock({
                 value={ad.creativeIdea}
                 onChange={(e) => set('creativeIdea', e.target.value)}
                 placeholder="Descripción del concepto creativo: qué se muestra, qué comunica..."
-                style={{ ...TEXTAREA_STYLE, fontSize: '0.78rem', borderColor: 'rgba(245,158,11,0.2)' }}
+                style={{ ...TEXTAREA_STYLE, fontSize: '0.78rem', borderColor: 'color-mix(in srgb, var(--warning) 20%, transparent)' }}
               />
             </div>
           </div>
@@ -1194,11 +1194,11 @@ function adSetTabStyle(isActive: boolean, position: 'first' | 'last'): React.CSS
     fontSize: '0.6rem',
     fontWeight: 700,
     letterSpacing: '0.06em',
-    border: isActive ? '1px solid hsl(180,100%,50%)' : '1px solid rgba(255,255,255,0.1)',
+    border: isActive ? '1px solid var(--cyan)' : '1px solid color-mix(in srgb, var(--fg) 10%, transparent)',
     borderRadius: position === 'first' ? '4px 0 0 4px' : '0 4px 4px 0',
     borderLeft: position === 'last' ? 'none' : undefined,
-    background: isActive ? 'hsl(180 100% 50% / 0.15)' : 'transparent',
-    color: isActive ? 'hsl(180,100%,65%)' : 'hsl(215,15%,45%)',
+    background: isActive ? 'color-mix(in srgb, var(--cyan) 15%, transparent)' : 'transparent',
+    color: isActive ? 'var(--cyan)' : 'var(--fg-muted)',
     cursor: 'pointer',
     fontFamily: 'JetBrains Mono, monospace',
   };
@@ -1287,8 +1287,8 @@ function AdSetBlock({
     <div
       style={{
         borderRadius: 8,
-        border: '1px solid rgba(255,255,255,0.07)',
-        background: 'rgba(255,255,255,0.02)',
+        border: '1px solid color-mix(in srgb, var(--fg) 7%, transparent)',
+        background: 'color-mix(in srgb, var(--fg) 2%, transparent)',
         overflow: 'hidden',
       }}
     >
@@ -1307,7 +1307,7 @@ function AdSetBlock({
             style={{
               fontSize: '0.65rem',
               fontWeight: 700,
-              color: 'hsl(215,15%,45%)',
+              color: 'var(--fg-muted)',
               fontFamily: 'JetBrains Mono, monospace',
               letterSpacing: '0.08em',
               whiteSpace: 'nowrap',
@@ -1343,7 +1343,7 @@ function AdSetBlock({
             style={{
               background: 'transparent',
               border: 'none',
-              color: 'hsl(215,15%,50%)',
+              color: 'var(--fg-muted)',
               cursor: 'pointer',
               padding: 4,
               lineHeight: 1,
@@ -1359,7 +1359,7 @@ function AdSetBlock({
             style={{
               background: 'transparent',
               border: 'none',
-              color: 'hsl(0,80%,55%)',
+              color: 'var(--danger)',
               cursor: 'pointer',
               padding: 4,
               lineHeight: 1,
@@ -1374,7 +1374,7 @@ function AdSetBlock({
       {isOpen && (
         <div
           style={{
-            borderTop: '1px solid rgba(255,255,255,0.05)',
+            borderTop: '1px solid color-mix(in srgb, var(--fg) 5%, transparent)',
             padding: '12px',
             display: 'flex',
             flexDirection: 'column',
@@ -1442,10 +1442,10 @@ function AdSetBlock({
                         borderRadius: 4,
                         fontSize: '0.6rem',
                         border: adset.hasEndDate
-                          ? '1px solid hsl(180,100%,50%)'
-                          : '1px solid rgba(255,255,255,0.15)',
-                        background: adset.hasEndDate ? 'hsl(180 100% 50% / 0.15)' : 'transparent',
-                        color: adset.hasEndDate ? 'hsl(180,100%,65%)' : 'hsl(215,15%,45%)',
+                          ? '1px solid var(--cyan)'
+                          : '1px solid color-mix(in srgb, var(--fg) 15%, transparent)',
+                        background: adset.hasEndDate ? 'color-mix(in srgb, var(--cyan) 15%, transparent)' : 'transparent',
+                        color: adset.hasEndDate ? 'var(--cyan)' : 'var(--fg-muted)',
                         cursor: 'pointer',
                         fontWeight: 600,
                       }}
@@ -1525,14 +1525,14 @@ function AdSetBlock({
 
               {/* Conditional: Ventas — optimization & delivery */}
               {isVentas && (
-                <div style={{ borderTop: '1px solid hsl(145 100% 45% / 0.15)', paddingTop: 10, display: 'flex', flexDirection: 'column', gap: 8 }}>
-                  <span style={{ fontSize: '0.6rem', fontWeight: 700, color: 'hsl(145,100%,55%)', letterSpacing: '0.1em', fontFamily: 'JetBrains Mono, monospace' }}>OPTIMIZACIÓN Y ENTREGA</span>
+                <div style={{ borderTop: '1px solid color-mix(in srgb, var(--success) 15%, transparent)', paddingTop: 10, display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  <span style={{ fontSize: '0.6rem', fontWeight: 700, color: 'var(--success)', letterSpacing: '0.1em', fontFamily: 'JetBrains Mono, monospace' }}>OPTIMIZACIÓN Y ENTREGA</span>
 
                   {/* Optimization goal — dynamic by salesConversionLocation */}
                   <div style={FIELD_STYLE}>
                     <label style={{ ...LABEL_STYLE, display: 'flex', alignItems: 'center', gap: 6 }}>
                       Objetivo de optimización
-                      <span title="Define qué resultado quiere optimizar Meta con el algoritmo de entrega" style={{ cursor: 'help', color: 'hsl(215,15%,40%)', fontSize: '0.65rem' }}>(?)</span>
+                      <span title="Define qué resultado quiere optimizar Meta con el algoritmo de entrega" style={{ cursor: 'help', color: 'var(--fg-muted)', fontSize: '0.65rem' }}>(?)</span>
                     </label>
                     <select value={adset.optimizationGoal} onChange={(e) => set('optimizationGoal', e.target.value)} style={INPUT_STYLE as React.CSSProperties}>
                       <option value="">Selecciona un objetivo de optimización...</option>
@@ -1547,7 +1547,7 @@ function AdSetBlock({
                     <div style={FIELD_STYLE}>
                       <label style={{ ...LABEL_STYLE, display: 'flex', alignItems: 'center', gap: 6 }}>
                         Destinos de mensajes
-                        <span title="Selecciona una o varias plataformas donde los usuarios llegarán al hacer clic" style={{ cursor: 'help', color: 'hsl(215,15%,40%)', fontSize: '0.65rem' }}>(?)</span>
+                        <span title="Selecciona una o varias plataformas donde los usuarios llegarán al hacer clic" style={{ cursor: 'help', color: 'var(--fg-muted)', fontSize: '0.65rem' }}>(?)</span>
                       </label>
                       <PillToggle options={VENTAS_MESSAGE_DESTINATIONS} active={adset.salesMessageDestinations} onToggle={toggleSalesMessageDest} />
                     </div>
@@ -1558,7 +1558,7 @@ function AdSetBlock({
                     <div style={FIELD_STYLE}>
                       <label style={{ ...LABEL_STYLE, display: 'flex', alignItems: 'center', gap: 6 }}>
                         Evento de conversión
-                        <span title="Nombre del evento de píxel que Meta usará como objetivo. Ej: Purchase, Lead, ViewContent" style={{ cursor: 'help', color: 'hsl(215,15%,40%)', fontSize: '0.65rem' }}>(?)</span>
+                        <span title="Nombre del evento de píxel que Meta usará como objetivo. Ej: Purchase, Lead, ViewContent" style={{ cursor: 'help', color: 'var(--fg-muted)', fontSize: '0.65rem' }}>(?)</span>
                       </label>
                       <input value={adset.salesConversionEvent} onChange={(e) => set('salesConversionEvent', e.target.value)} placeholder="Purchase, Lead, ViewContent..." style={INPUT_STYLE} />
                     </div>
@@ -1568,7 +1568,7 @@ function AdSetBlock({
                     <div style={FIELD_STYLE}>
                       <label style={{ ...LABEL_STYLE, display: 'flex', alignItems: 'center', gap: 6 }}>
                         Ventana de conversión
-                        <span title="Período después de la interacción en que Meta atribuye la conversión" style={{ cursor: 'help', color: 'hsl(215,15%,40%)', fontSize: '0.65rem' }}>(?)</span>
+                        <span title="Período después de la interacción en que Meta atribuye la conversión" style={{ cursor: 'help', color: 'var(--fg-muted)', fontSize: '0.65rem' }}>(?)</span>
                       </label>
                       <select value={adset.salesConversionWindow} onChange={(e) => set('salesConversionWindow', e.target.value)} style={INPUT_STYLE as React.CSSProperties}>
                         <option value="">Selecciona ventana...</option>
@@ -1578,7 +1578,7 @@ function AdSetBlock({
                     <div style={FIELD_STYLE}>
                       <label style={{ ...LABEL_STYLE, display: 'flex', alignItems: 'center', gap: 6 }}>
                         Estrategia de puja
-                        <span title="Costo más bajo: Meta gasta el presupuesto buscando los mejores resultados al menor costo. Límite de costo y ROAS mínimo dan más control." style={{ cursor: 'help', color: 'hsl(215,15%,40%)', fontSize: '0.65rem' }}>(?)</span>
+                        <span title="Costo más bajo: Meta gasta el presupuesto buscando los mejores resultados al menor costo. Límite de costo y ROAS mínimo dan más control." style={{ cursor: 'help', color: 'var(--fg-muted)', fontSize: '0.65rem' }}>(?)</span>
                       </label>
                       <select value={adset.salesBidStrategy} onChange={(e) => set('salesBidStrategy', e.target.value)} style={INPUT_STYLE as React.CSSProperties}>
                         {VENTAS_BID_STRATEGIES.map((s) => <option key={s} value={s}>{s}</option>)}
@@ -1615,8 +1615,8 @@ function AdSetBlock({
 
               {/* Conditional: Clientes Potenciales — optimization */}
               {isLeads && (
-                <div style={{ borderTop: '1px solid rgba(245,158,11,0.15)', paddingTop: 10, display: 'flex', flexDirection: 'column', gap: 8 }}>
-                  <span style={{ fontSize: '0.6rem', fontWeight: 700, color: '#f59e0b', letterSpacing: '0.1em', fontFamily: 'JetBrains Mono, monospace' }}>OPTIMIZACIÓN Y ENTREGA</span>
+                <div style={{ borderTop: '1px solid color-mix(in srgb, var(--warning) 15%, transparent)', paddingTop: 10, display: 'flex', flexDirection: 'column', gap: 8 }}>
+                  <span style={{ fontSize: '0.6rem', fontWeight: 700, color: 'var(--warning)', letterSpacing: '0.1em', fontFamily: 'JetBrains Mono, monospace' }}>OPTIMIZACIÓN Y ENTREGA</span>
                   <div style={FIELD_STYLE}>
                     <label style={LABEL_STYLE}>Evento de optimización</label>
                     <select
@@ -1658,7 +1658,7 @@ function AdSetBlock({
               {/* Audience */}
               <div
                 style={{
-                  borderTop: '1px solid rgba(255,255,255,0.05)',
+                  borderTop: '1px solid color-mix(in srgb, var(--fg) 5%, transparent)',
                   paddingTop: 10,
                   display: 'flex',
                   flexDirection: 'column',
@@ -1669,7 +1669,7 @@ function AdSetBlock({
                   style={{
                     fontSize: '0.6rem',
                     fontWeight: 700,
-                    color: 'hsl(180,100%,50%)',
+                    color: 'var(--cyan)',
                     letterSpacing: '0.1em',
                     fontFamily: 'JetBrains Mono, monospace',
                   }}
@@ -1716,7 +1716,7 @@ function AdSetBlock({
 
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
                   <div style={FIELD_STYLE}>
-                    <label style={{ ...LABEL_STYLE, color: 'hsl(180,100%,60%)' }}>Intereses</label>
+                    <label style={{ ...LABEL_STYLE, color: 'var(--cyan)' }}>Intereses</label>
                     <textarea
                       rows={2}
                       value={adset.interests}
@@ -1726,7 +1726,7 @@ function AdSetBlock({
                     />
                   </div>
                   <div style={FIELD_STYLE}>
-                    <label style={{ ...LABEL_STYLE, color: 'hsl(180,100%,60%)' }}>
+                    <label style={{ ...LABEL_STYLE, color: 'var(--cyan)' }}>
                       Comportamientos
                     </label>
                     <textarea
@@ -1752,14 +1752,14 @@ function AdSetBlock({
                         borderRadius: 4,
                         fontSize: '0.62rem',
                         border: adset.hasCustomAudience
-                          ? '1px solid hsl(180,100%,50%)'
-                          : '1px solid rgba(255,255,255,0.15)',
+                          ? '1px solid var(--cyan)'
+                          : '1px solid color-mix(in srgb, var(--fg) 15%, transparent)',
                         background: adset.hasCustomAudience
-                          ? 'hsl(180 100% 50% / 0.15)'
+                          ? 'color-mix(in srgb, var(--cyan) 15%, transparent)'
                           : 'transparent',
                         color: adset.hasCustomAudience
-                          ? 'hsl(180,100%,65%)'
-                          : 'hsl(215,15%,45%)',
+                          ? 'var(--cyan)'
+                          : 'var(--fg-muted)',
                         cursor: 'pointer',
                         fontWeight: 600,
                       }}
@@ -1778,7 +1778,7 @@ function AdSetBlock({
                 </div>
 
                 <div style={FIELD_STYLE}>
-                  <label style={{ ...LABEL_STYLE, color: 'hsl(180,100%,60%)' }}>
+                  <label style={{ ...LABEL_STYLE, color: 'var(--cyan)' }}>
                     Audiencias similares
                   </label>
                   <textarea
@@ -1794,7 +1794,7 @@ function AdSetBlock({
               {/* Plataformas (Meta channels) */}
               <div
                 style={{
-                  borderTop: '1px solid rgba(255,255,255,0.05)',
+                  borderTop: '1px solid color-mix(in srgb, var(--fg) 5%, transparent)',
                   paddingTop: 10,
                   display: 'flex',
                   flexDirection: 'column',
@@ -1805,7 +1805,7 @@ function AdSetBlock({
                   style={{
                     fontSize: '0.6rem',
                     fontWeight: 700,
-                    color: 'hsl(180,100%,50%)',
+                    color: 'var(--cyan)',
                     letterSpacing: '0.1em',
                     fontFamily: 'JetBrains Mono, monospace',
                   }}
@@ -1826,12 +1826,12 @@ function AdSetBlock({
                           padding: '4px 10px',
                           borderRadius: 5,
                           border: isSelected
-                            ? '1px solid hsl(180,100%,50%)'
-                            : '1px solid rgba(255,255,255,0.1)',
-                          background: isSelected ? 'hsl(180 100% 50% / 0.12)' : 'transparent',
+                            ? '1px solid var(--cyan)'
+                            : '1px solid color-mix(in srgb, var(--fg) 10%, transparent)',
+                          background: isSelected ? 'color-mix(in srgb, var(--cyan) 12%, transparent)' : 'transparent',
                           fontSize: '0.74rem',
                           fontWeight: isSelected ? 600 : 400,
-                          color: isSelected ? 'hsl(180,100%,70%)' : 'hsl(215,15%,50%)',
+                          color: isSelected ? 'var(--cyan)' : 'var(--fg-muted)',
                           userSelect: 'none',
                         }}
                       >
@@ -1839,7 +1839,7 @@ function AdSetBlock({
                           type="checkbox"
                           checked={isSelected}
                           onChange={() => togglePlatform(platform)}
-                          style={{ width: 12, height: 12, accentColor: 'hsl(180,100%,50%)', cursor: 'pointer' }}
+                          style={{ width: 12, height: 12, accentColor: 'var(--cyan)', cursor: 'pointer' }}
                         />
                         {platform}
                       </label>
@@ -1847,7 +1847,7 @@ function AdSetBlock({
                   })}
                 </div>
                 {adset.platforms.length === 0 && (
-                  <span style={{ fontSize: '0.66rem', color: 'hsl(215,15%,40%)', fontStyle: 'italic' }}>
+                  <span style={{ fontSize: '0.66rem', color: 'var(--fg-muted)', fontStyle: 'italic' }}>
                     Selecciona al menos una plataforma
                   </span>
                 )}
@@ -1857,11 +1857,11 @@ function AdSetBlock({
               <div
                 style={{
                   ...FIELD_STYLE,
-                  borderLeft: '3px solid hsl(38,100%,50%)',
+                  borderLeft: '3px solid var(--warning)',
                   paddingLeft: 10,
                 }}
               >
-                <label style={{ ...LABEL_STYLE, color: 'hsl(38,100%,65%)' }}>🚫 Exclusiones</label>
+                <label style={{ ...LABEL_STYLE, color: 'var(--warning)' }}>🚫 Exclusiones</label>
                 <textarea
                   rows={2}
                   value={adset.exclusions}
@@ -1870,7 +1870,7 @@ function AdSetBlock({
                   style={{
                     ...TEXTAREA_STYLE,
                     fontSize: '0.78rem',
-                    borderColor: 'hsl(38 100% 50% / 0.2)',
+                    borderColor: 'color-mix(in srgb, var(--warning) 20%, transparent)',
                   }}
                 />
               </div>
@@ -1879,11 +1879,11 @@ function AdSetBlock({
               <div
                 style={{
                   ...FIELD_STYLE,
-                  borderLeft: '3px solid hsl(180,100%,50%)',
+                  borderLeft: '3px solid var(--cyan)',
                   paddingLeft: 10,
                 }}
               >
-                <label style={{ ...LABEL_STYLE, color: 'hsl(180,100%,60%)' }}>📋 Notas del conjunto</label>
+                <label style={{ ...LABEL_STYLE, color: 'var(--cyan)' }}>📋 Notas del conjunto</label>
                 <textarea
                   rows={2}
                   value={adset.notes}
@@ -1917,9 +1917,9 @@ function AdSetBlock({
                 style={{
                   alignSelf: 'flex-start',
                   background: 'transparent',
-                  border: '1px solid hsl(180 100% 50% / 0.25)',
+                  border: '1px solid color-mix(in srgb, var(--cyan) 25%, transparent)',
                   borderRadius: 5,
-                  color: 'hsl(180,100%,55%)',
+                  color: 'var(--cyan)',
                   cursor: 'pointer',
                   padding: '2px 7px',
                   fontSize: '0.68rem',
@@ -1940,15 +1940,15 @@ function AdSetBlock({
 
 // ─── Leads section sub-components ────────────────────────────────────────
 
-const AMBER: React.CSSProperties = { color: '#f59e0b' };
-const AMBER_BORDER: React.CSSProperties = { borderColor: 'rgba(245,158,11,0.25)' };
-const AMBER_SECTION_LABEL: React.CSSProperties = { fontSize: '0.6rem', fontWeight: 700, color: '#f59e0b', letterSpacing: '0.1em', fontFamily: 'JetBrains Mono, monospace' };
+const AMBER: React.CSSProperties = { color: 'var(--warning)' };
+const AMBER_BORDER: React.CSSProperties = { borderColor: 'color-mix(in srgb, var(--warning) 25%, transparent)' };
+const AMBER_SECTION_LABEL: React.CSSProperties = { fontSize: '0.6rem', fontWeight: 700, color: 'var(--warning)', letterSpacing: '0.1em', fontFamily: 'JetBrains Mono, monospace' };
 
 function LeadsSectionHeading({ label }: { label: string }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 10, margin: '14px 0 10px' }}>
       <span style={AMBER_SECTION_LABEL}>{label}</span>
-      <div style={{ flex: 1, height: 1, background: 'rgba(245,158,11,0.15)' }} />
+      <div style={{ flex: 1, height: 1, background: 'color-mix(in srgb, var(--warning) 15%, transparent)' }} />
     </div>
   );
 }
@@ -2006,7 +2006,7 @@ function LeadsInstantFormSection({
       <LeadsSectionHeading label="INTRODUCCIÓN" />
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
         <div style={FIELD_STYLE}>
-          <label style={LABEL_STYLE}>Título del formulario <span style={{ color: 'hsl(215,15%,40%)' }}>(máx 60)</span></label>
+          <label style={LABEL_STYLE}>Título del formulario <span style={{ color: 'var(--fg-muted)' }}>(máx 60)</span></label>
           <input value={data.introTitle} onChange={(e) => set('introTitle', e.target.value)} maxLength={60} placeholder="¿Te interesa nuestro servicio?" style={INPUT_STYLE} />
         </div>
         <div style={FIELD_STYLE}>
@@ -2015,21 +2015,21 @@ function LeadsInstantFormSection({
         </div>
       </div>
       <div style={FIELD_STYLE}>
-        <label style={LABEL_STYLE}>Descripción <span style={{ color: 'hsl(215,15%,40%)' }}>(máx 80)</span></label>
+        <label style={LABEL_STYLE}>Descripción <span style={{ color: 'var(--fg-muted)' }}>(máx 80)</span></label>
         <textarea rows={2} value={data.introDescription} onChange={(e) => set('introDescription', e.target.value)} maxLength={80} placeholder="Completa el formulario y nos ponemos en contacto..." style={{ ...TEXTAREA_STYLE, fontSize: '0.78rem' }} />
       </div>
 
       <LeadsSectionHeading label="PREGUNTAS" />
       <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
         {data.questions.map((q, idx) => (
-          <div key={q.id} style={{ padding: '8px 10px', borderRadius: 6, border: '1px solid rgba(255,255,255,0.06)', background: 'rgba(255,255,255,0.02)', display: 'flex', flexDirection: 'column', gap: 6 }}>
+          <div key={q.id} style={{ padding: '8px 10px', borderRadius: 6, border: '1px solid color-mix(in srgb, var(--fg) 6%, transparent)', background: 'color-mix(in srgb, var(--fg) 2%, transparent)', display: 'flex', flexDirection: 'column', gap: 6 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <label style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer', flex: 1 }}>
                 <input
                   type="checkbox"
                   checked={q.enabled}
                   onChange={(e) => setQuestion(idx, { ...q, enabled: e.target.checked })}
-                  style={{ width: 13, height: 13, accentColor: '#f59e0b', cursor: 'pointer' }}
+                  style={{ width: 13, height: 13, accentColor: 'var(--warning)', cursor: 'pointer' }}
                 />
                 {q.field === 'custom' ? (
                   <input
@@ -2039,7 +2039,7 @@ function LeadsInstantFormSection({
                     style={{ ...INPUT_STYLE, fontSize: '0.78rem', flex: 1, padding: '3px 8px' }}
                   />
                 ) : (
-                  <span style={{ fontSize: '0.78rem', color: q.enabled ? '#c8d8f0' : 'hsl(215,15%,40%)' }}>{q.label}</span>
+                  <span style={{ fontSize: '0.78rem', color: q.enabled ? 'var(--fg)' : 'var(--fg-muted)' }}>{q.label}</span>
                 )}
               </label>
               {q.field === 'custom' && (
@@ -2049,7 +2049,7 @@ function LeadsInstantFormSection({
                     <option value="multiple">Opción múltiple</option>
                     <option value="conditional">Condicional</option>
                   </select>
-                  <button type="button" onClick={() => removeQuestion(idx)} style={{ background: 'transparent', border: 'none', color: 'hsl(0,80%,55%)', cursor: 'pointer', padding: 2, lineHeight: 1 }}>
+                  <button type="button" onClick={() => removeQuestion(idx)} style={{ background: 'transparent', border: 'none', color: 'var(--danger)', cursor: 'pointer', padding: 2, lineHeight: 1 }}>
                     <Trash2 size={11} />
                   </button>
                 </>
@@ -2070,14 +2070,14 @@ function LeadsInstantFormSection({
                       style={{ ...INPUT_STYLE, fontSize: '0.75rem', flex: 1, padding: '3px 8px' }}
                     />
                     {q.options.length > 2 && (
-                      <button type="button" onClick={() => setQuestion(idx, { ...q, options: q.options.filter((_, i) => i !== oi) })} style={{ background: 'transparent', border: 'none', color: 'hsl(215,15%,40%)', cursor: 'pointer', padding: 0 }}>
+                      <button type="button" onClick={() => setQuestion(idx, { ...q, options: q.options.filter((_, i) => i !== oi) })} style={{ background: 'transparent', border: 'none', color: 'var(--fg-muted)', cursor: 'pointer', padding: 0 }}>
                         <Trash2 size={10} />
                       </button>
                     )}
                   </div>
                 ))}
                 {q.options.length < 5 && (
-                  <button type="button" onClick={() => setQuestion(idx, { ...q, options: [...q.options, ''] })} style={{ alignSelf: 'flex-start', background: 'transparent', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 4, color: 'hsl(215,15%,50%)', cursor: 'pointer', padding: '2px 8px', fontSize: '0.66rem', display: 'flex', alignItems: 'center', gap: 3 }}>
+                  <button type="button" onClick={() => setQuestion(idx, { ...q, options: [...q.options, ''] })} style={{ alignSelf: 'flex-start', background: 'transparent', border: '1px solid color-mix(in srgb, var(--fg) 10%, transparent)', borderRadius: 4, color: 'var(--fg-muted)', cursor: 'pointer', padding: '2px 8px', fontSize: '0.66rem', display: 'flex', alignItems: 'center', gap: 3 }}>
                     <Plus size={9} /> opción
                   </button>
                 )}
@@ -2085,7 +2085,7 @@ function LeadsInstantFormSection({
             )}
           </div>
         ))}
-        <button type="button" onClick={addCustomQuestion} style={{ alignSelf: 'flex-start', background: 'transparent', border: '1px dashed rgba(245,158,11,0.3)', borderRadius: 5, color: '#f59e0b', cursor: 'pointer', padding: '3px 10px', fontSize: '0.68rem', display: 'flex', alignItems: 'center', gap: 4 }}>
+        <button type="button" onClick={addCustomQuestion} style={{ alignSelf: 'flex-start', background: 'transparent', border: '1px dashed color-mix(in srgb, var(--warning) 30%, transparent)', borderRadius: 5, color: 'var(--warning)', cursor: 'pointer', padding: '3px 10px', fontSize: '0.68rem', display: 'flex', alignItems: 'center', gap: 4 }}>
           <Plus size={10} /> Agregar pregunta
         </button>
       </div>
@@ -2168,8 +2168,8 @@ function LeadsMessagesSection({
           {['WhatsApp', 'Instagram Direct', 'Messenger'].map((p) => {
             const isSelected = data.platforms.includes(p);
             return (
-              <label key={p} style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer', padding: '4px 10px', borderRadius: 5, border: isSelected ? '1px solid #f59e0b' : '1px solid rgba(255,255,255,0.1)', background: isSelected ? 'rgba(245,158,11,0.12)' : 'transparent', fontSize: '0.74rem', fontWeight: isSelected ? 600 : 400, color: isSelected ? '#f59e0b' : 'hsl(215,15%,50%)', userSelect: 'none' }}>
-                <input type="checkbox" checked={isSelected} onChange={() => togglePlatform(p)} style={{ width: 12, height: 12, accentColor: '#f59e0b', cursor: 'pointer' }} />
+              <label key={p} style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer', padding: '4px 10px', borderRadius: 5, border: isSelected ? '1px solid var(--warning)' : '1px solid color-mix(in srgb, var(--fg) 10%, transparent)', background: isSelected ? 'color-mix(in srgb, var(--warning) 12%, transparent)' : 'transparent', fontSize: '0.74rem', fontWeight: isSelected ? 600 : 400, color: isSelected ? 'var(--warning)' : 'var(--fg-muted)', userSelect: 'none' }}>
+                <input type="checkbox" checked={isSelected} onChange={() => togglePlatform(p)} style={{ width: 12, height: 12, accentColor: 'var(--warning)', cursor: 'pointer' }} />
                 {p}
               </label>
             );
@@ -2195,7 +2195,7 @@ function LeadsMessagesSection({
           <input key={idx} value={q} onChange={(e) => setQuestion(idx, e.target.value)} placeholder={`Opción ${idx + 1} — ej: ¿Cuál es tu presupuesto?`} style={{ ...INPUT_STYLE, fontSize: '0.78rem' }} />
         ))}
         {data.questions.length < 5 && (
-          <button type="button" onClick={() => set('questions', [...data.questions, ''])} style={{ alignSelf: 'flex-start', background: 'transparent', border: '1px dashed rgba(245,158,11,0.3)', borderRadius: 5, color: '#f59e0b', cursor: 'pointer', padding: '3px 10px', fontSize: '0.68rem', display: 'flex', alignItems: 'center', gap: 4 }}>
+          <button type="button" onClick={() => set('questions', [...data.questions, ''])} style={{ alignSelf: 'flex-start', background: 'transparent', border: '1px dashed color-mix(in srgb, var(--warning) 30%, transparent)', borderRadius: 5, color: 'var(--warning)', cursor: 'pointer', padding: '3px 10px', fontSize: '0.68rem', display: 'flex', alignItems: 'center', gap: 4 }}>
             <Plus size={10} /> Agregar opción
           </button>
         )}
@@ -2265,8 +2265,8 @@ function LeadsLandingSection({
         {LEADS_FORM_FIELDS.map((f) => {
           const isSelected = data.formFields.includes(f);
           return (
-            <label key={f} style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer', padding: '4px 10px', borderRadius: 5, border: isSelected ? '1px solid #f59e0b' : '1px solid rgba(255,255,255,0.1)', background: isSelected ? 'rgba(245,158,11,0.12)' : 'transparent', fontSize: '0.74rem', fontWeight: isSelected ? 600 : 400, color: isSelected ? '#f59e0b' : 'hsl(215,15%,50%)', userSelect: 'none' }}>
-              <input type="checkbox" checked={isSelected} onChange={() => toggleFormField(f)} style={{ width: 12, height: 12, accentColor: '#f59e0b', cursor: 'pointer' }} />
+            <label key={f} style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer', padding: '4px 10px', borderRadius: 5, border: isSelected ? '1px solid var(--warning)' : '1px solid color-mix(in srgb, var(--fg) 10%, transparent)', background: isSelected ? 'color-mix(in srgb, var(--warning) 12%, transparent)' : 'transparent', fontSize: '0.74rem', fontWeight: isSelected ? 600 : 400, color: isSelected ? 'var(--warning)' : 'var(--fg-muted)', userSelect: 'none' }}>
+              <input type="checkbox" checked={isSelected} onChange={() => toggleFormField(f)} style={{ width: 12, height: 12, accentColor: 'var(--warning)', cursor: 'pointer' }} />
               {f}
             </label>
           );
@@ -2360,8 +2360,8 @@ function LeadsMetricsSection({
           {LEADS_KPI_ALL.map((kpi) => {
             const isSelected = data.kpiChecklist.includes(kpi);
             return (
-              <label key={kpi} style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer', padding: '4px 10px', borderRadius: 5, border: isSelected ? '1px solid #f59e0b' : '1px solid rgba(255,255,255,0.1)', background: isSelected ? 'rgba(245,158,11,0.12)' : 'transparent', fontSize: '0.72rem', fontWeight: isSelected ? 600 : 400, color: isSelected ? '#f59e0b' : 'hsl(215,15%,50%)', userSelect: 'none' }}>
-                <input type="checkbox" checked={isSelected} onChange={() => toggleKpi(kpi)} style={{ width: 12, height: 12, accentColor: '#f59e0b', cursor: 'pointer' }} />
+              <label key={kpi} style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer', padding: '4px 10px', borderRadius: 5, border: isSelected ? '1px solid var(--warning)' : '1px solid color-mix(in srgb, var(--fg) 10%, transparent)', background: isSelected ? 'color-mix(in srgb, var(--warning) 12%, transparent)' : 'transparent', fontSize: '0.72rem', fontWeight: isSelected ? 600 : 400, color: isSelected ? 'var(--warning)' : 'var(--fg-muted)', userSelect: 'none' }}>
+                <input type="checkbox" checked={isSelected} onChange={() => toggleKpi(kpi)} style={{ width: 12, height: 12, accentColor: 'var(--warning)', cursor: 'pointer' }} />
                 {kpi}
               </label>
             );
@@ -2390,11 +2390,11 @@ function campTabStyle(isActive: boolean): React.CSSProperties {
     fontWeight: 700,
     letterSpacing: '0.06em',
     border: isActive
-      ? '1px solid hsl(180,100%,50%)'
-      : '1px solid rgba(255,255,255,0.08)',
+      ? '1px solid var(--cyan)'
+      : '1px solid color-mix(in srgb, var(--fg) 8%, transparent)',
     borderRadius: 5,
-    background: isActive ? 'hsl(180 100% 50% / 0.15)' : 'transparent',
-    color: isActive ? 'hsl(180,100%,65%)' : 'hsl(215,15%,40%)',
+    background: isActive ? 'color-mix(in srgb, var(--cyan) 15%, transparent)' : 'transparent',
+    color: isActive ? 'var(--cyan)' : 'var(--fg-muted)',
     cursor: 'pointer',
     fontFamily: 'JetBrains Mono, monospace',
   };
@@ -2438,14 +2438,14 @@ function CampaignBlock({
   }
 
   const totalAds = campaign.adsets.reduce((sum, a) => sum + a.ads.length, 0);
-  const objColor = CAMPAIGN_OBJ_COLORS[campaign.objective] ?? 'hsl(215,15%,55%)';
+  const objColor = CAMPAIGN_OBJ_COLORS[campaign.objective] ?? 'var(--fg-2)';
 
   return (
     <div
       style={{
         padding: '14px',
         borderRadius: 10,
-        border: '1px solid hsl(180 100% 50% / 0.15)',
+        border: '1px solid color-mix(in srgb, var(--cyan) 15%, transparent)',
         background: 'rgba(0,255,255,0.02)',
         display: 'flex',
         flexDirection: 'column',
@@ -2468,7 +2468,7 @@ function CampaignBlock({
             style={{
               fontSize: '0.62rem',
               fontWeight: 700,
-              color: 'hsl(180,100%,50%)',
+              color: 'var(--cyan)',
               fontFamily: 'JetBrains Mono, monospace',
               letterSpacing: '0.1em',
             }}
@@ -2487,7 +2487,7 @@ function CampaignBlock({
           style={{
             background: 'transparent',
             border: 'none',
-            color: 'hsl(0,80%,55%)',
+            color: 'var(--danger)',
             cursor: 'pointer',
             padding: 2,
             lineHeight: 1,
@@ -2506,7 +2506,7 @@ function CampaignBlock({
         >
           ① CAMPAÑA
         </button>
-        <span style={{ color: 'hsl(215,15%,30%)', fontSize: '0.7rem' }}>→</span>
+        <span style={{ color: 'var(--fg-muted)', fontSize: '0.7rem' }}>→</span>
         <button
           type="button"
           onClick={() => setActiveTab('adsets')}
@@ -2516,15 +2516,15 @@ function CampaignBlock({
         </button>
         {isLeadsCampaign && (
           <>
-            <span style={{ color: 'hsl(215,15%,30%)', fontSize: '0.7rem' }}>→</span>
+            <span style={{ color: 'var(--fg-muted)', fontSize: '0.7rem' }}>→</span>
             <button
               type="button"
               onClick={() => setActiveTab('leads')}
               style={{
                 ...campTabStyle(activeTab === 'leads'),
-                borderColor: activeTab === 'leads' ? '#f59e0b' : undefined,
-                background: activeTab === 'leads' ? 'rgba(245,158,11,0.12)' : undefined,
-                color: activeTab === 'leads' ? '#f59e0b' : undefined,
+                borderColor: activeTab === 'leads' ? 'var(--warning)' : undefined,
+                background: activeTab === 'leads' ? 'color-mix(in srgb, var(--warning) 12%, transparent)' : undefined,
+                color: activeTab === 'leads' ? 'var(--warning)' : undefined,
               }}
             >
               ③ LEADS
@@ -2589,8 +2589,8 @@ function CampaignBlock({
               fontSize: '0.72rem',
               color:
                 campaign.budgetType === 'ABO'
-                  ? 'hsl(38,100%,50%)'
-                  : 'hsl(215,15%,40%)',
+                  ? 'var(--warning)'
+                  : 'var(--fg-muted)',
               margin: 0,
               fontStyle: 'italic',
             }}
@@ -2605,21 +2605,21 @@ function CampaignBlock({
             <div style={FIELD_STYLE}>
               <label style={{ ...LABEL_STYLE, display: 'flex', alignItems: 'center', gap: 6 }}>
                 Ubicación de la conversión
-                <span title="Define dónde quieres que ocurra la conversión. Afecta las opciones de optimización disponibles en el conjunto de anuncios." style={{ cursor: 'help', color: 'hsl(215,15%,40%)', fontSize: '0.65rem' }}>(?)</span>
+                <span title="Define dónde quieres que ocurra la conversión. Afecta las opciones de optimización disponibles en el conjunto de anuncios." style={{ cursor: 'help', color: 'var(--fg-muted)', fontSize: '0.65rem' }}>(?)</span>
               </label>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {/* Grupo: Varias */}
-                <div style={{ padding: '8px 10px', borderRadius: 7, border: '1px solid rgba(255,255,255,0.07)', background: 'rgba(255,255,255,0.02)' }}>
+                <div style={{ padding: '8px 10px', borderRadius: 7, border: '1px solid color-mix(in srgb, var(--fg) 7%, transparent)', background: 'color-mix(in srgb, var(--fg) 2%, transparent)' }}>
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginBottom: 6 }}>
-                    <span style={{ fontSize: '0.68rem', fontWeight: 700, color: 'hsl(145,100%,55%)', fontFamily: 'JetBrains Mono, monospace' }}>Varias</span>
-                    <span style={{ fontSize: '0.63rem', color: 'hsl(215,15%,45%)' }}>Dirige personas al lugar más probable de conversión</span>
+                    <span style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--success)', fontFamily: 'JetBrains Mono, monospace' }}>Varias</span>
+                    <span style={{ fontSize: '0.63rem', color: 'var(--fg-muted)' }}>Dirige personas al lugar más probable de conversión</span>
                   </div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
                     {VENTAS_CONV_LOC_MULTIPLE.map((loc) => {
                       const isActive = campaign.salesConversionLocation === loc;
                       return (
                         <button key={loc} type="button" onClick={() => setSalesLocation(loc)}
-                          style={{ padding: '3px 10px', borderRadius: 5, fontSize: '0.72rem', cursor: 'pointer', fontWeight: isActive ? 600 : 400, border: isActive ? '1px solid hsl(145,100%,50%)' : '1px solid rgba(255,255,255,0.1)', background: isActive ? 'hsl(145 100% 50% / 0.15)' : 'transparent', color: isActive ? 'hsl(145,100%,70%)' : 'hsl(215,15%,50%)' }}>
+                          style={{ padding: '3px 10px', borderRadius: 5, fontSize: '0.72rem', cursor: 'pointer', fontWeight: isActive ? 600 : 400, border: isActive ? '1px solid var(--success)' : '1px solid color-mix(in srgb, var(--fg) 10%, transparent)', background: isActive ? 'color-mix(in srgb, var(--success) 15%, transparent)' : 'transparent', color: isActive ? 'var(--success)' : 'var(--fg-muted)' }}>
                           {loc}
                         </button>
                       );
@@ -2627,17 +2627,17 @@ function CampaignBlock({
                   </div>
                 </div>
                 {/* Grupo: Única */}
-                <div style={{ padding: '8px 10px', borderRadius: 7, border: '1px solid rgba(255,255,255,0.07)', background: 'rgba(255,255,255,0.02)' }}>
+                <div style={{ padding: '8px 10px', borderRadius: 7, border: '1px solid color-mix(in srgb, var(--fg) 7%, transparent)', background: 'color-mix(in srgb, var(--fg) 2%, transparent)' }}>
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: 6, marginBottom: 6 }}>
-                    <span style={{ fontSize: '0.68rem', fontWeight: 700, color: 'hsl(145,100%,55%)', fontFamily: 'JetBrains Mono, monospace' }}>Única</span>
-                    <span style={{ fontSize: '0.63rem', color: 'hsl(215,15%,45%)' }}>Envía personas a una ubicación específica</span>
+                    <span style={{ fontSize: '0.68rem', fontWeight: 700, color: 'var(--success)', fontFamily: 'JetBrains Mono, monospace' }}>Única</span>
+                    <span style={{ fontSize: '0.63rem', color: 'var(--fg-muted)' }}>Envía personas a una ubicación específica</span>
                   </div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
                     {VENTAS_CONV_LOC_SINGLE.map((loc) => {
                       const isActive = campaign.salesConversionLocation === loc;
                       return (
                         <button key={loc} type="button" onClick={() => setSalesLocation(loc)}
-                          style={{ padding: '3px 10px', borderRadius: 5, fontSize: '0.72rem', cursor: 'pointer', fontWeight: isActive ? 600 : 400, border: isActive ? '1px solid hsl(145,100%,50%)' : '1px solid rgba(255,255,255,0.1)', background: isActive ? 'hsl(145 100% 50% / 0.15)' : 'transparent', color: isActive ? 'hsl(145,100%,70%)' : 'hsl(215,15%,50%)' }}>
+                          style={{ padding: '3px 10px', borderRadius: 5, fontSize: '0.72rem', cursor: 'pointer', fontWeight: isActive ? 600 : 400, border: isActive ? '1px solid var(--success)' : '1px solid color-mix(in srgb, var(--fg) 10%, transparent)', background: isActive ? 'color-mix(in srgb, var(--success) 15%, transparent)' : 'transparent', color: isActive ? 'var(--success)' : 'var(--fg-muted)' }}>
                           {loc}
                         </button>
                       );
@@ -2673,7 +2673,7 @@ function CampaignBlock({
               background: 'transparent',
               border: '1px dashed hsl(215 15% 30%)',
               borderRadius: 7,
-              color: 'hsl(215,15%,50%)',
+              color: 'var(--fg-muted)',
               cursor: 'pointer',
               padding: '5px 12px',
               fontSize: '0.72rem',
@@ -2691,13 +2691,13 @@ function CampaignBlock({
       {activeTab === 'leads' && isLeadsCampaign && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
           {/* Conversion location selector */}
-          <div style={{ padding: '12px 14px', borderRadius: 8, border: '1px solid rgba(245,158,11,0.2)', background: 'rgba(245,158,11,0.04)' }}>
+          <div style={{ padding: '12px 14px', borderRadius: 8, border: '1px solid color-mix(in srgb, var(--warning) 20%, transparent)', background: 'color-mix(in srgb, var(--warning) 4%, transparent)' }}>
             <div style={FIELD_STYLE}>
               <label style={{ ...LABEL_STYLE, ...AMBER }}>🎯 Ubicación de conversión</label>
               <select
                 value={campaign.leadsConversionLocation}
                 onChange={(e) => set('leadsConversionLocation', e.target.value)}
-                style={{ ...INPUT_STYLE as React.CSSProperties, borderColor: 'rgba(245,158,11,0.3)' }}
+                style={{ ...INPUT_STYLE as React.CSSProperties, borderColor: 'color-mix(in srgb, var(--warning) 30%, transparent)' }}
               >
                 <option value="">Selecciona dónde ocurre la conversión...</option>
                 {LEADS_CONVERSION_LOCATIONS.map((o) => <option key={o} value={o}>{o}</option>)}
@@ -2707,7 +2707,7 @@ function CampaignBlock({
 
           {/* Conditional section: Formulario instantáneo */}
           {campaign.leadsConversionLocation === '📋 Formulario instantáneo' && (
-            <div style={{ padding: '12px 14px', borderRadius: 8, border: '1px solid rgba(245,158,11,0.15)', background: 'rgba(255,255,255,0.01)' }}>
+            <div style={{ padding: '12px 14px', borderRadius: 8, border: '1px solid color-mix(in srgb, var(--warning) 15%, transparent)', background: 'color-mix(in srgb, var(--fg) 1%, transparent)' }}>
               <LeadsInstantFormSection
                 data={campaign.leadsInstantForm}
                 onChange={(updated) => set('leadsInstantForm', updated)}
@@ -2717,7 +2717,7 @@ function CampaignBlock({
 
           {/* Conditional section: Mensajes */}
           {campaign.leadsConversionLocation === '💬 Mensajes (WhatsApp / Messenger / Instagram)' && (
-            <div style={{ padding: '12px 14px', borderRadius: 8, border: '1px solid rgba(245,158,11,0.15)', background: 'rgba(255,255,255,0.01)' }}>
+            <div style={{ padding: '12px 14px', borderRadius: 8, border: '1px solid color-mix(in srgb, var(--warning) 15%, transparent)', background: 'color-mix(in srgb, var(--fg) 1%, transparent)' }}>
               <LeadsMessagesSection
                 data={campaign.leadsMessages}
                 onChange={(updated) => set('leadsMessages', updated)}
@@ -2727,7 +2727,7 @@ function CampaignBlock({
 
           {/* Conditional section: Sitio web */}
           {campaign.leadsConversionLocation === '🌐 Sitio web (Landing Page)' && (
-            <div style={{ padding: '12px 14px', borderRadius: 8, border: '1px solid rgba(245,158,11,0.15)', background: 'rgba(255,255,255,0.01)' }}>
+            <div style={{ padding: '12px 14px', borderRadius: 8, border: '1px solid color-mix(in srgb, var(--warning) 15%, transparent)', background: 'color-mix(in srgb, var(--fg) 1%, transparent)' }}>
               <LeadsLandingSection
                 data={campaign.leadsLanding}
                 onChange={(updated) => set('leadsLanding', updated)}
@@ -2736,14 +2736,14 @@ function CampaignBlock({
           )}
 
           {/* Always: Post-lead + Metrics */}
-          <div style={{ padding: '12px 14px', borderRadius: 8, border: '1px solid rgba(245,158,11,0.1)', background: 'rgba(255,255,255,0.01)' }}>
+          <div style={{ padding: '12px 14px', borderRadius: 8, border: '1px solid color-mix(in srgb, var(--warning) 10%, transparent)', background: 'color-mix(in srgb, var(--fg) 1%, transparent)' }}>
             <LeadsPostLeadSection
               data={campaign.leadsPostLead}
               onChange={(updated) => set('leadsPostLead', updated)}
             />
           </div>
 
-          <div style={{ padding: '12px 14px', borderRadius: 8, border: '1px solid rgba(245,158,11,0.1)', background: 'rgba(255,255,255,0.01)' }}>
+          <div style={{ padding: '12px 14px', borderRadius: 8, border: '1px solid color-mix(in srgb, var(--warning) 10%, transparent)', background: 'color-mix(in srgb, var(--fg) 1%, transparent)' }}>
             <LeadsMetricsSection
               data={campaign.leadsMetrics}
               onChange={(updated) => set('leadsMetrics', updated)}
@@ -2929,8 +2929,8 @@ export function StrategyFormModal({
         onClick={(event) => event.stopPropagation()}
         style={{
           background: 'hsl(220,22%,7%)',
-          border: '1px solid hsl(180 100% 50% / 0.15)',
-          boxShadow: '0 0 40px hsl(180 100% 50% / 0.06), 0 24px 80px rgba(0,0,0,0.6)',
+          border: '1px solid color-mix(in srgb, var(--cyan) 15%, transparent)',
+          boxShadow: '0 0 40px color-mix(in srgb, var(--cyan) 6%, transparent), 0 24px 80px rgba(0,0,0,0.6)',
           position: 'relative',
         }}
       >
@@ -2951,7 +2951,7 @@ export function StrategyFormModal({
             <div
               style={{
                 background: 'hsl(220,22%,10%)',
-                border: '1px solid hsl(0 70% 50% / 0.3)',
+                border: '1px solid color-mix(in srgb, var(--danger) 30%, transparent)',
                 borderRadius: 10,
                 padding: '24px 28px',
                 maxWidth: 320,
@@ -2961,7 +2961,7 @@ export function StrategyFormModal({
                 gap: 16,
               }}
             >
-              <p style={{ fontSize: '0.88rem', color: 'hsl(215,15%,80%)', margin: 0 }}>
+              <p style={{ fontSize: '0.88rem', color: 'var(--fg)', margin: 0 }}>
                 Tienes cambios sin guardar.
                 <br />
                 ¿Descartar y salir?
@@ -2981,7 +2981,7 @@ export function StrategyFormModal({
                     padding: '7px 18px',
                     borderRadius: 7,
                     border: 'none',
-                    background: 'hsl(0,70%,45%)',
+                    background: 'var(--danger)',
                     color: '#fff',
                     fontWeight: 600,
                     fontSize: '0.8rem',
@@ -2999,15 +2999,15 @@ export function StrategyFormModal({
         <div
           className="modal-header"
           style={{
-            borderBottom: '1px solid hsl(180 100% 50% / 0.12)',
-            background: 'hsl(180 100% 50% / 0.04)',
+            borderBottom: '1px solid color-mix(in srgb, var(--cyan) 12%, transparent)',
+            background: 'color-mix(in srgb, var(--cyan) 4%, transparent)',
           }}
         >
           <div>
-            <h2 className="modal-title" style={{ color: 'hsl(180,100%,60%)' }}>
+            <h2 className="modal-title" style={{ color: 'var(--cyan)' }}>
               {isEditing ? 'Editar estrategia' : 'Nueva estrategia'}
             </h2>
-            <p className="modal-subtitle" style={{ color: 'hsl(215,15%,48%)' }}>
+            <p className="modal-subtitle" style={{ color: 'var(--fg-muted)' }}>
               Estructura operativa · Growth Strategy
             </p>
           </div>
@@ -3027,13 +3027,13 @@ export function StrategyFormModal({
                 justifyContent: 'space-between',
                 padding: '10px 14px',
                 borderRadius: 8,
-                background: 'hsl(180 100% 50% / 0.08)',
-                border: '1px solid hsl(180 100% 50% / 0.2)',
+                background: 'color-mix(in srgb, var(--cyan) 8%, transparent)',
+                border: '1px solid color-mix(in srgb, var(--cyan) 20%, transparent)',
                 marginBottom: 4,
                 gap: 10,
               }}
             >
-              <span style={{ fontSize: '0.8rem', color: 'hsl(180,100%,70%)' }}>
+              <span style={{ fontSize: '0.8rem', color: 'var(--cyan)' }}>
                 📝 Hay un borrador guardado. ¿Recuperarlo?
               </span>
               <div style={{ display: 'flex', gap: 8, flexShrink: 0 }}>
@@ -3043,9 +3043,9 @@ export function StrategyFormModal({
                   style={{
                     padding: '4px 12px',
                     borderRadius: 5,
-                    border: '1px solid hsl(180,100%,50%)',
-                    background: 'hsl(180 100% 50% / 0.15)',
-                    color: 'hsl(180,100%,70%)',
+                    border: '1px solid var(--cyan)',
+                    background: 'color-mix(in srgb, var(--cyan) 15%, transparent)',
+                    color: 'var(--cyan)',
                     cursor: 'pointer',
                     fontSize: '0.75rem',
                     fontWeight: 600,
@@ -3059,9 +3059,9 @@ export function StrategyFormModal({
                   style={{
                     padding: '4px 10px',
                     borderRadius: 5,
-                    border: '1px solid rgba(255,255,255,0.1)',
+                    border: '1px solid color-mix(in srgb, var(--fg) 10%, transparent)',
                     background: 'transparent',
-                    color: 'hsl(215,15%,50%)',
+                    color: 'var(--fg-muted)',
                     cursor: 'pointer',
                     fontSize: '0.75rem',
                   }}
@@ -3150,9 +3150,9 @@ export function StrategyFormModal({
               style={{
                 alignSelf: 'flex-start',
                 background: 'transparent',
-                border: '1px solid hsl(180 100% 50% / 0.3)',
+                border: '1px solid color-mix(in srgb, var(--cyan) 30%, transparent)',
                 borderRadius: 8,
-                color: 'hsl(180,100%,55%)',
+                color: 'var(--cyan)',
                 cursor: 'pointer',
                 padding: '7px 16px',
                 fontSize: '0.76rem',
@@ -3229,7 +3229,7 @@ export function StrategyFormModal({
           )}
 
           {errorMessage && (
-            <p style={{ marginTop: 12, fontSize: '0.8rem', color: 'hsl(0,84%,65%)' }}>
+            <p style={{ marginTop: 12, fontSize: '0.8rem', color: 'var(--danger)' }}>
               {errorMessage}
             </p>
           )}
@@ -3238,7 +3238,7 @@ export function StrategyFormModal({
         {/* Footer */}
         <div
           className="modal-footer"
-          style={{ borderTop: '1px solid hsl(180 100% 50% / 0.1)' }}
+          style={{ borderTop: '1px solid color-mix(in srgb, var(--cyan) 10%, transparent)' }}
         >
           <button className="btn-ghost" onClick={handleClose}>
             Cancelar
@@ -3251,7 +3251,7 @@ export function StrategyFormModal({
               borderRadius: 8,
               border: 'none',
               cursor: canSave && !saving ? 'pointer' : 'not-allowed',
-              background: 'hsl(180,100%,45%)',
+              background: 'var(--cyan)',
               color: '#000',
               fontWeight: 700,
               fontSize: '0.8rem',

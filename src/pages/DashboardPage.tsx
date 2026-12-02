@@ -280,7 +280,7 @@ export function DashboardPage() {
   const primaryKpis: PrimaryKpi[] = [
     { label: `INVERSIÓN · ${activePeriodLabel.toUpperCase()}`,      value: formatCop(kpiSpend),                                                              Icon: DollarSign,    iconColor: 'var(--cyan)',              iconBg: 'var(--cyan-dim)',                 sparkKey: 'spend', sparkColor: 'var(--cyan)' },
     { label: `VENTAS · ${activePeriodLabel.toUpperCase()}`,         value: kpiSalesTotal > 0 ? formatCop(kpiSalesTotal) : '—',                              Icon: Banknote,      iconColor: 'var(--success)',           iconBg: 'var(--success-dim)',              sparkKey: 'sales', sparkColor: 'var(--success)' },
-    { label: `CONVERSACIONES · ${activePeriodLabel.toUpperCase()}`, value: kpiMessages > 0 ? kpiMessages.toLocaleString('es-CO') : '—',                    Icon: MessageCircle, iconColor: 'oklch(0.72 0.22 290)',    iconBg: 'oklch(0.72 0.22 290 / 0.12)',    sparkKey: 'msgs', sparkColor: 'oklch(0.72 0.22 290)' },
+    { label: `CONVERSACIONES · ${activePeriodLabel.toUpperCase()}`, value: kpiMessages > 0 ? kpiMessages.toLocaleString('es-CO') : '—',                    Icon: MessageCircle, iconColor: 'var(--orange)',    iconBg: 'var(--orange)',    sparkKey: 'msgs', sparkColor: 'var(--orange)' },
   ];
 
   // ── Render ────────────────────────────────────────────────────────────────────
@@ -482,7 +482,7 @@ export function DashboardPage() {
                     </div>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-                    <div style={{ width: 7, height: 7, borderRadius: '50%', background: 'oklch(0.72 0.22 290)' }} />
+                    <div style={{ width: 7, height: 7, borderRadius: '50%', background: 'var(--orange)' }} />
                     <span style={{ fontSize: '0.56rem', fontFamily: 'JetBrains Mono', color: 'var(--fg-muted)' }}>Spend</span>
                   </div>
                 </div>
@@ -494,15 +494,15 @@ export function DashboardPage() {
             <AreaChart data={monthlyChartData} margin={{ top: 4, right: 4, left: 0, bottom: 0 }}>
               <defs>
                 <linearGradient id="spendAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="oklch(0.72 0.22 290)" stopOpacity={0.4} />
-                  <stop offset="100%" stopColor="oklch(0.72 0.22 290)" stopOpacity={0} />
+                  <stop offset="0%" stopColor="var(--orange)" stopOpacity={0.4} />
+                  <stop offset="100%" stopColor="var(--orange)" stopOpacity={0} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--color-chart-grid)" vertical={false} />
               <XAxis dataKey="label" tick={{ fontSize: 11, fill: 'var(--color-chart-text)', fontFamily: 'JetBrains Mono' }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fontSize: 11, fill: 'var(--color-chart-text)', fontFamily: 'JetBrains Mono' }} axisLine={false} tickLine={false} tickFormatter={(v: number) => `$${(v / 1_000_000).toFixed(0)}M`} width={42} />
               <Tooltip content={<AreaTooltip />} />
-              <Area type="monotone" dataKey="spend" name="Inversión" stroke="oklch(0.72 0.22 290)" strokeWidth={2} fill="url(#spendAreaGrad)" dot={{ r: 3, fill: 'oklch(0.72 0.22 290)', strokeWidth: 0 }} activeDot={{ r: 5, fill: 'oklch(0.72 0.22 290)' }} />
+              <Area type="monotone" dataKey="spend" name="Inversión" stroke="var(--orange)" strokeWidth={2} fill="url(#spendAreaGrad)" dot={{ r: 3, fill: 'var(--orange)', strokeWidth: 0 }} activeDot={{ r: 5, fill: 'var(--orange)' }} />
             </AreaChart>
           </ResponsiveContainer>
         </div>

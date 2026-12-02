@@ -40,9 +40,9 @@ function StatusBadge({ output }: { output: ToolOutput }) {
     return (
       <span style={{
         fontSize: '0.65rem', fontWeight: 700, padding: '2px 8px', borderRadius: 20,
-        background: 'color-mix(in srgb, #22c55e 12%, transparent)',
-        color: '#22c55e',
-        border: '1px solid color-mix(in srgb, #22c55e 25%, transparent)',
+        background: 'color-mix(in srgb, var(--success) 12%, transparent)',
+        color: 'var(--success)',
+        border: '1px solid color-mix(in srgb, var(--success) 25%, transparent)',
       }}>
         ✅ Revisado
       </span>
@@ -52,9 +52,9 @@ function StatusBadge({ output }: { output: ToolOutput }) {
   return (
     <span style={{
       fontSize: '0.65rem', fontWeight: 700, padding: '2px 8px', borderRadius: 20,
-      background: 'color-mix(in srgb, hsl(38,92%,55%) 12%, transparent)',
-      color: 'hsl(38,92%,60%)',
-      border: '1px solid color-mix(in srgb, hsl(38,92%,55%) 25%, transparent)',
+      background: 'color-mix(in srgb, var(--warning) 12%, transparent)',
+      color: 'var(--warning)',
+      border: '1px solid color-mix(in srgb, var(--warning) 25%, transparent)',
     }}>
       🕐 Pendiente revisión
     </span>
@@ -114,7 +114,7 @@ function OutputRow({
     <div style={{
       background: 'var(--color-bg-card)',
       border: isReady && !isReviewed
-        ? '1px solid color-mix(in srgb, hsl(38,92%,55%) 30%, var(--color-border))'
+        ? '1px solid color-mix(in srgb, var(--warning) 30%, var(--color-border))'
         : '1px solid var(--color-border)',
       borderRadius: 10,
       overflow: 'hidden',
@@ -145,7 +145,7 @@ function OutputRow({
           <button className="btn-ghost"
             onClick={(e) => { e.stopPropagation(); void handleDelete(); }}
             disabled={deleting}
-            style={{ padding: '4px 8px', display: 'flex', alignItems: 'center', color: '#ef4444' }}>
+            style={{ padding: '4px 8px', display: 'flex', alignItems: 'center', color: 'var(--danger)' }}>
             <Trash2 size={12} />
           </button>
           {expanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
@@ -166,9 +166,9 @@ function OutputRow({
             <div style={{
               padding: '10px 16px', borderTop: '1px solid var(--color-border)',
               display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-              background: 'color-mix(in srgb, hsl(38,92%,55%) 5%, var(--color-bg-secondary))',
+              background: 'color-mix(in srgb, var(--warning) 5%, var(--color-bg-secondary))',
             }}>
-              <span style={{ fontSize: '0.78rem', color: 'hsl(38,92%,60%)' }}>
+              <span style={{ fontSize: '0.78rem', color: 'var(--warning)' }}>
                 📤 Juanca marcó esta estrategia como lista para revisar
               </span>
               <button
@@ -177,7 +177,7 @@ function OutputRow({
                 style={{
                   display: 'flex', alignItems: 'center', gap: 6, padding: '6px 14px',
                   borderRadius: 8, border: 'none', cursor: reviewing ? 'default' : 'pointer',
-                  background: '#22c55e', color: '#000', fontSize: '0.78rem', fontWeight: 700,
+                  background: 'var(--success)', color: '#000', fontSize: '0.78rem', fontWeight: 700,
                   opacity: reviewing ? 0.6 : 1,
                 }}
               >
@@ -189,8 +189,8 @@ function OutputRow({
           {isReviewed && (
             <div style={{
               padding: '8px 16px', borderTop: '1px solid var(--color-border)',
-              fontSize: '0.72rem', color: '#22c55e',
-              background: 'color-mix(in srgb, #22c55e 4%, var(--color-bg-secondary))',
+              fontSize: '0.72rem', color: 'var(--success)',
+              background: 'color-mix(in srgb, var(--success) 4%, var(--color-bg-secondary))',
             }}>
               ✅ Revisado por {String(output.inputs['reviewed_by'])} · {output.inputs['reviewed_at'] ? formatDate(String(output.inputs['reviewed_at'])) : ''}
             </div>
@@ -249,9 +249,9 @@ export function AIToolsHistory() {
           onClick={() => setFilterPendiente((p) => !p)}
           style={{
             display: 'flex', alignItems: 'center', gap: 6, padding: '6px 12px',
-            borderRadius: 8, border: `1px solid ${filterPendiente ? 'hsl(38,92%,55%)' : 'var(--color-border)'}`,
-            background: filterPendiente ? 'color-mix(in srgb, hsl(38,92%,55%) 12%, transparent)' : 'transparent',
-            color: filterPendiente ? 'hsl(38,92%,60%)' : 'var(--color-text-muted)',
+            borderRadius: 8, border: `1px solid ${filterPendiente ? 'var(--warning)' : 'var(--color-border)'}`,
+            background: filterPendiente ? 'color-mix(in srgb, var(--warning) 12%, transparent)' : 'transparent',
+            color: filterPendiente ? 'var(--warning)' : 'var(--color-text-muted)',
             fontSize: '0.78rem', fontWeight: 600, cursor: 'pointer',
           }}
         >

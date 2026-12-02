@@ -13,9 +13,9 @@ const CARD: CSSProperties = {
   background: 'oklch(0.14 0.03 250 / 88%)',
   backdropFilter: 'blur(24px)',
   WebkitBackdropFilter: 'blur(24px)',
-  border: '1px solid oklch(0.72 0.18 262 / 22%)',
+  border: '1px solid var(--cyan)',
   borderRadius: 20,
-  boxShadow: '0 0 60px oklch(0.72 0.18 262 / 10%), 0 24px 64px oklch(0 0 0 / 40%)',
+  boxShadow: '0 0 60px var(--cyan), 0 24px 64px oklch(0 0 0 / 40%)',
 };
 
 type FocusState = { email: boolean; password: boolean };
@@ -29,7 +29,7 @@ function floatingLabel(value: string, focused: boolean): CSSProperties {
     transform: up ? 'none' : 'translateY(-50%)',
     transition: 'top 0.18s ease, transform 0.18s ease, font-size 0.18s ease, color 0.18s ease',
     fontSize: up ? '0.6rem' : '0.88rem',
-    color: focused ? 'oklch(0.72 0.18 262)' : 'oklch(1 0 0 / 38%)',
+    color: focused ? 'var(--cyan)' : 'oklch(1 0 0 / 38%)',
     pointerEvents: 'none',
     letterSpacing: up ? '0.08em' : 'normal',
     fontFamily: up ? 'JetBrains Mono, monospace' : 'inherit',
@@ -43,9 +43,9 @@ function inputWrap(focused: boolean): CSSProperties {
     display: 'flex',
     alignItems: 'center',
     background: 'oklch(1 0 0 / 4%)',
-    border: `1px solid ${focused ? 'oklch(0.72 0.18 262 / 55%)' : 'oklch(1 0 0 / 10%)'}`,
+    border: `1px solid ${focused ? 'var(--cyan)' : 'oklch(1 0 0 / 10%)'}`,
     borderRadius: 10,
-    boxShadow: focused ? '0 0 0 3px oklch(0.72 0.18 262 / 10%)' : 'none',
+    boxShadow: focused ? '0 0 0 3px var(--cyan)' : 'none',
     transition: 'border-color 0.15s, box-shadow 0.15s',
     height: 54,
     overflow: 'hidden',
@@ -87,7 +87,7 @@ export function LoginPage() {
   const iconColor = (f: boolean) => ({
     position: 'absolute' as const,
     left: 16,
-    color: f ? 'oklch(0.72 0.18 262)' : 'oklch(1 0 0 / 30%)',
+    color: f ? 'var(--cyan)' : 'oklch(1 0 0 / 30%)',
     transition: 'color 0.15s',
     pointerEvents: 'none' as const,
     flexShrink: 0,
@@ -130,12 +130,12 @@ export function LoginPage() {
               letterSpacing: '-0.01em',
             }}
           >
-            Growth Strategy<span style={{ color: 'oklch(0.72 0.18 262)' }}>.</span>
+            Growth Strategy<span style={{ color: 'var(--cyan)' }}>.</span>
           </div>
           <div
             style={{
               fontSize: '0.62rem',
-              color: 'oklch(0.72 0.18 262 / 60%)',
+              color: 'var(--cyan)',
               letterSpacing: '0.2em',
               marginTop: 6,
               fontFamily: 'JetBrains Mono, monospace',
@@ -198,7 +198,7 @@ export function LoginPage() {
               style={{
                 margin: 0,
                 fontSize: '0.76rem',
-                color: 'hsl(0,84%,65%)',
+                color: 'var(--danger)',
                 textAlign: 'center',
                 fontFamily: 'JetBrains Mono, monospace',
               }}
@@ -214,10 +214,10 @@ export function LoginPage() {
               marginTop: 8,
               width: '100%',
               height: 48,
-              background: loading ? 'oklch(0.72 0.18 262 / 50%)' : 'oklch(0.72 0.18 262)',
+              background: loading ? 'var(--cyan)' : 'var(--cyan)',
               border: 'none',
               borderRadius: 10,
-              color: 'oklch(0.12 0.03 250)',
+              color: 'var(--on-accent)',
               fontWeight: 700,
               fontSize: '0.8rem',
               letterSpacing: '0.08em',
@@ -227,7 +227,7 @@ export function LoginPage() {
               alignItems: 'center',
               justifyContent: 'center',
               gap: 8,
-              boxShadow: loading ? 'none' : '0 0 24px oklch(0.72 0.18 262 / 40%)',
+              boxShadow: loading ? 'none' : '0 0 24px var(--cyan)',
               transition: 'background 0.2s, box-shadow 0.2s, filter 0.15s',
             }}
             onMouseEnter={(e) => {

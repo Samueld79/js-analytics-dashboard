@@ -148,7 +148,7 @@ export function ClientCard({ data: d, onHide }: { data: ClientCardData; onHide?:
                 {d.campaignCount > 0 ? d.campaignCount : '—'}
               </span>
               {campaignDelta !== null && (
-                <p style={{ margin: '3px 0 0', fontSize: '0.58rem', fontFamily: 'JetBrains Mono, monospace', fontWeight: 600, color: campaignDelta >= 0 ? '#22c55e' : '#ef4444' }}>
+                <p style={{ margin: '3px 0 0', fontSize: '0.58rem', fontFamily: 'JetBrains Mono, monospace', fontWeight: 600, color: campaignDelta >= 0 ? 'var(--success)' : 'var(--danger)' }}>
                   {campaignDelta >= 0 ? '↑' : '↓'} {Math.abs(campaignDelta)} {Math.abs(campaignDelta) === 1 ? 'campaña' : 'campañas'} vs mes ant.
                 </p>
               )}
@@ -200,7 +200,7 @@ export function ClientCard({ data: d, onHide }: { data: ClientCardData; onHide?:
                   </span>
                 </div>
               ) : (
-                <div style={{ marginTop: 8, fontSize: '0.64rem', fontWeight: 700, fontFamily: 'JetBrains Mono, monospace', color: goalMet ? '#22c55e' : '#ef4444' }}>
+                <div style={{ marginTop: 8, fontSize: '0.64rem', fontWeight: 700, fontFamily: 'JetBrains Mono, monospace', color: goalMet ? 'var(--success)' : 'var(--danger)' }}>
                   {goalMet ? '✓ Cumplió la meta' : '✗ No cumplió la meta'} ({goalPct}%)
                 </div>
               )}

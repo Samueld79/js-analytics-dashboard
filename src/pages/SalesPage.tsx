@@ -87,17 +87,17 @@ function actionBtn(variant: 'cyan' | 'red' | 'muted') {
     background: '',
     color: '',
   };
-  if (variant === 'cyan') return { ...base, background: 'hsl(180 100% 45% / 0.15)', color: 'hsl(180,100%,55%)' };
-  if (variant === 'red') return { ...base, background: 'hsl(0 84% 60% / 0.12)', color: 'hsl(0,84%,65%)' };
-  return { ...base, background: 'rgba(255,255,255,0.06)', color: 'hsl(215,15%,55%)' };
+  if (variant === 'cyan') return { ...base, background: 'color-mix(in srgb, var(--cyan) 15%, transparent)', color: 'var(--cyan)' };
+  if (variant === 'red') return { ...base, background: 'color-mix(in srgb, var(--danger) 12%, transparent)', color: 'var(--danger)' };
+  return { ...base, background: 'color-mix(in srgb, var(--fg) 6%, transparent)', color: 'var(--fg-2)' };
 }
 
 const QUICK_INPUT: React.CSSProperties = {
   flex: 1,
   padding: '5px 8px',
   fontSize: '0.8rem',
-  background: 'rgba(255,255,255,0.05)',
-  border: '1px solid rgba(255,255,255,0.1)',
+  background: 'color-mix(in srgb, var(--fg) 5%, transparent)',
+  border: '1px solid color-mix(in srgb, var(--fg) 10%, transparent)',
   borderRadius: 6,
   color: 'inherit',
   minWidth: 0,
@@ -499,7 +499,7 @@ export function SalesPage() {
                 style={{
                   fontSize: '0.78rem',
                   marginBottom: 10,
-                  color: feedback.isError ? 'hsl(0,84%,65%)' : 'hsl(145,100%,45%)',
+                  color: feedback.isError ? 'var(--danger)' : 'var(--success)',
                 }}
               >
                 {feedback.msg}
@@ -527,7 +527,7 @@ export function SalesPage() {
                       const isEditing = editingSaleId === sale.id;
                       return (
                         <tr key={sale.id}>
-                          <td style={{ fontSize: '0.8rem', color: 'hsl(215,15%,55%)' }}>
+                          <td style={{ fontSize: '0.8rem', color: 'var(--fg-2)' }}>
                             {shortDate(sale.date)}
                           </td>
                           <td style={{ fontSize: '0.82rem' }}>{client?.name ?? '—'}</td>
@@ -542,8 +542,8 @@ export function SalesPage() {
                                   width: 120,
                                   padding: '4px 8px',
                                   fontSize: '0.82rem',
-                                  background: 'rgba(255,255,255,0.06)',
-                                  border: '1px solid hsl(180 100% 50% / 0.3)',
+                                  background: 'color-mix(in srgb, var(--fg) 6%, transparent)',
+                                  border: '1px solid color-mix(in srgb, var(--cyan) 30%, transparent)',
                                   borderRadius: 6,
                                   color: 'inherit',
                                 }}
@@ -609,7 +609,7 @@ export function SalesPage() {
                                 )
                               ) : (
                                 <span
-                                  style={{ fontSize: '0.7rem', color: 'hsl(215,15%,38%)' }}
+                                  style={{ fontSize: '0.7rem', color: 'var(--fg-muted)' }}
                                 >
                                   —
                                 </span>
@@ -633,7 +633,7 @@ export function SalesPage() {
                   marginTop: 14,
                   alignItems: 'center',
                   paddingTop: 12,
-                  borderTop: '1px solid rgba(255,255,255,0.06)',
+                  borderTop: '1px solid color-mix(in srgb, var(--fg) 6%, transparent)',
                 }}
               >
                 <select
@@ -696,7 +696,7 @@ export function SalesPage() {
           {/* Subtle background glow */}
           <div style={{
             position: 'absolute', inset: 0, borderRadius: 12,
-            background: 'radial-gradient(ellipse 60% 40% at 50% 100%, hsl(180 100% 50% / 0.04) 0%, transparent 70%)',
+            background: 'radial-gradient(ellipse 60% 40% at 50% 100%, color-mix(in srgb, var(--cyan) 4%, transparent) 0%, transparent 70%)',
             pointerEvents: 'none',
           }} />
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, position: 'relative' }}>
@@ -713,11 +713,11 @@ export function SalesPage() {
             <AreaChart data={salesByMonth} margin={{ top: 12, right: 4, left: 0, bottom: 0 }}>
               <defs>
                 <linearGradient id="salesLineGrad" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="hsl(180,100%,55%)" />
+                  <stop offset="0%" stopColor="var(--cyan)" />
                   <stop offset="100%" stopColor="hsl(280,80%,65%)" />
                 </linearGradient>
                 <linearGradient id="salesAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="hsl(180,100%,55%)" stopOpacity={0.22} />
+                  <stop offset="0%" stopColor="var(--cyan)" stopOpacity={0.22} />
                   <stop offset="60%" stopColor="hsl(240,80%,60%)" stopOpacity={0.07} />
                   <stop offset="100%" stopColor="hsl(280,80%,65%)" stopOpacity={0} />
                 </linearGradient>
@@ -754,9 +754,9 @@ export function SalesPage() {
                   fontFamily: 'JetBrains Mono',
                   color: 'var(--color-tooltip-text)',
                   backdropFilter: 'blur(12px)',
-                  boxShadow: '0 4px 24px hsl(180 100% 50% / 0.12)',
+                  boxShadow: '0 4px 24px color-mix(in srgb, var(--cyan) 12%, transparent)',
                 }}
-                cursor={{ stroke: 'hsl(180 100% 50% / 0.3)', strokeWidth: 1, strokeDasharray: '4 4' }}
+                cursor={{ stroke: 'color-mix(in srgb, var(--cyan) 30%, transparent)', strokeWidth: 1, strokeDasharray: '4 4' }}
               />
               <Area
                 type="monotone"
@@ -774,14 +774,14 @@ export function SalesPage() {
                       cx={cx}
                       cy={cy}
                       r={isActive ? 6 : 4}
-                      fill={isActive ? 'hsl(180,100%,65%)' : 'hsl(180,100%,55%)'}
-                      stroke={isActive ? 'hsl(180,100%,85%)' : 'hsl(180,100%,30%)'}
+                      fill={isActive ? 'var(--cyan)' : 'var(--cyan)'}
+                      stroke={isActive ? 'var(--cyan)' : 'var(--cyan)'}
                       strokeWidth={isActive ? 2 : 1.5}
-                      style={{ filter: `drop-shadow(0 0 ${isActive ? 8 : 4}px hsl(180,100%,55%))` }}
+                      style={{ filter: `drop-shadow(0 0 ${isActive ? 8 : 4}px var(--cyan))` }}
                     />
                   );
                 }}
-                activeDot={{ r: 7, fill: 'hsl(180,100%,65%)', stroke: 'hsl(180,100%,85%)', strokeWidth: 2, style: { filter: 'drop-shadow(0 0 8px hsl(180,100%,55%))' } }}
+                activeDot={{ r: 7, fill: 'var(--cyan)', stroke: 'var(--cyan)', strokeWidth: 2, style: { filter: 'drop-shadow(0 0 8px var(--cyan))' } }}
                 animationDuration={900}
                 animationEasing="ease-out"
               />

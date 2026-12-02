@@ -10,7 +10,7 @@ function CreativeDescription({ text }: { text: string }) {
         target="_blank"
         rel="noreferrer"
         style={{
-          fontSize: '0.75rem', color: 'hsl(180,100%,55%)', textDecoration: 'none',
+          fontSize: '0.75rem', color: 'var(--cyan)', textDecoration: 'none',
           display: 'inline-flex', alignItems: 'center', gap: 4,
           overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis', maxWidth: '100%',
         }}
@@ -25,15 +25,15 @@ function CreativeDescription({ text }: { text: string }) {
     return (
       <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 2 }}>
         {parts.map((part, i) => (
-          <li key={i} style={{ display: 'flex', gap: 6, alignItems: 'flex-start', fontSize: '0.77rem', color: '#8094b8' }}>
-            <span style={{ color: 'hsl(180,100%,50%)', flexShrink: 0, lineHeight: 1.5 }}>•</span>
+          <li key={i} style={{ display: 'flex', gap: 6, alignItems: 'flex-start', fontSize: '0.77rem', color: 'var(--fg-2)' }}>
+            <span style={{ color: 'var(--cyan)', flexShrink: 0, lineHeight: 1.5 }}>•</span>
             <span style={{ wordBreak: 'break-word' }}>{part}</span>
           </li>
         ))}
       </ul>
     );
   }
-  return <span style={{ fontSize: '0.77rem', color: '#8094b8', wordBreak: 'break-word' }}>{trimmed}</span>;
+  return <span style={{ fontSize: '0.77rem', color: 'var(--fg-2)', wordBreak: 'break-word' }}>{trimmed}</span>;
 }
 import type {
   CampaignEntry,
@@ -58,15 +58,15 @@ import { formatCop, statusLabel } from '../lib/utils';
 function LeadsFieldRow({ label, value }: { label: string; value: string }) {
   if (!value) return null;
   return (
-    <div style={{ fontSize: '0.76rem', color: '#8094b8' }}>
-      <span style={{ fontSize: '0.65rem', color: 'rgba(245,158,11,0.7)', marginRight: 5 }}>{label}</span>
+    <div style={{ fontSize: '0.76rem', color: 'var(--fg-2)' }}>
+      <span style={{ fontSize: '0.65rem', color: 'color-mix(in srgb, var(--warning) 70%, transparent)', marginRight: 5 }}>{label}</span>
       {value}
     </div>
   );
 }
 
 function LeadsSummary({ camp }: { camp: StrategyCampaign }) {
-  const amber = '#f59e0b';
+  const amber = 'var(--warning)';
   const sectionLabel: React.CSSProperties = { fontSize: '0.58rem', fontWeight: 700, color: amber, letterSpacing: '0.1em', display: 'block', marginBottom: 5, fontFamily: 'JetBrains Mono, monospace' };
   const convLoc = camp.leadsConversionLocation;
   const iForm = camp.leadsInstantForm as LeadsInstantForm | null | undefined;
@@ -78,12 +78,12 @@ function LeadsSummary({ camp }: { camp: StrategyCampaign }) {
   if (!convLoc && !post && !met) return null;
 
   return (
-    <div style={{ borderTop: '1px solid rgba(245,158,11,0.1)', padding: '10px 16px', display: 'flex', flexDirection: 'column', gap: 10, background: 'rgba(245,158,11,0.02)' }}>
+    <div style={{ borderTop: '1px solid color-mix(in srgb, var(--warning) 10%, transparent)', padding: '10px 16px', display: 'flex', flexDirection: 'column', gap: 10, background: 'color-mix(in srgb, var(--warning) 2%, transparent)' }}>
       {/* Conversion location badge */}
       {convLoc && (
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <span style={{ fontSize: '0.6rem', fontWeight: 700, color: amber, letterSpacing: '0.08em' }}>CONVERSIÓN</span>
-          <span style={{ padding: '2px 9px', borderRadius: 10, fontSize: '0.68rem', fontWeight: 700, background: 'rgba(245,158,11,0.15)', color: amber, border: '1px solid rgba(245,158,11,0.25)' }}>
+          <span style={{ padding: '2px 9px', borderRadius: 10, fontSize: '0.68rem', fontWeight: 700, background: 'color-mix(in srgb, var(--warning) 15%, transparent)', color: amber, border: '1px solid color-mix(in srgb, var(--warning) 25%, transparent)' }}>
             {convLoc}
           </span>
         </div>
@@ -91,17 +91,17 @@ function LeadsSummary({ camp }: { camp: StrategyCampaign }) {
 
       {/* Instant form summary */}
       {iForm && (
-        <div style={{ padding: '8px 10px', borderRadius: 6, border: '1px solid rgba(245,158,11,0.15)', background: 'rgba(255,255,255,0.01)' }}>
+        <div style={{ padding: '8px 10px', borderRadius: 6, border: '1px solid color-mix(in srgb, var(--warning) 15%, transparent)', background: 'color-mix(in srgb, var(--fg) 1%, transparent)' }}>
           <span style={sectionLabel}>FORMULARIO INSTANTÁNEO</span>
           <LeadsFieldRow label="Nombre" value={iForm.formName ?? ''} />
           <LeadsFieldRow label="Tipo" value={iForm.formType === 'volume' ? 'Más volumen' : iForm.formType === 'intent' ? 'Mayor intención' : ''} />
           <LeadsFieldRow label="Título" value={iForm.introTitle ?? ''} />
           {(iForm.questions ?? []).filter(q => q.enabled).length > 0 && (
             <div style={{ marginTop: 5 }}>
-              <span style={{ fontSize: '0.62rem', color: 'rgba(245,158,11,0.6)', display: 'block', marginBottom: 3 }}>PREGUNTAS ACTIVAS</span>
+              <span style={{ fontSize: '0.62rem', color: 'color-mix(in srgb, var(--warning) 60%, transparent)', display: 'block', marginBottom: 3 }}>PREGUNTAS ACTIVAS</span>
               <ol style={{ margin: 0, paddingLeft: 16, display: 'flex', flexDirection: 'column', gap: 2 }}>
                 {(iForm.questions ?? []).filter(q => q.enabled).map((q, i) => (
-                  <li key={i} style={{ fontSize: '0.74rem', color: '#8094b8' }}>{q.label}</li>
+                  <li key={i} style={{ fontSize: '0.74rem', color: 'var(--fg-2)' }}>{q.label}</li>
                 ))}
               </ol>
             </div>
@@ -112,11 +112,11 @@ function LeadsSummary({ camp }: { camp: StrategyCampaign }) {
 
       {/* Messages summary */}
       {msgs && (
-        <div style={{ padding: '8px 10px', borderRadius: 6, border: '1px solid rgba(245,158,11,0.15)', background: 'rgba(255,255,255,0.01)' }}>
+        <div style={{ padding: '8px 10px', borderRadius: 6, border: '1px solid color-mix(in srgb, var(--warning) 15%, transparent)', background: 'color-mix(in srgb, var(--fg) 1%, transparent)' }}>
           <span style={sectionLabel}>CONFIGURACIÓN DE MENSAJES</span>
           {(msgs.platforms ?? []).length > 0 && (
             <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', marginBottom: 4 }}>
-              {msgs.platforms!.map((p) => <span key={p} style={{ padding: '1px 8px', borderRadius: 4, fontSize: '0.66rem', background: 'rgba(245,158,11,0.12)', color: amber }}>{p}</span>)}
+              {msgs.platforms!.map((p) => <span key={p} style={{ padding: '1px 8px', borderRadius: 4, fontSize: '0.66rem', background: 'color-mix(in srgb, var(--warning) 12%, transparent)', color: amber }}>{p}</span>)}
             </div>
           )}
           <LeadsFieldRow label="Saludo" value={msgs.greeting ?? ''} />
@@ -125,7 +125,7 @@ function LeadsSummary({ camp }: { camp: StrategyCampaign }) {
 
       {/* Landing summary */}
       {land && (
-        <div style={{ padding: '8px 10px', borderRadius: 6, border: '1px solid rgba(245,158,11,0.15)', background: 'rgba(255,255,255,0.01)' }}>
+        <div style={{ padding: '8px 10px', borderRadius: 6, border: '1px solid color-mix(in srgb, var(--warning) 15%, transparent)', background: 'color-mix(in srgb, var(--fg) 1%, transparent)' }}>
           <span style={sectionLabel}>LANDING PAGE</span>
           <LeadsFieldRow label="URL" value={land.landingUrl ?? ''} />
           <LeadsFieldRow label="Headline" value={land.headline ?? ''} />
@@ -135,44 +135,44 @@ function LeadsSummary({ camp }: { camp: StrategyCampaign }) {
 
       {/* Post-lead */}
       {post && (
-        <div style={{ padding: '8px 10px', borderRadius: 6, border: '1px solid rgba(245,158,11,0.1)', background: 'rgba(255,255,255,0.01)', display: 'flex', flexWrap: 'wrap', gap: 12 }}>
+        <div style={{ padding: '8px 10px', borderRadius: 6, border: '1px solid color-mix(in srgb, var(--warning) 10%, transparent)', background: 'color-mix(in srgb, var(--fg) 1%, transparent)', display: 'flex', flexWrap: 'wrap', gap: 12 }}>
           <span style={sectionLabel}>FLUJO POST-LEAD</span>
           <LeadsFieldRow label="Canal" value={post.contactChannel ?? ''} />
           <LeadsFieldRow label="Respuesta" value={post.responseTime ?? ''} />
           <LeadsFieldRow label="Responsable" value={post.responsible ?? ''} />
-          {post.followUpMessage && <div style={{ fontSize: '0.74rem', color: '#8094b8', fontStyle: 'italic', width: '100%' }}>{post.followUpMessage}</div>}
+          {post.followUpMessage && <div style={{ fontSize: '0.74rem', color: 'var(--fg-2)', fontStyle: 'italic', width: '100%' }}>{post.followUpMessage}</div>}
         </div>
       )}
 
       {/* Metrics */}
       {met && (
-        <div style={{ padding: '8px 10px', borderRadius: 6, border: '1px solid rgba(245,158,11,0.1)', background: 'rgba(255,255,255,0.01)' }}>
+        <div style={{ padding: '8px 10px', borderRadius: 6, border: '1px solid color-mix(in srgb, var(--warning) 10%, transparent)', background: 'color-mix(in srgb, var(--fg) 1%, transparent)' }}>
           <span style={sectionLabel}>MÉTRICAS OBJETIVO</span>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 5 }}>
             {met.expectedCpl != null && (
-              <div style={{ padding: '4px 10px', borderRadius: 6, background: 'rgba(245,158,11,0.12)', border: '1px solid rgba(245,158,11,0.2)', textAlign: 'center' }}>
-                <div style={{ fontSize: '0.58rem', color: 'rgba(245,158,11,0.7)', fontWeight: 700 }}>CPL ESPERADO</div>
+              <div style={{ padding: '4px 10px', borderRadius: 6, background: 'color-mix(in srgb, var(--warning) 12%, transparent)', border: '1px solid color-mix(in srgb, var(--warning) 20%, transparent)', textAlign: 'center' }}>
+                <div style={{ fontSize: '0.58rem', color: 'color-mix(in srgb, var(--warning) 70%, transparent)', fontWeight: 700 }}>CPL ESPERADO</div>
                 <div style={{ fontSize: '0.82rem', color: amber, fontWeight: 700, fontFamily: 'JetBrains Mono, monospace' }}>
                   ${met.expectedCpl.toLocaleString('es-CO')}
                 </div>
               </div>
             )}
             {met.expectedCtr && (
-              <div style={{ padding: '4px 10px', borderRadius: 6, background: 'rgba(245,158,11,0.12)', border: '1px solid rgba(245,158,11,0.2)', textAlign: 'center' }}>
-                <div style={{ fontSize: '0.58rem', color: 'rgba(245,158,11,0.7)', fontWeight: 700 }}>CTR</div>
+              <div style={{ padding: '4px 10px', borderRadius: 6, background: 'color-mix(in srgb, var(--warning) 12%, transparent)', border: '1px solid color-mix(in srgb, var(--warning) 20%, transparent)', textAlign: 'center' }}>
+                <div style={{ fontSize: '0.58rem', color: 'color-mix(in srgb, var(--warning) 70%, transparent)', fontWeight: 700 }}>CTR</div>
                 <div style={{ fontSize: '0.82rem', color: amber, fontWeight: 700, fontFamily: 'JetBrains Mono, monospace' }}>{met.expectedCtr}</div>
               </div>
             )}
             {met.monthlyLeadsGoal != null && (
-              <div style={{ padding: '4px 10px', borderRadius: 6, background: 'rgba(245,158,11,0.12)', border: '1px solid rgba(245,158,11,0.2)', textAlign: 'center' }}>
-                <div style={{ fontSize: '0.58rem', color: 'rgba(245,158,11,0.7)', fontWeight: 700 }}>META / MES</div>
+              <div style={{ padding: '4px 10px', borderRadius: 6, background: 'color-mix(in srgb, var(--warning) 12%, transparent)', border: '1px solid color-mix(in srgb, var(--warning) 20%, transparent)', textAlign: 'center' }}>
+                <div style={{ fontSize: '0.58rem', color: 'color-mix(in srgb, var(--warning) 70%, transparent)', fontWeight: 700 }}>META / MES</div>
                 <div style={{ fontSize: '0.82rem', color: amber, fontWeight: 700, fontFamily: 'JetBrains Mono, monospace' }}>{met.monthlyLeadsGoal} leads</div>
               </div>
             )}
           </div>
           {(met.kpiChecklist ?? []).length > 0 && (
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
-              {met.kpiChecklist!.map((k) => <span key={k} style={{ padding: '1px 7px', borderRadius: 4, fontSize: '0.64rem', background: 'rgba(245,158,11,0.1)', color: amber }}>{k}</span>)}
+              {met.kpiChecklist!.map((k) => <span key={k} style={{ padding: '1px 7px', borderRadius: 4, fontSize: '0.64rem', background: 'color-mix(in srgb, var(--warning) 10%, transparent)', color: amber }}>{k}</span>)}
             </div>
           )}
         </div>
@@ -405,8 +405,8 @@ export function StrategyDetailModal({
                     key={`${creative.type ?? 'creative'}-${index}`}
                     style={{
                       width: '100%', padding: '10px 12px', borderRadius: 8,
-                      background: 'rgba(255,255,255,0.02)',
-                      border: '1px solid rgba(255,255,255,0.08)',
+                      background: 'color-mix(in srgb, var(--fg) 2%, transparent)',
+                      border: '1px solid color-mix(in srgb, var(--fg) 8%, transparent)',
                       display: 'flex', flexDirection: 'column', gap: 5,
                       wordBreak: 'break-word', overflowWrap: 'break-word', boxSizing: 'border-box',
                     }}
@@ -421,7 +421,7 @@ export function StrategyDetailModal({
                         target="_blank"
                         rel="noreferrer"
                         style={{
-                          fontSize: '0.75rem', color: 'hsl(180,100%,55%)', textDecoration: 'none',
+                          fontSize: '0.75rem', color: 'var(--cyan)', textDecoration: 'none',
                           display: 'inline-flex', alignItems: 'center', gap: 4,
                           overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis', maxWidth: '100%',
                         }}
@@ -503,25 +503,25 @@ export function StrategyDetailModal({
                 {richCampaigns.map((camp, idx) => {
                   const isOpen = expandedCampaigns.has(idx);
                   const objColors: Record<string, { bg: string; color: string }> = {
-                    Reconocimiento: { bg: 'hsl(180 100% 50% / 0.12)', color: 'hsl(180,100%,55%)' },
-                    Tráfico: { bg: 'hsl(215 80% 55% / 0.15)', color: 'hsl(215,80%,70%)' },
+                    Reconocimiento: { bg: 'color-mix(in srgb, var(--cyan) 12%, transparent)', color: 'var(--cyan)' },
+                    Tráfico: { bg: 'color-mix(in srgb, var(--fg-2) 15%, transparent)', color: 'var(--fg-2)' },
                     Interacción: { bg: 'hsl(280 80% 60% / 0.15)', color: 'hsl(280,80%,70%)' },
-                    Ventas: { bg: 'hsl(145 100% 45% / 0.12)', color: 'hsl(145,100%,55%)' },
-                    'Generación de leads': { bg: 'hsl(38 100% 55% / 0.12)', color: 'hsl(38,100%,60%)' },
+                    Ventas: { bg: 'color-mix(in srgb, var(--success) 12%, transparent)', color: 'var(--success)' },
+                    'Generación de leads': { bg: 'color-mix(in srgb, var(--warning) 12%, transparent)', color: 'var(--warning)' },
                     Mensajes: { bg: 'hsl(320 80% 60% / 0.12)', color: 'hsl(320,80%,65%)' },
-                    General: { bg: 'rgba(255,255,255,0.07)', color: 'hsl(215,15%,55%)' },
+                    General: { bg: 'color-mix(in srgb, var(--fg) 7%, transparent)', color: 'var(--fg-2)' },
                   };
                   const objStyle = objColors[camp.objective ?? 'General'] ?? objColors.General;
                   return (
                     <div
                       key={idx}
-                      style={{ borderRadius: 10, border: '1px solid rgba(255,255,255,0.1)', background: 'rgba(255,255,255,0.02)', overflow: 'hidden' }}
+                      style={{ borderRadius: 10, border: '1px solid color-mix(in srgb, var(--fg) 10%, transparent)', background: 'color-mix(in srgb, var(--fg) 2%, transparent)', overflow: 'hidden' }}
                     >
                       {/* Campaign header (clickable) */}
                       <button
                         type="button"
                         onClick={() => toggleCampaign(idx)}
-                        style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, padding: '11px 16px', background: 'rgba(255,255,255,0.03)', border: 'none', cursor: 'pointer', textAlign: 'left' }}
+                        style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, padding: '11px 16px', background: 'color-mix(in srgb, var(--fg) 3%, transparent)', border: 'none', cursor: 'pointer', textAlign: 'left' }}
                       >
                         <div style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 1, minWidth: 0, flexWrap: 'wrap' }}>
                           <span style={{ fontWeight: 700, fontSize: '0.9rem', color: '#d8e7ff' }}>{camp.name}</span>
@@ -531,24 +531,24 @@ export function StrategyDetailModal({
                             </span>
                           )}
                           {camp.budgetType && (
-                            <span style={{ padding: '2px 7px', borderRadius: 5, fontSize: '0.62rem', fontWeight: 700, background: 'hsl(180 100% 50% / 0.1)', color: 'hsl(180,100%,55%)', border: '1px solid hsl(180 100% 50% / 0.2)', flexShrink: 0, fontFamily: 'JetBrains Mono, monospace' }}>
+                            <span style={{ padding: '2px 7px', borderRadius: 5, fontSize: '0.62rem', fontWeight: 700, background: 'color-mix(in srgb, var(--cyan) 10%, transparent)', color: 'var(--cyan)', border: '1px solid color-mix(in srgb, var(--cyan) 20%, transparent)', flexShrink: 0, fontFamily: 'JetBrains Mono, monospace' }}>
                               {camp.budgetType}
                             </span>
                           )}
                           {camp.budget != null && (
-                            <span style={{ fontSize: '0.78rem', color: 'hsl(145,100%,55%)', fontWeight: 600, fontFamily: 'JetBrains Mono, monospace', flexShrink: 0 }}>
+                            <span style={{ fontSize: '0.78rem', color: 'var(--success)', fontWeight: 600, fontFamily: 'JetBrains Mono, monospace', flexShrink: 0 }}>
                               ${camp.budget.toLocaleString('es-CO')}
                             </span>
                           )}
                           {camp.leadsConversionLocation && (
-                            <span style={{ padding: '2px 7px', borderRadius: 4, fontSize: '0.62rem', fontWeight: 700, background: 'rgba(245,158,11,0.15)', color: '#f59e0b', border: '1px solid rgba(245,158,11,0.25)', flexShrink: 0 }}>
+                            <span style={{ padding: '2px 7px', borderRadius: 4, fontSize: '0.62rem', fontWeight: 700, background: 'color-mix(in srgb, var(--warning) 15%, transparent)', color: 'var(--warning)', border: '1px solid color-mix(in srgb, var(--warning) 25%, transparent)', flexShrink: 0 }}>
                               {camp.leadsConversionLocation}
                             </span>
                           )}
                         </div>
                         {isOpen
-                          ? <ChevronUp size={14} style={{ color: 'hsl(180,100%,50%)', flexShrink: 0 }} />
-                          : <ChevronDown size={14} style={{ color: 'hsl(215,15%,50%)', flexShrink: 0 }} />}
+                          ? <ChevronUp size={14} style={{ color: 'var(--cyan)', flexShrink: 0 }} />
+                          : <ChevronDown size={14} style={{ color: 'var(--fg-muted)', flexShrink: 0 }} />}
                       </button>
 
                       {/* Leads summary (expanded, only for Clientes Potenciales) */}
@@ -558,9 +558,9 @@ export function StrategyDetailModal({
 
                       {/* AdSets (expanded) */}
                       {isOpen && (
-                        <div style={{ borderTop: '1px solid rgba(255,255,255,0.06)', padding: '12px 16px', display: 'flex', flexDirection: 'column', gap: 14 }}>
+                        <div style={{ borderTop: '1px solid color-mix(in srgb, var(--fg) 6%, transparent)', padding: '12px 16px', display: 'flex', flexDirection: 'column', gap: 14 }}>
                           {(camp.adsets ?? []).length === 0 && (
-                            <span style={{ fontSize: '0.76rem', color: 'hsl(215,15%,40%)' }}>Sin conjuntos de anuncios</span>
+                            <span style={{ fontSize: '0.76rem', color: 'var(--fg-muted)' }}>Sin conjuntos de anuncios</span>
                           )}
                           {(camp.adsets ?? []).map((adset, adsetIdx) => {
                             const effectivePlatforms = adset.platforms?.length
@@ -574,29 +574,29 @@ export function StrategyDetailModal({
                                   publicationType: cr.publicationType,
                                   existingUrl: cr.existingUrl,
                                 }));
-                            const sLabel: React.CSSProperties = { fontSize: '0.6rem', fontWeight: 700, color: 'hsl(180,100%,50%)', letterSpacing: '0.08em', display: 'block', marginBottom: 4 };
-                            const fLabel: React.CSSProperties = { fontSize: '0.65rem', color: 'hsl(215,15%,45%)', marginRight: 5 };
-                            const fValue: React.CSSProperties = { fontSize: '0.76rem', color: '#8094b8' };
+                            const sLabel: React.CSSProperties = { fontSize: '0.6rem', fontWeight: 700, color: 'var(--cyan)', letterSpacing: '0.08em', display: 'block', marginBottom: 4 };
+                            const fLabel: React.CSSProperties = { fontSize: '0.65rem', color: 'var(--fg-muted)', marginRight: 5 };
+                            const fValue: React.CSSProperties = { fontSize: '0.76rem', color: 'var(--fg-2)' };
                             return (
                               <div
                                 key={adsetIdx}
-                                style={{ padding: '12px 14px', borderRadius: 8, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)', display: 'flex', flexDirection: 'column', gap: 10 }}
+                                style={{ padding: '12px 14px', borderRadius: 8, background: 'color-mix(in srgb, var(--fg) 3%, transparent)', border: '1px solid color-mix(in srgb, var(--fg) 6%, transparent)', display: 'flex', flexDirection: 'column', gap: 10 }}
                               >
                                 {/* AdSet header: name + age + gender + ABO */}
                                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7, alignItems: 'center' }}>
                                   {adset.name && (
-                                    <span style={{ fontWeight: 700, fontSize: '0.85rem', color: '#c8d8f0' }}>{adset.name}</span>
+                                    <span style={{ fontWeight: 700, fontSize: '0.85rem', color: 'var(--fg)' }}>{adset.name}</span>
                                   )}
-                                  <span style={{ fontSize: '0.7rem', color: 'hsl(215,15%,55%)', fontFamily: 'JetBrains Mono, monospace', background: 'rgba(255,255,255,0.07)', padding: '2px 8px', borderRadius: 4 }}>
+                                  <span style={{ fontSize: '0.7rem', color: 'var(--fg-2)', fontFamily: 'JetBrains Mono, monospace', background: 'color-mix(in srgb, var(--fg) 7%, transparent)', padding: '2px 8px', borderRadius: 4 }}>
                                     {adset.ageMin ?? 18}–{adset.ageMax === 65 ? '65+' : (adset.ageMax ?? 65)} años
                                   </span>
                                   {adset.gender && adset.gender !== 'all' && (
-                                    <span style={{ fontSize: '0.7rem', color: 'hsl(215,15%,55%)', background: 'rgba(255,255,255,0.07)', padding: '2px 8px', borderRadius: 4 }}>
+                                    <span style={{ fontSize: '0.7rem', color: 'var(--fg-2)', background: 'color-mix(in srgb, var(--fg) 7%, transparent)', padding: '2px 8px', borderRadius: 4 }}>
                                       {adset.gender === 'male' ? '♂ Hombres' : '♀ Mujeres'}
                                     </span>
                                   )}
                                   {adset.aboBudgetType != null && adset.aboBudgetAmount != null && (
-                                    <span style={{ fontSize: '0.7rem', color: 'hsl(145,100%,55%)', background: 'hsl(145 100% 45% / 0.12)', padding: '2px 8px', borderRadius: 4, fontFamily: 'JetBrains Mono, monospace' }}>
+                                    <span style={{ fontSize: '0.7rem', color: 'var(--success)', background: 'color-mix(in srgb, var(--success) 12%, transparent)', padding: '2px 8px', borderRadius: 4, fontFamily: 'JetBrains Mono, monospace' }}>
                                       ABO ${adset.aboBudgetAmount.toLocaleString('es-CO')}/{adset.aboBudgetType === 'diario' ? 'día' : 'total'}
                                     </span>
                                   )}
@@ -639,7 +639,7 @@ export function StrategyDetailModal({
 
                                 {/* Audience block */}
                                 {((adset.locations ?? []).length > 0 || adset.detailedTargeting || adset.interests || adset.behaviors || adset.hasCustomAudience || adset.lookalikeAudiences || adset.exclusions) && (
-                                  <div style={{ display: 'flex', flexDirection: 'column', gap: 5, padding: '8px 10px', borderRadius: 6, background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.05)' }}>
+                                  <div style={{ display: 'flex', flexDirection: 'column', gap: 5, padding: '8px 10px', borderRadius: 6, background: 'color-mix(in srgb, var(--fg) 2%, transparent)', border: '1px solid color-mix(in srgb, var(--fg) 5%, transparent)' }}>
                                     <span style={sLabel}>AUDIENCIA</span>
                                     {(adset.locations ?? []).length > 0 && (
                                       <span style={fValue}><span style={fLabel}>Ciudades</span>{adset.locations!.join(' · ')}</span>
@@ -671,7 +671,7 @@ export function StrategyDetailModal({
                                     <span style={sLabel}>PLATAFORMAS</span>
                                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
                                       {effectivePlatforms.map((p) => (
-                                        <span key={p} style={{ padding: '2px 9px', borderRadius: 4, fontSize: '0.67rem', background: 'hsl(180 100% 50% / 0.1)', color: 'hsl(180,100%,55%)', border: '1px solid hsl(180 100% 50% / 0.2)' }}>
+                                        <span key={p} style={{ padding: '2px 9px', borderRadius: 4, fontSize: '0.67rem', background: 'color-mix(in srgb, var(--cyan) 10%, transparent)', color: 'var(--cyan)', border: '1px solid color-mix(in srgb, var(--cyan) 20%, transparent)' }}>
                                           {p}
                                         </span>
                                       ))}
@@ -689,11 +689,11 @@ export function StrategyDetailModal({
 
                                 {/* Adset notes — cyan left border */}
                                 {adset.notes && (
-                                  <div style={{ padding: '8px 10px', borderRadius: 6, borderLeft: '3px solid hsl(180,100%,50%)', background: 'hsl(180 100% 50% / 0.05)' }}>
-                                    <span style={{ fontSize: '0.6rem', fontWeight: 700, color: 'hsl(180,100%,60%)', letterSpacing: '0.08em', display: 'block', marginBottom: 3 }}>
+                                  <div style={{ padding: '8px 10px', borderRadius: 6, borderLeft: '3px solid var(--cyan)', background: 'color-mix(in srgb, var(--cyan) 5%, transparent)' }}>
+                                    <span style={{ fontSize: '0.6rem', fontWeight: 700, color: 'var(--cyan)', letterSpacing: '0.08em', display: 'block', marginBottom: 3 }}>
                                       📋 NOTAS DEL CONJUNTO
                                     </span>
-                                    <p style={{ fontSize: '0.76rem', color: '#8094b8', margin: 0, whiteSpace: 'pre-wrap' }}>{adset.notes}</p>
+                                    <p style={{ fontSize: '0.76rem', color: 'var(--fg-2)', margin: 0, whiteSpace: 'pre-wrap' }}>{adset.notes}</p>
                                   </div>
                                 )}
 
@@ -703,23 +703,23 @@ export function StrategyDetailModal({
                                     <span style={sLabel}>ANUNCIOS ({adsToShow.length})</span>
                                     <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                                       {adsToShow.map((ad, adIdx) => (
-                                        <div key={adIdx} style={{ padding: '8px 11px', borderRadius: 7, background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.05)', display: 'flex', flexDirection: 'column', gap: 5 }}>
+                                        <div key={adIdx} style={{ padding: '8px 11px', borderRadius: 7, background: 'color-mix(in srgb, var(--fg) 3%, transparent)', border: '1px solid color-mix(in srgb, var(--fg) 5%, transparent)', display: 'flex', flexDirection: 'column', gap: 5 }}>
                                           {/* Badges */}
                                           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, alignItems: 'center' }}>
                                             {ad.adType && (
-                                              <span style={{ fontSize: '0.67rem', padding: '2px 8px', borderRadius: 4, fontWeight: 700, background: 'rgba(255,255,255,0.08)', color: '#c0d0f0' }}>
+                                              <span style={{ fontSize: '0.67rem', padding: '2px 8px', borderRadius: 4, fontWeight: 700, background: 'color-mix(in srgb, var(--fg) 8%, transparent)', color: '#c0d0f0' }}>
                                                 {ad.adType}
                                               </span>
                                             )}
                                             {ad.publicationType && (
-                                              <span style={{ fontSize: '0.67rem', padding: '2px 8px', borderRadius: 4, fontWeight: 700, background: ad.publicationType === 'existente' ? 'hsl(38 100% 55% / 0.15)' : 'hsl(145 100% 45% / 0.12)', color: ad.publicationType === 'existente' ? 'hsl(38,100%,60%)' : 'hsl(145,100%,55%)' }}>
+                                              <span style={{ fontSize: '0.67rem', padding: '2px 8px', borderRadius: 4, fontWeight: 700, background: ad.publicationType === 'existente' ? 'color-mix(in srgb, var(--warning) 15%, transparent)' : 'color-mix(in srgb, var(--success) 12%, transparent)', color: ad.publicationType === 'existente' ? 'var(--warning)' : 'var(--success)' }}>
                                                 {ad.publicationType === 'existente' ? '♻️ Publicación existente' : '📝 Publicación nueva'}
                                               </span>
                                             )}
                                           </div>
                                           {/* Existing URL */}
                                           {ad.existingUrl && (
-                                            <a href={ad.existingUrl} target="_blank" rel="noreferrer" style={{ fontSize: '0.72rem', color: 'hsl(180,100%,55%)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 4, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '100%' }}>
+                                            <a href={ad.existingUrl} target="_blank" rel="noreferrer" style={{ fontSize: '0.72rem', color: 'var(--cyan)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 4, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '100%' }}>
                                               <ExternalLink size={11} style={{ flexShrink: 0 }} />
                                               <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{ad.existingUrl}</span>
                                             </a>
@@ -727,8 +727,8 @@ export function StrategyDetailModal({
                                           {/* Reference URL (nueva only) */}
                                           {ad.referenceUrl && (
                                             <div style={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
-                                              <span style={{ fontSize: '0.6rem', color: 'hsl(215,15%,45%)', fontWeight: 700, letterSpacing: '0.06em' }}>🔗 REF. CREATIVA</span>
-                                              <a href={ad.referenceUrl} target="_blank" rel="noreferrer" style={{ fontSize: '0.72rem', color: 'hsl(180,100%,55%)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 4, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '100%' }}>
+                                              <span style={{ fontSize: '0.6rem', color: 'var(--fg-muted)', fontWeight: 700, letterSpacing: '0.06em' }}>🔗 REF. CREATIVA</span>
+                                              <a href={ad.referenceUrl} target="_blank" rel="noreferrer" style={{ fontSize: '0.72rem', color: 'var(--cyan)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 4, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '100%' }}>
                                                 <Link size={11} style={{ flexShrink: 0 }} />
                                                 <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{ad.referenceUrl}</span>
                                               </a>
@@ -736,16 +736,16 @@ export function StrategyDetailModal({
                                           )}
                                           {/* Description / copy */}
                                           {ad.description && (
-                                            <p style={{ fontSize: '0.76rem', color: '#8094b8', margin: 0, whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>{ad.description}</p>
+                                            <p style={{ fontSize: '0.76rem', color: 'var(--fg-2)', margin: 0, whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>{ad.description}</p>
                                           )}
                                           {/* Leads copies V1/V2/V3 */}
                                           {(ad.copyV1 || ad.copyV2 || ad.copyV3) && (
                                             <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
                                               {([['copyV1', 'V1'], ['copyV2', 'V2'], ['copyV3', 'V3']] as const).map(([field, label]) =>
                                                 ad[field] ? (
-                                                  <div key={field} style={{ padding: '5px 8px', borderRadius: 5, border: '1px solid rgba(245,158,11,0.2)', background: 'rgba(245,158,11,0.04)' }}>
-                                                    <span style={{ fontSize: '0.58rem', fontWeight: 700, color: '#f59e0b', display: 'block', marginBottom: 2 }}>COPY {label}</span>
-                                                    <p style={{ fontSize: '0.75rem', color: '#8094b8', margin: 0, whiteSpace: 'pre-wrap' }}>{ad[field]}</p>
+                                                  <div key={field} style={{ padding: '5px 8px', borderRadius: 5, border: '1px solid color-mix(in srgb, var(--warning) 20%, transparent)', background: 'color-mix(in srgb, var(--warning) 4%, transparent)' }}>
+                                                    <span style={{ fontSize: '0.58rem', fontWeight: 700, color: 'var(--warning)', display: 'block', marginBottom: 2 }}>COPY {label}</span>
+                                                    <p style={{ fontSize: '0.75rem', color: 'var(--fg-2)', margin: 0, whiteSpace: 'pre-wrap' }}>{ad[field]}</p>
                                                   </div>
                                                 ) : null
                                               )}
@@ -754,35 +754,35 @@ export function StrategyDetailModal({
                                           {/* Headline + CTA */}
                                           {(ad.headline || ad.ctaButton) && (
                                             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-                                              {ad.headline && <span style={{ fontSize: '0.76rem', color: '#c8d8f0', fontWeight: 600 }}>{ad.headline}</span>}
-                                              {ad.ctaButton && <span style={{ padding: '2px 8px', borderRadius: 4, fontSize: '0.66rem', background: 'rgba(245,158,11,0.15)', color: '#f59e0b', fontWeight: 700 }}>{ad.ctaButton}</span>}
+                                              {ad.headline && <span style={{ fontSize: '0.76rem', color: 'var(--fg)', fontWeight: 600 }}>{ad.headline}</span>}
+                                              {ad.ctaButton && <span style={{ padding: '2px 8px', borderRadius: 4, fontSize: '0.66rem', background: 'color-mix(in srgb, var(--warning) 15%, transparent)', color: 'var(--warning)', fontWeight: 700 }}>{ad.ctaButton}</span>}
                                             </div>
                                           )}
                                           {/* Creative idea */}
                                           {ad.creativeIdea && (
                                             <div>
-                                              <span style={{ fontSize: '0.6rem', color: 'hsl(215,15%,45%)', fontWeight: 700, letterSpacing: '0.06em', display: 'block', marginBottom: 2 }}>💡 IDEA VISUAL</span>
-                                              <span style={{ fontSize: '0.74rem', color: '#8094b8' }}>{ad.creativeIdea}</span>
+                                              <span style={{ fontSize: '0.6rem', color: 'var(--fg-muted)', fontWeight: 700, letterSpacing: '0.06em', display: 'block', marginBottom: 2 }}>💡 IDEA VISUAL</span>
+                                              <span style={{ fontSize: '0.74rem', color: 'var(--fg-2)' }}>{ad.creativeIdea}</span>
                                             </div>
                                           )}
                                           {/* Welcome message at ad level */}
                                           {ad.welcomeMessage && (
                                             <div>
-                                              <span style={{ fontSize: '0.6rem', color: 'hsl(215,15%,45%)', fontWeight: 700, letterSpacing: '0.06em', display: 'block', marginBottom: 2 }}>MSG. BIENVENIDA</span>
+                                              <span style={{ fontSize: '0.6rem', color: 'var(--fg-muted)', fontWeight: 700, letterSpacing: '0.06em', display: 'block', marginBottom: 2 }}>MSG. BIENVENIDA</span>
                                               <span style={fValue}>{ad.welcomeMessage}</span>
                                             </div>
                                           )}
                                           {/* Suggested questions */}
                                           {ad.suggestedQuestions && (
                                             <div>
-                                              <span style={{ fontSize: '0.6rem', color: 'hsl(215,15%,45%)', fontWeight: 700, letterSpacing: '0.06em', display: 'block', marginBottom: 2 }}>PREGUNTAS SUGERIDAS</span>
+                                              <span style={{ fontSize: '0.6rem', color: 'var(--fg-muted)', fontWeight: 700, letterSpacing: '0.06em', display: 'block', marginBottom: 2 }}>PREGUNTAS SUGERIDAS</span>
                                               <span style={fValue}>{ad.suggestedQuestions}</span>
                                             </div>
                                           )}
                                           {/* Ad notes — amber left border */}
                                           {ad.notes && (
-                                            <div style={{ padding: '5px 8px', borderRadius: 4, borderLeft: '3px solid hsl(38,100%,55%)', background: 'hsl(38 100% 55% / 0.05)' }}>
-                                              <p style={{ fontSize: '0.72rem', color: 'hsl(38,100%,65%)', margin: 0, fontStyle: 'italic', whiteSpace: 'pre-wrap' }}>{ad.notes}</p>
+                                            <div style={{ padding: '5px 8px', borderRadius: 4, borderLeft: '3px solid var(--warning)', background: 'color-mix(in srgb, var(--warning) 5%, transparent)' }}>
+                                              <p style={{ fontSize: '0.72rem', color: 'var(--warning)', margin: 0, fontStyle: 'italic', whiteSpace: 'pre-wrap' }}>{ad.notes}</p>
                                             </div>
                                           )}
                                           {/* Image */}
@@ -791,7 +791,7 @@ export function StrategyDetailModal({
                                               <a href={ad.imageBase64} target="_blank" rel="noreferrer" style={{ display: 'inline-block' }}>
                                                 <img src={ad.imageBase64} alt="Imagen adjunta" style={{ maxWidth: 180, borderRadius: 7, border: '1px solid rgba(6,182,212,0.2)', display: 'block' }} />
                                               </a>
-                                              <span style={{ fontSize: '0.64rem', color: 'hsl(180,100%,50%)', marginTop: 3, display: 'block' }}>📎 Imagen adjunta</span>
+                                              <span style={{ fontSize: '0.64rem', color: 'var(--cyan)', marginTop: 3, display: 'block' }}>📎 Imagen adjunta</span>
                                             </div>
                                           )}
                                         </div>

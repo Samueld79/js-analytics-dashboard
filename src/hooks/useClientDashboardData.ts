@@ -9,14 +9,14 @@ import type { ClientCardData } from '../components/dashboard/ClientCard';
 import type { BadgeStatus } from '../components/dashboard/StatBadge';
 
 const OBJECTIVE_COLORS: Record<string, string> = {
-  'Reconocimiento':       '#06b6d4',
-  'Tráfico':              '#8b5cf6',
-  'Interacción':          '#22c55e',
-  'Ventas':               '#f59e0b',
+  'Reconocimiento':       'var(--cyan)',
+  'Tráfico':              'var(--orange)',
+  'Interacción':          'var(--success)',
+  'Ventas':               'var(--warning)',
   'Clientes Potenciales': '#3b82f6',
-  'Presentación':         '#ec4899',
+  'Presentación':         'var(--orange)',
   'Evaluación':           '#10b981',
-  'Otro':                 '#64748b',
+  'Otro':                 'var(--fg-muted)',
 };
 
 interface UseClientDashboardDataInput {
@@ -165,7 +165,7 @@ export function useClientDashboardData({
         const campaignMix = objectiveSplit.map((o) => ({
           name:  o.objective,
           value: o.spend,
-          color: OBJECTIVE_COLORS[o.objective] ?? '#64748b',
+          color: OBJECTIVE_COLORS[o.objective] ?? 'var(--fg-muted)',
         }));
 
         const adSparkline = spendSparkline(c.id);

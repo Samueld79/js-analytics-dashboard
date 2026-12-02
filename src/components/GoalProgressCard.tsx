@@ -8,9 +8,9 @@ type GoalProgressCardProps = {
 };
 
 const STATUS_COLORS = {
-  green:  { bar: 'hsl(145,100%,45%)',  badge: 'hsl(145 100% 45% / 0.15)', text: 'hsl(145,100%,55%)' },
-  yellow: { bar: 'hsl(38,100%,55%)',   badge: 'hsl(38 100% 55% / 0.15)',  text: 'hsl(38,100%,65%)' },
-  red:    { bar: 'hsl(0,84%,60%)',     badge: 'hsl(0 84% 60% / 0.15)',    text: 'hsl(0,84%,70%)' },
+  green:  { bar: 'var(--success)',  badge: 'color-mix(in srgb, var(--success) 15%, transparent)', text: 'var(--success)' },
+  yellow: { bar: 'var(--warning)',   badge: 'color-mix(in srgb, var(--warning) 15%, transparent)',  text: 'var(--warning)' },
+  red:    { bar: 'var(--danger)',     badge: 'color-mix(in srgb, var(--danger) 15%, transparent)',    text: 'var(--danger)' },
 };
 
 const STATUS_LABELS = {
@@ -22,15 +22,15 @@ const STATUS_LABELS = {
 function ProgressBar({ pct, color, inactive }: { pct: number; color: string; inactive?: boolean }) {
   if (inactive) {
     return (
-      <div style={{ height: 6, borderRadius: 999, background: 'rgba(255,255,255,0.06)', flex: 1, display: 'flex', alignItems: 'center', paddingLeft: 8 }}>
-        <span style={{ fontSize: '0.55rem', fontFamily: 'JetBrains Mono, monospace', color: 'hsl(215,15%,38%)', letterSpacing: '0.06em' }}>
+      <div style={{ height: 6, borderRadius: 999, background: 'color-mix(in srgb, var(--fg) 6%, transparent)', flex: 1, display: 'flex', alignItems: 'center', paddingLeft: 8 }}>
+        <span style={{ fontSize: '0.55rem', fontFamily: 'JetBrains Mono, monospace', color: 'var(--fg-muted)', letterSpacing: '0.06em' }}>
           Sin actividad
         </span>
       </div>
     );
   }
   return (
-    <div style={{ height: 6, borderRadius: 999, background: 'rgba(255,255,255,0.08)', overflow: 'hidden', flex: 1 }}>
+    <div style={{ height: 6, borderRadius: 999, background: 'color-mix(in srgb, var(--fg) 8%, transparent)', overflow: 'hidden', flex: 1 }}>
       <div style={{ height: '100%', width: `${pct}%`, borderRadius: 999, background: color, transition: 'width 0.6s ease' }} />
     </div>
   );
@@ -68,12 +68,12 @@ export function GoalProgressCard({ clientName, monthlyGoal, currentMonthlySales,
       {/* Monthly row */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-          <span style={{ fontSize: '0.58rem', fontFamily: 'JetBrains Mono, monospace', letterSpacing: '0.08em', color: 'hsl(215,15%,45%)', textTransform: 'uppercase' }}>
+          <span style={{ fontSize: '0.58rem', fontFamily: 'JetBrains Mono, monospace', letterSpacing: '0.08em', color: 'var(--fg-muted)', textTransform: 'uppercase' }}>
             Mensual
           </span>
           {!noMonthlyActivity && (
             <span style={{ fontSize: '0.72rem', fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-text-secondary)' }}>
-              {formatCOP(currentMonthlySales)} <span style={{ color: 'hsl(215,15%,38%)' }}>/ {formatCOP(monthlyGoal)}</span>
+              {formatCOP(currentMonthlySales)} <span style={{ color: 'var(--fg-muted)' }}>/ {formatCOP(monthlyGoal)}</span>
             </span>
           )}
         </div>
@@ -90,12 +90,12 @@ export function GoalProgressCard({ clientName, monthlyGoal, currentMonthlySales,
       {/* Weekly row */}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-          <span style={{ fontSize: '0.58rem', fontFamily: 'JetBrains Mono, monospace', letterSpacing: '0.08em', color: 'hsl(215,15%,45%)', textTransform: 'uppercase' }}>
+          <span style={{ fontSize: '0.58rem', fontFamily: 'JetBrains Mono, monospace', letterSpacing: '0.08em', color: 'var(--fg-muted)', textTransform: 'uppercase' }}>
             Semanal (7 días)
           </span>
           {!noWeeklyActivity && (
             <span style={{ fontSize: '0.72rem', fontFamily: 'JetBrains Mono, monospace', color: 'var(--color-text-secondary)' }}>
-              {formatCOP(currentWeeklySales)} <span style={{ color: 'hsl(215,15%,38%)' }}>/ {formatCOP(weeklyGoal)}</span>
+              {formatCOP(currentWeeklySales)} <span style={{ color: 'var(--fg-muted)' }}>/ {formatCOP(weeklyGoal)}</span>
             </span>
           )}
         </div>

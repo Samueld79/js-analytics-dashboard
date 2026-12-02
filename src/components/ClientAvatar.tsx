@@ -1,3 +1,4 @@
+import { withAlpha } from '../lib/utils';
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { Camera, Loader2 } from 'lucide-react';
@@ -14,8 +15,8 @@ interface ClientAvatarProps {
 }
 
 const PALETTE = [
-  '#06b6d4', '#8b5cf6', '#22c55e',
-  '#f59e0b', '#ef4444', '#ec4899',
+  'var(--cyan)', 'var(--orange)', 'var(--success)',
+  'var(--warning)', 'var(--danger)', 'var(--orange)',
   '#3b82f6', '#10b981',
 ];
 
@@ -119,8 +120,8 @@ export function ClientAvatar({
           style={{
             width: '100%',
             height: '100%',
-            background: color + '22',
-            border: `2px solid ${color}55`,
+            background: withAlpha(color, '22'),
+            border: `2px solid ${withAlpha(color, '55')}`,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',

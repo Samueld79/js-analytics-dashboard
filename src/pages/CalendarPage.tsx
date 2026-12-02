@@ -333,7 +333,7 @@ export function CalendarPage() {
               style={{
                 background: 'none', border: '1px solid var(--color-border)',
                 borderRadius: '4px', padding: '6px 8px',
-                color: 'hsl(215,15%,60%)', cursor: 'pointer',
+                color: 'var(--fg-2)', cursor: 'pointer',
                 display: 'flex', alignItems: 'center',
               }}
             >
@@ -353,7 +353,7 @@ export function CalendarPage() {
               style={{
                 background: 'none', border: '1px solid var(--color-border)',
                 borderRadius: '4px', padding: '6px 8px',
-                color: 'hsl(215,15%,60%)', cursor: 'pointer',
+                color: 'var(--fg-2)', cursor: 'pointer',
                 display: 'flex', alignItems: 'center',
               }}
             >
@@ -368,9 +368,9 @@ export function CalendarPage() {
               style={{
                 padding: '4px 12px', borderRadius: 20, border: '1px solid',
                 fontSize: '0.7rem', fontWeight: 600, cursor: 'pointer', transition: 'all 0.15s',
-                borderColor: showFestivos ? 'hsl(0,84%,55%)' : 'rgba(255,255,255,0.1)',
-                background: showFestivos ? 'hsl(0 84% 60% / 0.12)' : 'transparent',
-                color: showFestivos ? 'hsl(0,84%,65%)' : 'hsl(215,15%,45%)',
+                borderColor: showFestivos ? 'var(--danger)' : 'color-mix(in srgb, var(--fg) 10%, transparent)',
+                background: showFestivos ? 'color-mix(in srgb, var(--danger) 12%, transparent)' : 'transparent',
+                color: showFestivos ? 'var(--danger)' : 'var(--fg-muted)',
               }}
             >
               🔴 Festivos
@@ -380,9 +380,9 @@ export function CalendarPage() {
               style={{
                 padding: '4px 12px', borderRadius: 20, border: '1px solid',
                 fontSize: '0.7rem', fontWeight: 600, cursor: 'pointer', transition: 'all 0.15s',
-                borderColor: showComerciales ? 'hsl(38,100%,50%)' : 'rgba(255,255,255,0.1)',
-                background: showComerciales ? 'hsl(38 100% 55% / 0.12)' : 'transparent',
-                color: showComerciales ? 'hsl(38,100%,65%)' : 'hsl(215,15%,45%)',
+                borderColor: showComerciales ? 'var(--warning)' : 'color-mix(in srgb, var(--fg) 10%, transparent)',
+                background: showComerciales ? 'color-mix(in srgb, var(--warning) 12%, transparent)' : 'transparent',
+                color: showComerciales ? 'var(--warning)' : 'var(--fg-muted)',
               }}
             >
               🟡 Comerciales
@@ -397,7 +397,7 @@ export function CalendarPage() {
                 style={{
                   textAlign: 'center', fontFamily: 'JetBrains Mono',
                   fontSize: '0.6rem', letterSpacing: '0.08em',
-                  color: 'hsl(215,15%,45%)', paddingBottom: '8px',
+                  color: 'var(--fg-muted)', paddingBottom: '8px',
                 }}
               >
                 {d}
@@ -449,10 +449,10 @@ export function CalendarPage() {
                   {(hasFestivo || hasComercial) && (
                     <div style={{ display: 'flex', gap: 2, marginTop: 2 }}>
                       {hasFestivo && (
-                        <span style={{ width: 4, height: 4, borderRadius: '50%', background: 'hsl(0,84%,60%)', flexShrink: 0 }} />
+                        <span style={{ width: 4, height: 4, borderRadius: '50%', background: 'var(--danger)', flexShrink: 0 }} />
                       )}
                       {hasComercial && (
-                        <span style={{ width: 4, height: 4, borderRadius: '50%', background: 'hsl(38,100%,55%)', flexShrink: 0 }} />
+                        <span style={{ width: 4, height: 4, borderRadius: '50%', background: 'var(--warning)', flexShrink: 0 }} />
                       )}
                     </div>
                   )}
@@ -533,7 +533,7 @@ export function CalendarPage() {
               </>
             ) : (
               <div style={{ textAlign: 'center', padding: '16px 0' }}>
-                <Calendar size={28} style={{ color: 'hsl(215,15%,35%)', margin: '0 auto 12px', display: 'block' }} />
+                <Calendar size={28} style={{ color: 'var(--fg-muted)', margin: '0 auto 12px', display: 'block' }} />
                 <p className="number-label" style={{ marginBottom: '12px' }}>SIN EVENTOS PRÓXIMOS</p>
                 <button
                   className="btn-primary"
@@ -553,7 +553,7 @@ export function CalendarPage() {
               <span className="number-label">PRÓXIMAS FECHAS CLAVE</span>
             </div>
             {upcomingColombia.length === 0 ? (
-              <div style={{ padding: '20px', textAlign: 'center', fontSize: '0.76rem', color: 'hsl(215,15%,42%)', fontFamily: 'JetBrains Mono, monospace' }}>
+              <div style={{ padding: '20px', textAlign: 'center', fontSize: '0.76rem', color: 'var(--fg-muted)', fontFamily: 'JetBrains Mono, monospace' }}>
                 Sin fechas próximas
               </div>
             ) : (
@@ -578,7 +578,7 @@ export function CalendarPage() {
                         <p style={{ margin: 0, fontSize: '0.8rem', fontWeight: 600, color: 'var(--color-text-primary)', lineHeight: 1.3 }}>
                           {ev.name}
                         </p>
-                        <p style={{ margin: '2px 0 5px', fontSize: '0.63rem', color: 'hsl(215,15%,48%)', fontFamily: 'JetBrains Mono, monospace' }}>
+                        <p style={{ margin: '2px 0 5px', fontSize: '0.63rem', color: 'var(--fg-muted)', fontFamily: 'JetBrains Mono, monospace' }}>
                           {dateFormatted}
                         </p>
                         <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap' }}>
@@ -594,7 +594,7 @@ export function CalendarPage() {
                           ) : (
                             <span style={{
                               fontSize: '0.6rem', fontWeight: 700, padding: '1px 7px', borderRadius: 10,
-                              background: 'rgba(255,255,255,0.05)', color: 'var(--color-text-secondary)',
+                              background: 'color-mix(in srgb, var(--fg) 5%, transparent)', color: 'var(--color-text-secondary)',
                               fontFamily: 'JetBrains Mono, monospace',
                               border: '1px solid var(--color-border)',
                             }}>
@@ -604,9 +604,9 @@ export function CalendarPage() {
                           <span style={{
                             fontSize: '0.6rem', fontWeight: 700, padding: '1px 7px', borderRadius: 10,
                             fontFamily: 'JetBrains Mono, monospace',
-                            background: isFestivo ? 'hsl(0 84% 60% / 0.12)' : 'hsl(38 100% 55% / 0.1)',
-                            color: isFestivo ? 'hsl(0,84%,65%)' : 'hsl(38,100%,65%)',
-                            border: `1px solid ${isFestivo ? 'hsl(0 84% 60% / 0.25)' : 'hsl(38 100% 55% / 0.25)'}`,
+                            background: isFestivo ? 'color-mix(in srgb, var(--danger) 12%, transparent)' : 'color-mix(in srgb, var(--warning) 10%, transparent)',
+                            color: isFestivo ? 'var(--danger)' : 'var(--warning)',
+                            border: `1px solid ${isFestivo ? 'color-mix(in srgb, var(--danger) 25%, transparent)' : 'color-mix(in srgb, var(--warning) 25%, transparent)'}`,
                           }}>
                             {isFestivo ? 'festivo' : 'comercial'}
                           </span>
@@ -631,7 +631,7 @@ export function CalendarPage() {
               {selectedDay && (
                 <button
                   onClick={() => setSelectedDay(null)}
-                  style={{ background: 'none', border: 'none', color: 'hsl(215,15%,45%)', cursor: 'pointer', padding: '2px', display: 'flex', alignItems: 'center' }}
+                  style={{ background: 'none', border: 'none', color: 'var(--fg-muted)', cursor: 'pointer', padding: '2px', display: 'flex', alignItems: 'center' }}
                 >
                   <X size={12} />
                 </button>
@@ -639,7 +639,7 @@ export function CalendarPage() {
             </div>
 
             {displayEvents.length === 0 ? (
-              <div style={{ padding: '24px', textAlign: 'center', fontFamily: 'JetBrains Mono', fontSize: '0.72rem', color: 'hsl(215,15%,40%)' }}>
+              <div style={{ padding: '24px', textAlign: 'center', fontFamily: 'JetBrains Mono', fontSize: '0.72rem', color: 'var(--fg-muted)' }}>
                 Sin eventos en este período
               </div>
             ) : (
@@ -652,7 +652,7 @@ export function CalendarPage() {
                       padding: '12px 20px', borderBottom: '1px solid var(--color-border)',
                       transition: 'background 150ms ease',
                     }}
-                    onMouseEnter={e => (e.currentTarget.style.background = 'hsl(0 0% 100% / 0.03)')}
+                    onMouseEnter={e => (e.currentTarget.style.background = 'color-mix(in srgb, var(--danger) 3%, transparent)')}
                     onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
                   >
                     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', minWidth: '28px', flexShrink: 0 }}>
@@ -673,7 +673,7 @@ export function CalendarPage() {
                         {event.end && ` → ${format(new Date(event.end), 'HH:mm')}`}
                       </p>
                       {event.description && (
-                        <p style={{ fontFamily: 'JetBrains Mono', fontSize: '0.62rem', color: 'hsl(215,15%,45%)', margin: '4px 0 0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        <p style={{ fontFamily: 'JetBrains Mono', fontSize: '0.62rem', color: 'var(--fg-muted)', margin: '4px 0 0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           {event.description}
                         </p>
                       )}
@@ -685,9 +685,9 @@ export function CalendarPage() {
                         target="_blank"
                         rel="noreferrer"
                         onClick={e => e.stopPropagation()}
-                        style={{ color: 'hsl(215,15%,45%)', textDecoration: 'none', fontSize: '0.78rem', flexShrink: 0, transition: 'color 150ms ease' }}
-                        onMouseEnter={e => (e.currentTarget.style.color = 'hsl(180,100%,50%)')}
-                        onMouseLeave={e => (e.currentTarget.style.color = 'hsl(215,15%,45%)')}
+                        style={{ color: 'var(--fg-muted)', textDecoration: 'none', fontSize: '0.78rem', flexShrink: 0, transition: 'color 150ms ease' }}
+                        onMouseEnter={e => (e.currentTarget.style.color = 'var(--cyan)')}
+                        onMouseLeave={e => (e.currentTarget.style.color = 'var(--fg-muted)')}
                       >
                         ↗
                       </a>
