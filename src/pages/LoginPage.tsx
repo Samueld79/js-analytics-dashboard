@@ -1,5 +1,6 @@
 import { useState, type CSSProperties, type FormEvent } from 'react';
-import { Loader2, Lock, Mail, TrendingUp } from 'lucide-react';
+import { Loader2, Lock, Mail } from 'lucide-react';
+import brandLogo from '../assets/brand-logo.png';
 import { StardustCanvas } from '../components/StardustCanvas';
 import { useAuth } from '../hooks/useAuth';
 
@@ -115,15 +116,11 @@ export function LoginPage() {
       >
         {/* Header */}
         <div style={{ textAlign: 'center', marginBottom: 40 }}>
-          <div style={{
-            width: 56, height: 56, borderRadius: 16,
-            background: 'linear-gradient(135deg, var(--cyan), var(--cyan-glow))',
-            boxShadow: 'var(--shadow-glow)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            margin: '0 auto 20px',
-          }}>
-            <TrendingUp size={28} color="oklch(0.12 0.03 250)" />
-          </div>
+          <img
+            src={brandLogo}
+            alt="Growth Strategy"
+            style={{ width: 72, height: 72, objectFit: 'contain', display: 'block', margin: '0 auto 18px' }}
+          />
           <div
             style={{
               fontSize: '1.2rem',
