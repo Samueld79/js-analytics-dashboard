@@ -7,37 +7,43 @@
    SECTION 2: CSS tokens — dark default
    ============================================================ */
 :root {
-  /* Backgrounds */
-  --background:   oklch(0.13 0.035 265);
-  --surface:      oklch(0.19 0.030 265);
-  --surface-2:    oklch(0.23 0.035 265);
-  --surface-3:    oklch(0.27 0.038 265);
+  /* Backgrounds — tinta Growth Strategy (#0A0F14) */
+  --background:   #0A0F14;
+  --surface:      #111920;
+  --surface-2:    #18232B;
+  --surface-3:    #212F39;
 
-  /* Cyan accent */
-  --cyan:         oklch(0.70 0.18 262);
-  --cyan-glow:    oklch(0.77 0.16 262);
-  --cyan-dim:     oklch(0.70 0.18 262 / 0.14);
-  --cyan-border:  oklch(0.70 0.18 262 / 0.32);
+  /* Acento principal: verde azulado de la marca (claro para fondo oscuro) */
+  --cyan:         #5BB8BD;
+  --cyan-glow:    #86D0D4;
+  --cyan-dim:     rgba(91, 184, 189, 0.14);
+  --cyan-border:  rgba(91, 184, 189, 0.34);
+  --on-accent:    #0A0F14;
+
+  /* Acento secundario: naranja de la marca */
+  --orange:       #E8803A;
+  --orange-dim:   rgba(232, 128, 58, 0.14);
 
   /* Semantic */
-  --success:      oklch(0.78 0.17 155);
-  --success-dim:  oklch(0.78 0.17 155 / 0.12);
-  --warning:      oklch(0.82 0.15 75);
-  --warning-dim:  oklch(0.82 0.15 75 / 0.12);
-  --danger:       oklch(0.68 0.22 25);
-  --danger-dim:   oklch(0.68 0.22 25 / 0.12);
+  --success:      #5CC98B;
+  --success-dim:  rgba(92, 201, 139, 0.14);
+  --warning:      #E3A93B;
+  --warning-dim:  rgba(227, 169, 59, 0.14);
+  --danger:       #EE6B55;
+  --danger-dim:   rgba(238, 107, 85, 0.14);
 
-  /* Text */
-  --fg:           oklch(0.97 0.008 265);
-  --fg-2:         oklch(0.75 0.015 265);
-  --fg-muted:     oklch(0.55 0.012 265);
+  /* Text — crema de la marca */
+  --fg:           #FBF7F0;
+  --fg-2:         #B9C6C6;
+  --fg-muted:     #7E9092;
 
   /* Borders */
-  --border:       oklch(1 0 0 / 0.08);
-  --border-hover: oklch(0.70 0.18 262 / 0.38);
+  --border:       rgba(251, 247, 240, 0.09);
+  --border-hover: rgba(91, 184, 189, 0.40);
 
   /* Gradients */
   --gradient-primary: linear-gradient(135deg, var(--cyan), var(--cyan-glow));
+  --gradient-brand: linear-gradient(90deg, #1F7F86, #2E6F73 40%, #C6601F);
 
   /* Pulso de Satisfacción — 5 mood states, same L/C family as the semantic
      tokens above (danger/warning/success/cyan), only the hue sweeps across
@@ -56,7 +62,7 @@
 
   /* Shadows */
   --shadow-card: 0 1px 0 oklch(1 0 0 / 0.04) inset, 0 8px 24px -12px oklch(0 0 0 / 0.5);
-  --shadow-glow: 0 8px 32px -8px oklch(0.70 0.18 262 / 0.40);
+  --shadow-glow: 0 8px 32px -8px rgba(91, 184, 189, 0.35);
   --shadow-lg:   0 24px 64px -16px oklch(0 0 0 / 0.6);
 
   /* Radii */
@@ -78,7 +84,7 @@
   --color-text-secondary:   var(--fg-2);
   --color-text-muted:       var(--fg-muted);
   --color-accent-cyan:      var(--cyan);
-  --color-accent-cyan-fg:   oklch(0.12 0.03 250);
+  --color-accent-cyan-fg:   var(--on-accent);
   --color-accent-purple:    oklch(0.72 0.22 290);
   --color-sidebar-bg:       var(--surface);
   --color-sidebar-active-bg: var(--cyan-dim);
@@ -109,21 +115,31 @@
    ============================================================ */
 [data-theme="light"] {
   color-scheme: light;
-  --background:   oklch(0.97 0.006 262);
-  --surface:      oklch(1 0 0);
-  --surface-2:    oklch(0.94 0.008 262);
-  --surface-3:    oklch(0.90 0.010 262);
-  --border:       oklch(0 0 0 / 0.08);
-  --border-hover: oklch(0.45 0.20 262 / 0.30);
-  --fg:           oklch(0.15 0.025 262);
-  --fg-2:         oklch(0.35 0.020 262);
-  --fg-muted:     oklch(0.52 0.015 262);
-  --cyan:         oklch(0.45 0.20 262);
-  --cyan-glow:    oklch(0.42 0.22 262);
-  --cyan-dim:     oklch(0.45 0.20 262 / 0.10);
-  --cyan-border:  oklch(0.45 0.20 262 / 0.25);
+  /* Paleta growthst.lat: crema, tinta, verde azulado y naranja */
+  --background:   #FBF7F0;
+  --surface:      #FFFDF9;
+  --surface-2:    #F3ECDF;
+  --surface-3:    #E8DECB;
+  --border:       rgba(12, 30, 32, 0.12);
+  --border-hover: rgba(46, 111, 115, 0.40);
+  --fg:           #0A0F14;
+  --fg-2:         #44575A;
+  --fg-muted:     #74868A;
+  --cyan:         #2E6F73;
+  --cyan-glow:    #1F7F86;
+  --cyan-dim:     rgba(46, 111, 115, 0.10);
+  --cyan-border:  rgba(46, 111, 115, 0.30);
+  --on-accent:    #FBF7F0;
+  --orange:       #C6601F;
+  --orange-dim:   rgba(198, 96, 31, 0.12);
+  --success:      #2F8F5B;
+  --success-dim:  rgba(47, 143, 91, 0.12);
+  --warning:      #B7791F;
+  --warning-dim:  rgba(183, 121, 31, 0.13);
+  --danger:       #C2412D;
+  --danger-dim:   rgba(194, 65, 45, 0.11);
   --shadow-card:  0 1px 3px oklch(0 0 0 / 0.06), 0 4px 16px oklch(0 0 0 / 0.04);
-  --shadow-glow:  0 8px 32px -8px oklch(0.45 0.20 262 / 0.20);
+  --shadow-glow:  0 8px 28px -8px rgba(198, 96, 31, 0.28);
 
   /* Legacy overrides */
   --color-bg-primary:        var(--background);
@@ -137,7 +153,7 @@
   --color-text-secondary:    var(--fg-2);
   --color-text-muted:        var(--fg-muted);
   --color-accent-cyan:       var(--cyan);
-  --color-accent-cyan-fg:    oklch(1 0 0);
+  --color-accent-cyan-fg:    var(--on-accent);
   --color-sidebar-bg:        var(--surface);
   --color-sidebar-active-bg: var(--cyan-dim);
   --color-sidebar-active-fg: var(--cyan);
@@ -322,7 +338,7 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; font-weight: 600; }
   inset: 0;
   background:
     radial-gradient(circle at 10% 10%, oklch(0.45 0.15 250 / 0.10), transparent 40%),
-    radial-gradient(circle at 90% 80%, oklch(0.72 0.22 290 / 0.06), transparent 40%),
+    radial-gradient(circle at 90% 80%, var(--orange), transparent 40%),
     var(--background);
   z-index: -1;
   pointer-events: none;
@@ -641,7 +657,7 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; font-weight: 600; }
   gap: 8px;
   padding: 10px 20px;
   background: var(--gradient-primary);
-  color: oklch(0.12 0.03 250);
+  color: var(--on-accent);
   font-weight: 600;
   font-size: 0.84rem;
   border: none;
@@ -656,7 +672,7 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; font-weight: 600; }
 .btn-primary:hover {
   filter: brightness(1.08);
   transform: translateY(-1px);
-  box-shadow: var(--shadow-glow), 0 12px 40px -8px oklch(0.70 0.18 262 / 0.5);
+  box-shadow: var(--shadow-glow);
 }
 
 .btn-primary:active { transform: translateY(0); }
@@ -1260,7 +1276,7 @@ tbody td.tabular { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; 
 /* Source labels */
 .source-automatic { color: var(--success); }
 .source-manual    { color: var(--warning); }
-.source-mixed     { color: oklch(0.72 0.22 290); }
+.source-mixed     { color: var(--orange); }
 .source-unknown   { color: var(--fg-muted); }
 
 /* Text utilities */

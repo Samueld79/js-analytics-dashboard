@@ -3,13 +3,13 @@
  * Single source of truth for all Recharts components.
  */
 export const CHART = {
-  cyan:   '#00e5ff',
-  violet: '#7c3aed',
-  green:  '#00e676',
+  cyan:   'var(--cyan)',
+  violet: 'var(--orange)',
+  green:  'var(--success)',
   orange: '#ff6d00',
   amber:  '#ffab40',
-  grid:   'rgba(255,255,255,0.06)',
-  axis:   'rgba(255,255,255,0.4)',
+  grid:   'color-mix(in srgb, var(--fg) 6%, transparent)',
+  axis:   'color-mix(in srgb, var(--fg) 40%, transparent)',
 } as const;
 
 /** Ordered palette for multi-series charts */
@@ -24,7 +24,7 @@ export const CHART_PALETTE = [
 /** Standard tooltip contentStyle for all charts */
 export const TOOLTIP_STYLE = {
   background: 'rgba(15,15,25,0.95)',
-  border: '1px solid rgba(255,255,255,0.1)',
+  border: '1px solid color-mix(in srgb, var(--fg) 10%, transparent)',
   borderRadius: 8,
   fontFamily: 'JetBrains Mono, monospace',
   fontSize: 11,

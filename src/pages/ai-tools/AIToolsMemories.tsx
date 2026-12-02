@@ -106,12 +106,12 @@ export function AIToolsMemories() {
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 {state.ok && (
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 4, color: '#22c55e', fontSize: '0.75rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 4, color: 'var(--success)', fontSize: '0.75rem' }}>
                     <CheckCircle size={13} /> Guardado
                   </div>
                 )}
                 {state.error && (
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 4, color: '#ef4444', fontSize: '0.75rem' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 4, color: 'var(--danger)', fontSize: '0.75rem' }}>
                     <AlertCircle size={13} /> {state.error}
                   </div>
                 )}

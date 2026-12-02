@@ -142,10 +142,10 @@ type PillColor = 'cyan' | 'green' | 'purple' | 'amber' | 'gray';
 function Pill({ text, color = 'gray' }: { text: string; color?: PillColor }) {
   const map: Record<PillColor, { bg: string; c: string }> = {
     cyan: { bg: 'color-mix(in srgb, var(--color-accent-cyan) 12%, transparent)', c: 'var(--color-accent-cyan)' },
-    green: { bg: 'color-mix(in srgb, #22c55e 12%, transparent)', c: '#22c55e' },
-    purple: { bg: 'color-mix(in srgb, #818cf8 12%, transparent)', c: '#818cf8' },
-    amber: { bg: 'color-mix(in srgb, hsl(38,92%,55%) 12%, transparent)', c: 'hsl(38,92%,60%)' },
-    gray: { bg: 'rgba(255,255,255,0.06)', c: 'var(--color-text-muted)' },
+    green: { bg: 'color-mix(in srgb, var(--success) 12%, transparent)', c: 'var(--success)' },
+    purple: { bg: 'color-mix(in srgb, var(--orange) 12%, transparent)', c: 'var(--orange)' },
+    amber: { bg: 'color-mix(in srgb, var(--warning) 12%, transparent)', c: 'var(--warning)' },
+    gray: { bg: 'color-mix(in srgb, var(--fg) 6%, transparent)', c: 'var(--color-text-muted)' },
   };
   const { bg, c } = map[color];
   return (
@@ -162,19 +162,19 @@ function AdCard({ ad, index }: { ad: OrganigramaAd; index: number }) {
   const copyPreview = ad.copy ? ad.copy.replace(/\n/g, ' ').substring(0, 80) + (ad.copy.length > 80 ? '…' : '') : null;
 
   return (
-    <div style={{ border: '1px solid color-mix(in srgb, #818cf8 30%, var(--color-border))', borderRadius: 8 }}>
+    <div style={{ border: '1px solid color-mix(in srgb, var(--orange) 30%, var(--color-border))', borderRadius: 8 }}>
       <div
         onClick={() => setOpen(p => !p)}
         style={{
           display: 'flex', justifyContent: 'space-between', alignItems: 'center',
           padding: '7px 12px', cursor: 'pointer',
-          background: 'color-mix(in srgb, #818cf8 8%, var(--color-bg-secondary))',
+          background: 'color-mix(in srgb, var(--orange) 8%, var(--color-bg-secondary))',
           borderRadius: open ? '8px 8px 0 0' : 8,
           gap: 8,
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0, flex: 1 }}>
-          <span style={{ fontSize: '0.6rem', fontWeight: 700, color: '#818cf8', letterSpacing: '0.06em', flexShrink: 0 }}>
+          <span style={{ fontSize: '0.6rem', fontWeight: 700, color: 'var(--orange)', letterSpacing: '0.06em', flexShrink: 0 }}>
             🎨 ANUNCIO {index + 1}
           </span>
           {ad.formato && <Pill text={ad.formato} color="purple" />}
@@ -212,11 +212,11 @@ function AdCard({ ad, index }: { ad: OrganigramaAd; index: number }) {
           )}
           {ad.copy && (
             <div>
-              <div style={{ fontSize: '0.58rem', fontWeight: 700, color: '#818cf8', marginBottom: 5, letterSpacing: '0.08em' }}>COPY</div>
+              <div style={{ fontSize: '0.58rem', fontWeight: 700, color: 'var(--orange)', marginBottom: 5, letterSpacing: '0.08em' }}>COPY</div>
               <div style={{
                 fontSize: '0.83rem', lineHeight: 1.7, color: 'var(--color-text-primary)', whiteSpace: 'pre-wrap',
-                background: 'color-mix(in srgb, #818cf8 5%, var(--color-bg-secondary))',
-                padding: '10px 12px', borderRadius: 6, borderLeft: '3px solid #818cf8',
+                background: 'color-mix(in srgb, var(--orange) 5%, var(--color-bg-secondary))',
+                padding: '10px 12px', borderRadius: 6, borderLeft: '3px solid var(--orange)',
               }}>
                 {ad.copy}
               </div>
@@ -228,7 +228,7 @@ function AdCard({ ad, index }: { ad: OrganigramaAd; index: number }) {
                 onClick={() => setConvOpen(c => !c)}
                 style={{ display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer', marginBottom: convOpen ? 8 : 0 }}
               >
-                <div style={{ fontSize: '0.58rem', fontWeight: 700, color: '#818cf8', letterSpacing: '0.08em', flex: 1 }}>
+                <div style={{ fontSize: '0.58rem', fontWeight: 700, color: 'var(--orange)', letterSpacing: '0.08em', flex: 1 }}>
                   💬 CONVERSACIÓN {!convOpen && <span style={{ color: 'var(--color-text-muted)', fontWeight: 400, fontStyle: 'italic' }}>· clic para ver</span>}
                 </div>
                 {convOpen ? <ChevronUp size={11} color="var(--color-text-muted)" /> : <ChevronDown size={11} color="var(--color-text-muted)" />}
@@ -264,18 +264,18 @@ function AdCard({ ad, index }: { ad: OrganigramaAd; index: number }) {
 function AdSetCard({ adset, index }: { adset: OrganigramaAdSet; index: number }) {
   const [open, setOpen] = useState(true);
   return (
-    <div style={{ border: '1px solid color-mix(in srgb, #22c55e 30%, var(--color-border))', borderRadius: 10 }}>
+    <div style={{ border: '1px solid color-mix(in srgb, var(--success) 30%, var(--color-border))', borderRadius: 10 }}>
       <div
         onClick={() => setOpen(p => !p)}
         style={{
           display: 'flex', justifyContent: 'space-between', alignItems: 'center',
           padding: '8px 14px', cursor: 'pointer',
-          background: 'color-mix(in srgb, #22c55e 8%, var(--color-bg-secondary))',
+          background: 'color-mix(in srgb, var(--success) 8%, var(--color-bg-secondary))',
           borderRadius: open ? '10px 10px 0 0' : 10,
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
-          <span style={{ fontSize: '0.58rem', fontWeight: 700, color: '#22c55e', letterSpacing: '0.06em', flexShrink: 0 }}>
+          <span style={{ fontSize: '0.58rem', fontWeight: 700, color: 'var(--success)', letterSpacing: '0.06em', flexShrink: 0 }}>
             📦 CONJUNTO {index + 1}
           </span>
           <span style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--color-text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -297,7 +297,7 @@ function AdSetCard({ adset, index }: { adset: OrganigramaAdSet; index: number })
 
           {adset.audiencia && (
             <div>
-              <div style={{ fontSize: '0.58rem', fontWeight: 700, color: '#22c55e', marginBottom: 6, letterSpacing: '0.08em' }}>👥 AUDIENCIA</div>
+              <div style={{ fontSize: '0.58rem', fontWeight: 700, color: 'var(--success)', marginBottom: 6, letterSpacing: '0.08em' }}>👥 AUDIENCIA</div>
               <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr', gap: '3px 12px', fontSize: '0.76rem', marginBottom: 6 }}>
                 {adset.audiencia.lugares && (
                   <><span style={{ color: 'var(--color-text-muted)', fontWeight: 600 }}>Lugares</span><span style={{ color: 'var(--color-text-secondary)' }}>{adset.audiencia.lugares}</span></>
@@ -322,13 +322,13 @@ function AdSetCard({ adset, index }: { adset: OrganigramaAdSet; index: number })
 
           {adset.plataformas && (
             <div>
-              <div style={{ fontSize: '0.58rem', fontWeight: 700, color: '#22c55e', marginBottom: 6, letterSpacing: '0.08em' }}>📱 PLATAFORMAS</div>
+              <div style={{ fontSize: '0.58rem', fontWeight: 700, color: 'var(--success)', marginBottom: 6, letterSpacing: '0.08em' }}>📱 PLATAFORMAS</div>
               <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap', marginBottom: 4 }}>
                 {adset.plataformas.activas?.map((p, i) => <Pill key={i} text={`✅ ${p}`} color="green" />)}
                 {adset.plataformas.excluidas?.map((p, i) => <Pill key={`x${i}`} text={`❌ ${p}`} color="gray" />)}
               </div>
               {adset.plataformas.razonamiento && (
-                <p style={{ fontSize: '0.72rem', fontStyle: 'italic', color: 'hsl(215,80%,72%)', margin: 0 }}>
+                <p style={{ fontSize: '0.72rem', fontStyle: 'italic', color: 'var(--fg-2)', margin: 0 }}>
                   💡 {adset.plataformas.razonamiento}
                 </p>
               )}
@@ -385,7 +385,7 @@ function CampañaCard({ campaña, index }: { campaña: OrganigamaCampaña; index
             </div>
           )}
           {campaña.razonamiento && (
-            <p style={{ fontSize: '0.78rem', fontStyle: 'italic', color: 'hsl(215,80%,72%)', margin: 0 }}>
+            <p style={{ fontSize: '0.78rem', fontStyle: 'italic', color: 'var(--fg-2)', margin: 0 }}>
               💡 {campaña.razonamiento}
             </p>
           )}
@@ -432,13 +432,13 @@ function ResumenCard({ resumen }: { resumen: NonNullable<OrganigramaData['resume
           )}
           {resumen.numConjuntos !== undefined && (
             <div style={{ textAlign: 'center', background: 'var(--color-bg-secondary)', padding: '10px 18px', borderRadius: 8 }}>
-              <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#22c55e' }}>{resumen.numConjuntos}</div>
+              <div style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--success)' }}>{resumen.numConjuntos}</div>
               <div style={{ fontSize: '0.6rem', color: 'var(--color-text-muted)' }}>conjuntos</div>
             </div>
           )}
           {resumen.numAnuncios !== undefined && (
             <div style={{ textAlign: 'center', background: 'var(--color-bg-secondary)', padding: '10px 18px', borderRadius: 8 }}>
-              <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#818cf8' }}>{resumen.numAnuncios}</div>
+              <div style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--orange)' }}>{resumen.numAnuncios}</div>
               <div style={{ fontSize: '0.6rem', color: 'var(--color-text-muted)' }}>anuncios</div>
             </div>
           )}
@@ -458,11 +458,11 @@ function ResumenCard({ resumen }: { resumen: NonNullable<OrganigramaData['resume
         )}
         {(resumen.recomendaciones?.length ?? 0) > 0 && (
           <div>
-            <div style={{ fontSize: '0.58rem', fontWeight: 700, color: '#22c55e', marginBottom: 8, letterSpacing: '0.08em' }}>RECOMENDACIONES</div>
+            <div style={{ fontSize: '0.58rem', fontWeight: 700, color: 'var(--success)', marginBottom: 8, letterSpacing: '0.08em' }}>RECOMENDACIONES</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
               {resumen.recomendaciones!.map((r, i) => (
                 <div key={i} style={{ fontSize: '0.78rem', color: 'var(--color-text-secondary)', display: 'flex', gap: 8 }}>
-                  <span style={{ color: '#22c55e', fontWeight: 700, flexShrink: 0 }}>{i + 1}.</span>
+                  <span style={{ color: 'var(--success)', fontWeight: 700, flexShrink: 0 }}>{i + 1}.</span>
                   <span>{r}</span>
                 </div>
               ))}
@@ -527,17 +527,17 @@ function VisualOrganigrama({ data, mode }: { data: OrganigramaData; mode?: strin
         {(data.paraConfirmar?.length ?? 0) > 0 && (
           <div style={{
             marginTop: 12, padding: '12px 16px',
-            background: 'color-mix(in srgb, hsl(38,92%,55%) 8%, var(--color-bg-secondary))',
-            border: '1px solid color-mix(in srgb, hsl(38,92%,55%) 30%, var(--color-border))',
+            background: 'color-mix(in srgb, var(--warning) 8%, var(--color-bg-secondary))',
+            border: '1px solid color-mix(in srgb, var(--warning) 30%, var(--color-border))',
             borderRadius: 10,
           }}>
-            <div style={{ fontSize: '0.58rem', fontWeight: 700, color: 'hsl(38,92%,60%)', marginBottom: 8, letterSpacing: '0.08em' }}>
+            <div style={{ fontSize: '0.58rem', fontWeight: 700, color: 'var(--warning)', marginBottom: 8, letterSpacing: '0.08em' }}>
               ⚠️ POR CONFIRMAR CON EL CLIENTE
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
               {data.paraConfirmar!.map((p, i) => (
                 <div key={i} style={{ fontSize: '0.78rem', color: 'var(--color-text-secondary)', display: 'flex', gap: 8 }}>
-                  <span style={{ color: 'hsl(38,92%,60%)', flexShrink: 0 }}>•</span>
+                  <span style={{ color: 'var(--warning)', flexShrink: 0 }}>•</span>
                   <span>{p}</span>
                 </div>
               ))}
@@ -562,16 +562,16 @@ function colorizeLine(line: string, index: number) {
   if (trimmed.startsWith('📋'))
     return <div key={index} style={{ color: 'var(--color-text-primary)', fontWeight: 800, fontSize: '0.88rem', marginTop: 4 }}>{line}</div>;
   if (trimmed.match(/^(🎯|💰|💡)/))
-    return <div key={index} style={{ color: trimmed.startsWith('💡') ? 'hsl(215,80%,72%)' : 'var(--color-text-secondary)', fontStyle: trimmed.startsWith('💡') ? 'italic' : 'normal' }}>{line}</div>;
+    return <div key={index} style={{ color: trimmed.startsWith('💡') ? 'var(--fg-2)' : 'var(--color-text-secondary)', fontStyle: trimmed.startsWith('💡') ? 'italic' : 'normal' }}>{line}</div>;
   if (trimmed.startsWith('│ 📦'))
     return <div key={index} style={{ color: 'var(--color-accent-cyan)', fontWeight: 700 }}>{line}</div>;
   if (trimmed.startsWith('├──') || trimmed.startsWith('└──'))
     return <div key={index} style={{ color: 'var(--color-border-strong)', opacity: 0.8 }}>{line}</div>;
   if (trimmed.match(/^\│\s+(👥|📱|🎨|🎯|📍|💰|💬)/))
     return <div key={index} style={{ color: 'var(--color-text-primary)', fontWeight: 600 }}>{line}</div>;
-  if (line.includes('✅')) return <div key={index} style={{ color: 'hsl(145,100%,55%)' }}>{line}</div>;
+  if (line.includes('✅')) return <div key={index} style={{ color: 'var(--success)' }}>{line}</div>;
   if (line.includes('❌')) return <div key={index} style={{ color: 'var(--color-text-muted)' }}>{line}</div>;
-  if (line.includes('⚠️')) return <div key={index} style={{ color: 'hsl(38,92%,60%)' }}>{line}</div>;
+  if (line.includes('⚠️')) return <div key={index} style={{ color: 'var(--warning)' }}>{line}</div>;
   if (line.includes('❓')) return <div key={index} style={{ color: 'hsl(260,80%,72%)' }}>{line}</div>;
   if (trimmed.startsWith('📊'))
     return <div key={index} style={{ color: 'var(--color-text-primary)', fontWeight: 800, fontSize: '0.88rem', marginTop: 4 }}>{line}</div>;
@@ -720,7 +720,7 @@ export function OrganigramaOutput({ output, toolKey, formSummary, mode }: Props)
           <button
             className="btn-ghost"
             onClick={() => void handleCopyLink()}
-            style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '5px 10px', fontSize: '0.76rem', color: linkCopied ? '#22c55e' : undefined }}
+            style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '5px 10px', fontSize: '0.76rem', color: linkCopied ? 'var(--success)' : undefined }}
           >
             {linkCopied ? <Check size={13} /> : <Link2 size={13} />}
             {linkCopied ? 'Enlace copiado' : 'Copiar enlace'}
@@ -730,7 +730,7 @@ export function OrganigramaOutput({ output, toolKey, formSummary, mode }: Props)
               className="btn-ghost"
               onClick={() => void handleSave()}
               disabled={saving || saved}
-              style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '5px 10px', fontSize: '0.76rem', color: saved ? '#22c55e' : undefined }}
+              style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '5px 10px', fontSize: '0.76rem', color: saved ? 'var(--success)' : undefined }}
             >
               {saved ? <CheckCircle size={13} /> : <BookmarkPlus size={13} />}
               {saved ? 'Guardado' : saving ? 'Guardando...' : 'Guardar'}
@@ -743,7 +743,7 @@ export function OrganigramaOutput({ output, toolKey, formSummary, mode }: Props)
               style={{
                 display: 'flex', alignItems: 'center', gap: 5, padding: '5px 12px', fontSize: '0.76rem',
                 fontWeight: 700, borderRadius: 8, border: 'none', cursor: marking ? 'default' : 'pointer',
-                background: 'hsl(38,92%,55%)', color: '#000', opacity: marking ? 0.6 : 1,
+                background: 'var(--warning)', color: '#000', opacity: marking ? 0.6 : 1,
               }}
             >
               <Send size={13} />
@@ -751,7 +751,7 @@ export function OrganigramaOutput({ output, toolKey, formSummary, mode }: Props)
             </button>
           )}
           {marked && (
-            <span style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '5px 12px', fontSize: '0.76rem', fontWeight: 700, color: '#22c55e' }}>
+            <span style={{ display: 'flex', alignItems: 'center', gap: 5, padding: '5px 12px', fontSize: '0.76rem', fontWeight: 700, color: 'var(--success)' }}>
               <CheckCircle size={13} /> ✅ Samuel puede verlo en Historial
             </span>
           )}
@@ -778,13 +778,13 @@ export function OrganigramaOutput({ output, toolKey, formSummary, mode }: Props)
         <div style={{
           position: 'fixed', bottom: 28, right: 28, zIndex: 9999,
           background: 'var(--color-bg-card)',
-          border: '1px solid color-mix(in srgb, #22c55e 60%, transparent)',
+          border: '1px solid color-mix(in srgb, var(--success) 60%, transparent)',
           borderRadius: 12, padding: '12px 18px', fontSize: '0.82rem',
           color: 'var(--color-text-primary)', boxShadow: '0 6px 24px rgba(0,0,0,0.35)',
           display: 'flex', alignItems: 'center', gap: 8, maxWidth: 400,
           animation: 'fadeInUp 0.2s ease',
         }}>
-          <CheckCircle size={15} style={{ color: '#22c55e', flexShrink: 0 }} />
+          <CheckCircle size={15} style={{ color: 'var(--success)', flexShrink: 0 }} />
           {toast}
         </div>
       )}

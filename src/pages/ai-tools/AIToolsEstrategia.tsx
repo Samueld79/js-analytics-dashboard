@@ -157,9 +157,9 @@ function GeneradorTab({
       {!hasClient && (
         <div style={{
           padding: '10px 14px', borderRadius: 8,
-          background: 'color-mix(in srgb, hsl(38,92%,55%) 10%, transparent)',
-          border: '1px solid color-mix(in srgb, hsl(38,92%,55%) 30%, transparent)',
-          color: 'hsl(38,92%,60%)', fontSize: '0.8rem',
+          background: 'color-mix(in srgb, var(--warning) 10%, transparent)',
+          border: '1px solid color-mix(in srgb, var(--warning) 30%, transparent)',
+          color: 'var(--warning)', fontSize: '0.8rem',
         }}>
           Selecciona un cliente arriba para que Claude use su información de marca automáticamente.
         </div>
@@ -167,7 +167,7 @@ function GeneradorTab({
 
       {/* Pregunta 01 */}
       <QuestionCard number="01">
-        <label style={S.label}>¿Qué quieres lograr este mes? <span style={{ color: '#ef4444' }}>*</span></label>
+        <label style={S.label}>¿Qué quieres lograr este mes? <span style={{ color: 'var(--danger)' }}>*</span></label>
         <select
           className="form-select"
           value={form.objetivo}
@@ -180,7 +180,7 @@ function GeneradorTab({
 
       {/* Pregunta 02 */}
       <QuestionCard number="02">
-        <label style={S.label}>¿Cuánto presupuesto tiene disponible este mes? (COP) <span style={{ color: '#ef4444' }}>*</span></label>
+        <label style={S.label}>¿Cuánto presupuesto tiene disponible este mes? (COP) <span style={{ color: 'var(--danger)' }}>*</span></label>
         <input
           className="form-input"
           type="number"
@@ -212,7 +212,7 @@ function GeneradorTab({
 
       {/* Pregunta 04 */}
       <QuestionCard number="04">
-        <label style={S.label}>¿Cuántas campañas necesitas? <span style={{ color: '#ef4444' }}>*</span></label>
+        <label style={S.label}>¿Cuántas campañas necesitas? <span style={{ color: 'var(--danger)' }}>*</span></label>
         <select
           className="form-select"
           value={form.numCampanas}
@@ -291,7 +291,7 @@ function CampaignBlock({
             }} />
           </button>
           {canRemove && (
-            <button className="btn-ghost" onClick={onRemove} style={{ color: '#ef4444', padding: '4px 8px' }}>
+            <button className="btn-ghost" onClick={onRemove} style={{ color: 'var(--danger)', padding: '4px 8px' }}>
               <Trash2 size={14} />
             </button>
           )}
@@ -301,13 +301,13 @@ function CampaignBlock({
       {!collapsed && (
         <div style={{ padding: '18px', display: 'flex', flexDirection: 'column', gap: 14 }}>
           <div>
-            <label style={S.label}>Nombre de la campaña <span style={{ color: '#ef4444' }}>*</span></label>
+            <label style={S.label}>Nombre de la campaña <span style={{ color: 'var(--danger)' }}>*</span></label>
             <input className="form-input" type="text" placeholder="Ej: OpticaPL_TOFU_Junio2026"
               value={campaign.nombre} onChange={(e) => onChange('nombre', e.target.value)} />
           </div>
           <div style={S.row2}>
             <div>
-              <label style={S.label}>Objetivo de campaña <span style={{ color: '#ef4444' }}>*</span></label>
+              <label style={S.label}>Objetivo de campaña <span style={{ color: 'var(--danger)' }}>*</span></label>
               <select className="form-select" value={campaign.objetivo}
                 onChange={(e) => onChange('objetivo', e.target.value as Campaign['objetivo'])}>
                 {CAMPAIGN_OBJECTIVES.map((o) => <option key={o} value={o}>{o}</option>)}
@@ -609,8 +609,8 @@ export function AIToolsEstrategia() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div style={{
             padding: '16px 20px', borderRadius: 12,
-            background: 'color-mix(in srgb, #8b5cf6 6%, var(--color-bg-card))',
-            border: '1px solid color-mix(in srgb, #8b5cf6 25%, transparent)',
+            background: 'color-mix(in srgb, var(--orange) 6%, var(--color-bg-card))',
+            border: '1px solid color-mix(in srgb, var(--orange) 25%, transparent)',
           }}>
             <p style={{ fontWeight: 700, fontSize: '0.9rem', margin: '0 0 4px', color: 'var(--color-text-primary)' }}>
               🖼️ Estrategia desde imagen
@@ -622,7 +622,7 @@ export function AIToolsEstrategia() {
           </div>
 
           <div style={S.sectionCard}>
-            <label style={S.label}>Imagen del mapa mental o pizarrón <span style={{ color: '#ef4444' }}>*</span></label>
+            <label style={S.label}>Imagen del mapa mental o pizarrón <span style={{ color: 'var(--danger)' }}>*</span></label>
             {!imagePreview ? (
               <button type="button" onClick={() => fileInputRef.current?.click()} style={{
                 display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10,
@@ -673,8 +673,8 @@ export function AIToolsEstrategia() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div style={{
             padding: '16px 20px', borderRadius: 12,
-            background: 'color-mix(in srgb, #ec4899 6%, var(--color-bg-card))',
-            border: '1px solid color-mix(in srgb, #ec4899 25%, transparent)',
+            background: 'color-mix(in srgb, var(--orange) 6%, var(--color-bg-card))',
+            border: '1px solid color-mix(in srgb, var(--orange) 25%, transparent)',
           }}>
             <p style={{ fontWeight: 700, fontSize: '0.9rem', margin: '0 0 4px', color: 'var(--color-text-primary)' }}>
               🎙️ Estrategia desde transcripción
@@ -686,7 +686,7 @@ export function AIToolsEstrategia() {
           </div>
 
           <div style={S.sectionCard}>
-            <label style={S.label}>Transcripción o notas de estrategia <span style={{ color: '#ef4444' }}>*</span></label>
+            <label style={S.label}>Transcripción o notas de estrategia <span style={{ color: 'var(--danger)' }}>*</span></label>
             <textarea
               className="form-textarea"
               rows={10}
@@ -708,9 +708,9 @@ export function AIToolsEstrategia() {
       {error && (
         <div style={{
           display: 'flex', alignItems: 'center', gap: 8, padding: '10px 14px',
-          background: 'color-mix(in srgb, #ef4444 10%, transparent)',
-          border: '1px solid color-mix(in srgb, #ef4444 30%, transparent)',
-          borderRadius: 8, color: '#ef4444', fontSize: '0.8rem',
+          background: 'color-mix(in srgb, var(--danger) 10%, transparent)',
+          border: '1px solid color-mix(in srgb, var(--danger) 30%, transparent)',
+          borderRadius: 8, color: 'var(--danger)', fontSize: '0.8rem',
         }}>
           <AlertCircle size={15} /> {error}
           <button className="btn-ghost" onClick={() => void handleGenerate()} style={{ marginLeft: 'auto', fontSize: '0.76rem' }}>

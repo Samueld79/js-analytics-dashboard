@@ -1,3 +1,4 @@
+import { withAlpha } from '../lib/utils';
 import { useState, useMemo, useId } from 'react';
 import { MoreHorizontal, Lightbulb, ShoppingCart } from 'lucide-react';
 import './competitor-tokens.css';
@@ -30,44 +31,44 @@ const COMPETITORS: Competitor[] = [
     name:    'FHI Heat™ | Where Innovation Meets …',
     url:     'www.fhiheat.com',
     initial: 'F',
-    accent:  '#EF4444',
+    accent:  'var(--danger)',
     shopAds: { value: 89, delta: '+13 (+17.1%)', trend: 'up', series: [60, 62, 61, 63, 68, 72, 85, 89] },
     revenue: { day: '$58K', dayDelta: '-83 (-0.1%)', week: '$428K', weekDelta: '-78K (-15.3%)', series: [40, 55, 48, 60, 52, 70, 58, 65] },
     social:  { fb: '70K', fbDelta: '+97 (+0.1%)', ig: '114K', igDelta: '+26 (-)' },
     meta:    { country: 'US', sku: 139, currency: 'USD' },
     tab:     'ads',
-    products: [{ name: 'The VersaSphere Pro Air 6-I…', value: '1 (-)', color: '#22D3EE' }],
+    products: [{ name: 'The VersaSphere Pro Air 6-I…', value: '1 (-)', color: 'var(--cyan)' }],
   },
   {
     name:    'The It Styler | Cordless Hair Styler To-…',
     url:     'theitstyler.com',
     initial: 'Y',
-    accent:  '#F59E0B',
+    accent:  'var(--warning)',
     shopAds: { value: 0, delta: '0', trend: 'flat', series: null },
     revenue: { day: '$1401.00', dayDelta: '+184 (+15.1%)', week: '$11K', weekDelta: '-5560 (-32.4%)', series: [20, 25, 22, 80, 30, 28, 26, 24] },
     social:  { fb: 'N/A', fbDelta: '', ig: 'N/A', igDelta: '' },
     meta:    { country: 'US', sku: 7, currency: 'USD' },
     tab:     'revenue',
     products: [
-      { name: 'The It Styler™ - Perfect Hair …', value: '6888 (-2646)', color: '#22D3EE' },
+      { name: 'The It Styler™ - Perfect Hair …', value: '6888 (-2646)', color: 'var(--cyan)' },
       { name: 'The It Styler™ Luxe',             value: '1556 (-3004)', color: '#10B981' },
-      { name: 'The It Pocket Styler™',            value: '1134 (+546)',  color: '#A78BFA' },
+      { name: 'The It Pocket Styler™',            value: '1134 (+546)',  color: 'var(--orange)' },
     ],
   },
   {
     name:    "L'ange Hair - Hair Styling Tools & Hair …",
     url:     'langehair.com',
     initial: 'L',
-    accent:  '#A78BFA',
+    accent:  'var(--orange)',
     shopAds: { value: 0, delta: '0', trend: 'flat', series: null },
     revenue: { day: '$12K', dayDelta: '-1593.3 (-11.1%)', week: '$53K', weekDelta: '+27K (+102.9%)', series: [10, 12, 11, 14, 13, 40, 55, 53] },
     social:  { fb: 'N/A', fbDelta: '', ig: 'N/A', igDelta: '' },
     meta:    { country: 'US', sku: 132, currency: 'USD' },
     tab:     'revenue',
     products: [
-      { name: 'Ms. Bond System',           value: '32K (-)',          color: '#22D3EE' },
+      { name: 'Ms. Bond System',           value: '32K (-)',          color: 'var(--cyan)' },
       { name: 'Alligator Hair Clips',      value: '7175.7 (-2838.1)', color: '#10B981' },
-      { name: 'Siena Flexi Vented Brush',  value: '6009.8 (-1223.8)', color: '#A78BFA' },
+      { name: 'Siena Flexi Vented Brush',  value: '6009.8 (-1223.8)', color: 'var(--orange)' },
     ],
   },
 ];
@@ -134,7 +135,7 @@ function SocialBadge({ label }: { label: string }) {
         fontSize: '0.5rem',
         fontWeight: 800,
         letterSpacing: '0.04em',
-        background: 'rgba(255,255,255,0.08)',
+        background: 'color-mix(in srgb, var(--fg) 8%, transparent)',
         color: 'var(--ca-muted)',
       }}
     >
@@ -384,8 +385,8 @@ function CompetitorCard({ competitor: c }: { competitor: Competitor }) {
           aria-hidden="true"
           style={{
             width: 38, height: 38, borderRadius: '50%', flexShrink: 0,
-            background: `${c.accent}22`,
-            border:     `2px solid ${c.accent}55`,
+            background: `${withAlpha(c.accent, '22')}`,
+            border:     `2px solid ${withAlpha(c.accent, '55')}`,
             display:    'flex', alignItems: 'center', justifyContent: 'center',
             fontSize: '1rem', fontWeight: 800, color: c.accent,
           }}
@@ -502,7 +503,7 @@ function CompetitorCard({ competitor: c }: { competitor: Competitor }) {
         <div
           role="tablist"
           aria-label="Vista de productos"
-          style={{ display: 'inline-flex', gap: 2, padding: 3, background: 'rgba(255,255,255,0.04)', borderRadius: 'var(--ca-r-full)', marginBottom: 10 }}
+          style={{ display: 'inline-flex', gap: 2, padding: 3, background: 'color-mix(in srgb, var(--fg) 4%, transparent)', borderRadius: 'var(--ca-r-full)', marginBottom: 10 }}
         >
           {(['ads', 'revenue'] as const).map((t) => {
             const active = tab === t;

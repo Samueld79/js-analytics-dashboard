@@ -84,7 +84,7 @@ export function PeriodToggle({ dayValue, weekValue, weekDelta }: PeriodTogglePro
           {fmtCop(value)}
         </p>
         {active === 'week' && weekDelta !== null && (
-          <p style={{ margin: 0, fontSize: '0.62rem', fontWeight: 600, color: weekDelta >= 0 ? '#22c55e' : '#ef4444' }}>
+          <p style={{ margin: 0, fontSize: '0.62rem', fontWeight: 600, color: weekDelta >= 0 ? 'var(--success)' : 'var(--danger)' }}>
             {weekDelta >= 0 ? '↑' : '↓'} {Math.abs(weekDelta).toFixed(1)}% vs sem. anterior
           </p>
         )}

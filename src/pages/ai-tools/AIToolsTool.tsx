@@ -406,10 +406,10 @@ export function AIToolsTool() {
             alignItems: 'center',
             gap: 8,
             padding: '10px 14px',
-            background: 'color-mix(in srgb, var(--color-accent-red, #ef4444) 10%, transparent)',
-            border: '1px solid color-mix(in srgb, var(--color-accent-red, #ef4444) 30%, transparent)',
+            background: 'color-mix(in srgb, var(--color-accent-red, var(--danger)) 10%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--color-accent-red, var(--danger)) 30%, transparent)',
             borderRadius: 8,
-            color: 'var(--color-accent-red, #ef4444)',
+            color: 'var(--color-accent-red, var(--danger))',
             fontSize: '0.8rem',
           }}>
             <AlertCircle size={14} />

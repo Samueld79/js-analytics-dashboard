@@ -6,24 +6,24 @@
   --ca-panel:  #0F172A;
   --ca-panel2: #131C2E;
 
-  --ca-border:       rgba(255, 255, 255, 0.06);
-  --ca-border-hover: rgba(255, 255, 255, 0.12);
+  --ca-border:       color-mix(in srgb, var(--fg) 6%, transparent);
+  --ca-border-hover: color-mix(in srgb, var(--fg) 12%, transparent);
 
-  --ca-accent:              #22D3EE;
+  --ca-accent:              var(--cyan);
   --ca-accent-subtle:       rgba(34, 211, 238, 0.10);
   --ca-accent-subtle-ring:  rgba(34, 211, 238, 0.22);
 
-  --ca-violet:        #A78BFA;
+  --ca-violet:        var(--orange);
   --ca-violet-subtle: rgba(167, 139, 250, 0.12);
 
   --ca-success: #10B981;
-  --ca-warning: #F59E0B;
-  --ca-danger:  #EF4444;
+  --ca-warning: var(--warning);
+  --ca-danger:  var(--danger);
 
   --ca-muted: #8A95A8;
   --ca-fg:    #E6EDF7;
 
-  --ca-gradient-primary: linear-gradient(135deg, #A78BFA 0%, #22D3EE 100%);
+  --ca-gradient-primary: linear-gradient(135deg, var(--orange) 0%, var(--cyan) 100%);
 
   --ca-shadow-card: 0 8px 32px rgba(0, 0, 0, 0.40);
   --ca-shadow-glow: 0 0 20px rgba(34, 211, 238, 0.14);

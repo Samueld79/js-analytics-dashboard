@@ -31,7 +31,7 @@ function ToolCard({ toolKey, highlight = false, count }: { toolKey: string; high
           {tool.title}
         </span>
         {highlight && (
-          <span className="badge badge-muted" style={{ background: 'var(--cyan)', color: 'oklch(0.12 0.03 250)', borderRadius: 999, fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', padding: '3px 10px' }}>
+          <span className="badge badge-muted" style={{ background: 'var(--cyan)', color: 'var(--on-accent)', borderRadius: 999, fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', padding: '3px 10px' }}>
             Principal
           </span>
         )}

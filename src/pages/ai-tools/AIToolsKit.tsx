@@ -199,9 +199,9 @@ export function AIToolsKit() {
           <div style={{
             display: 'flex', alignItems: 'center', gap: 8,
             padding: '10px 14px',
-            background: 'color-mix(in srgb, #ef4444 10%, transparent)',
-            border: '1px solid color-mix(in srgb, #ef4444 30%, transparent)',
-            borderRadius: 8, color: '#ef4444', fontSize: '0.8rem',
+            background: 'color-mix(in srgb, var(--danger) 10%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--danger) 30%, transparent)',
+            borderRadius: 8, color: 'var(--danger)', fontSize: '0.8rem',
           }}>
             <AlertCircle size={14} /> {saveError}
           </div>
@@ -211,9 +211,9 @@ export function AIToolsKit() {
           <div style={{
             display: 'flex', alignItems: 'center', gap: 8,
             padding: '10px 14px',
-            background: 'color-mix(in srgb, #22c55e 10%, transparent)',
-            border: '1px solid color-mix(in srgb, #22c55e 30%, transparent)',
-            borderRadius: 8, color: '#22c55e', fontSize: '0.8rem',
+            background: 'color-mix(in srgb, var(--success) 10%, transparent)',
+            border: '1px solid color-mix(in srgb, var(--success) 30%, transparent)',
+            borderRadius: 8, color: 'var(--success)', fontSize: '0.8rem',
           }}>
             <CheckCircle size={14} /> Kit guardado correctamente
           </div>

@@ -589,3 +589,9 @@ export function activityActionLabel(action: string): string {
   };
   return map[action] ?? action.replace(/_/g, ' ');
 }
+
+/** Transparencia sobre cualquier color (hex o var(--token)); `hexAlpha` es el sufijo hex de 2 dígitos (p. ej. '40'). */
+export function withAlpha(color: string, hexAlpha: string): string {
+  const pct = Math.round((parseInt(hexAlpha, 16) / 255) * 100);
+  return `color-mix(in srgb, ${color} ${pct}%, transparent)`;
+}

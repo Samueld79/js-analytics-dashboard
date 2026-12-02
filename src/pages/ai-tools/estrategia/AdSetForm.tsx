@@ -135,7 +135,7 @@ export function AdSetForm({ adset, index, campaignObjective, budgetType, onChang
             <button
               className="btn-ghost"
               onClick={(e) => { e.stopPropagation(); onRemove(); }}
-              style={{ padding: '2px 6px', color: '#ef4444' }}
+              style={{ padding: '2px 6px', color: 'var(--danger)' }}
             >
               <Trash2 size={13} />
             </button>
@@ -148,7 +148,7 @@ export function AdSetForm({ adset, index, campaignObjective, budgetType, onChang
         <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: 14 }}>
           {/* Nombre */}
           <div>
-            <label style={S.label}>Nombre del conjunto <span style={{ color: '#ef4444' }}>*</span></label>
+            <label style={S.label}>Nombre del conjunto <span style={{ color: 'var(--danger)' }}>*</span></label>
             <input
               className="form-input"
               type="text"

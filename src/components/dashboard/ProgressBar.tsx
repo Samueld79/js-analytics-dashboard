@@ -21,14 +21,14 @@ export function ProgressBar({ current, target, label = 'Meta mensual' }: Progres
   const barPct  = Math.min(pct, 100);
 
   const color =
-    pct >= 80 ? '#22c55e' :
-    pct >= 50 ? '#f59e0b' :
-                '#ef4444';
+    pct >= 80 ? 'var(--success)' :
+    pct >= 50 ? 'var(--warning)' :
+                'var(--danger)';
 
   const gradient =
-    pct >= 80 ? 'linear-gradient(90deg,#22c55e,#16a34a)' :
-    pct >= 50 ? 'linear-gradient(90deg,#f59e0b,#d97706)' :
-                'linear-gradient(90deg,#ef4444,#dc2626)';
+    pct >= 80 ? 'linear-gradient(90deg,var(--success),#16a34a)' :
+    pct >= 50 ? 'linear-gradient(90deg,var(--warning),#d97706)' :
+                'linear-gradient(90deg,var(--danger),#dc2626)';
 
   return (
     <div>

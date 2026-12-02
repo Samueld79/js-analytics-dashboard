@@ -15,9 +15,9 @@ const NAV_TABS = [
 ];
 
 const STATUS_DOT: Record<string, string> = {
-  active: '#22c55e',
-  paused: 'hsl(38,92%,55%)',
-  churned: '#ef4444',
+  active: 'var(--success)',
+  paused: 'var(--warning)',
+  churned: 'var(--danger)',
 };
 
 function ClientSelector() {
@@ -42,12 +42,12 @@ function ClientSelector() {
               background: 'var(--color-bg-card)',
               border: hasClient
                 ? '1px solid var(--color-border)'
-                : '1px solid hsl(38,92%,55%)',
+                : '1px solid var(--warning)',
               borderRadius: 8,
               padding: '7px 34px 7px 12px',
               fontSize: '0.82rem',
               fontWeight: 600,
-              color: hasClient ? 'var(--color-text-primary)' : 'hsl(38,92%,60%)',
+              color: hasClient ? 'var(--color-text-primary)' : 'var(--warning)',
               cursor: 'pointer',
               minWidth: 180,
               maxWidth: 260,

@@ -80,11 +80,11 @@ export function Sidebar() {
     }
   });
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
-    if (typeof window === 'undefined') return 'dark';
+    if (typeof window === 'undefined') return 'light';
     try {
-      return (window.localStorage.getItem('theme') as 'dark' | 'light') ?? 'dark';
+      return (window.localStorage.getItem('theme') as 'dark' | 'light') ?? 'light';
     } catch {
-      return 'dark';
+      return 'light';
     }
   });
   const [mobileOpen, setMobileOpen] = useState(false);

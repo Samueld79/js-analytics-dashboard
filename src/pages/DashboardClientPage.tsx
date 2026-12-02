@@ -19,15 +19,15 @@ import { useDailySales } from '../hooks/useDailySales';
 import { useCampaignSummary } from '../hooks/useData';
 import { aggregateCampaignMetricsByCampaign } from '../services/adCampaignMetrics';
 import { getBrandKitByClient, listToolOutputs, type BrandKit, type ToolOutput } from '../services/aiToolsService';
-import { formatCop, formatNumber } from '../lib/utils';
+import { formatCop, formatNumber, withAlpha } from '../lib/utils';
 import { getCurrentMonthKey } from '../utils/goalHelpers';
 import { getMonthLabel } from '../utils/monthLabel';
 
 const BADGE_CFG = {
-  objetivo: { text: 'En objetivo',      bg: 'hsl(145 100% 45% / 0.12)', color: '#22c55e', border: 'hsl(145 100% 45% / 0.25)' },
-  riesgo:   { text: 'En riesgo',        bg: 'hsl(38 92% 50% / 0.12)',   color: '#f59e0b', border: 'hsl(38 92% 50% / 0.25)' },
-  accion:   { text: 'Acción inmediata', bg: 'hsl(0 84% 60% / 0.12)',    color: '#ef4444', border: 'hsl(0 84% 60% / 0.25)' },
-  inactivo: { text: 'Sin actividad',    bg: 'hsl(215 15% 50% / 0.12)',  color: 'hsl(215,15%,55%)', border: 'hsl(215 15% 50% / 0.2)' },
+  objetivo: { text: 'En objetivo',      bg: 'color-mix(in srgb, var(--success) 12%, transparent)', color: 'var(--success)', border: 'color-mix(in srgb, var(--success) 25%, transparent)' },
+  riesgo:   { text: 'En riesgo',        bg: 'color-mix(in srgb, var(--warning) 12%, transparent)',   color: 'var(--warning)', border: 'color-mix(in srgb, var(--warning) 25%, transparent)' },
+  accion:   { text: 'Acción inmediata', bg: 'color-mix(in srgb, var(--danger) 12%, transparent)',    color: 'var(--danger)', border: 'color-mix(in srgb, var(--danger) 25%, transparent)' },
+  inactivo: { text: 'Sin actividad',    bg: 'color-mix(in srgb, var(--fg-muted) 12%, transparent)',  color: 'var(--fg-2)', border: 'color-mix(in srgb, var(--fg-muted) 20%, transparent)' },
 } as const;
 
 type BadgeKey = keyof typeof BADGE_CFG;
@@ -274,7 +274,7 @@ export function DashboardClientPage() {
           label={`Ventas · ${getMonthLabel(currentMonthKey)}`}
           value={monthlySales > 0 ? formatCop(monthlySales) : '—'}
           icon={<Banknote size={14} />}
-          color="hsl(145,70%,55%)" bg="hsl(145 65% 45% / 0.15)"
+          color="var(--success)" bg="color-mix(in srgb, var(--success) 15%, transparent)"
         />
         <KpiCard
           label={`Inversión · ${getMonthLabel(currentMonthKey)}`}
@@ -287,8 +287,8 @@ export function DashboardClientPage() {
           value={goalPct !== null ? `${goalPct}%` : '—'}
           sub={monthlyGoal > 0 ? `de ${formatCop(monthlyGoal)}` : 'Sin meta definida'}
           icon={<Target size={14} />}
-          color={goalPct !== null ? (goalPct >= 80 ? '#22c55e' : goalPct >= 50 ? '#f59e0b' : '#ef4444') : 'hsl(215,15%,55%)'}
-          bg={goalPct !== null ? (goalPct >= 80 ? 'hsl(145 65% 45% / 0.15)' : goalPct >= 50 ? 'hsl(38 92% 50% / 0.15)' : 'hsl(0 84% 60% / 0.15)') : 'hsl(215 15% 50% / 0.1)'}
+          color={goalPct !== null ? (goalPct >= 80 ? 'var(--success)' : goalPct >= 50 ? 'var(--warning)' : 'var(--danger)') : 'var(--fg-2)'}
+          bg={goalPct !== null ? (goalPct >= 80 ? 'color-mix(in srgb, var(--success) 15%, transparent)' : goalPct >= 50 ? 'color-mix(in srgb, var(--warning) 15%, transparent)' : 'color-mix(in srgb, var(--danger) 15%, transparent)') : 'color-mix(in srgb, var(--fg-muted) 10%, transparent)'}
         />
         <KpiCard
           label="Estrategias generadas"
@@ -316,11 +316,11 @@ export function DashboardClientPage() {
           </div>
           <div style={{ display: 'flex', gap: 16, marginBottom: 12 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-              <div style={{ width: 8, height: 8, borderRadius: 2, background: '#06b6d4' }} />
+              <div style={{ width: 8, height: 8, borderRadius: 2, background: 'var(--cyan)' }} />
               <span style={{ fontSize: '0.6rem', fontFamily: 'JetBrains Mono', color: 'var(--color-text-muted)' }}>Ventas</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-              <div style={{ width: 16, height: 2, background: '#f59e0b', borderRadius: 1 }} />
+              <div style={{ width: 16, height: 2, background: 'var(--warning)', borderRadius: 1 }} />
               <span style={{ fontSize: '0.6rem', fontFamily: 'JetBrains Mono', color: 'var(--color-text-muted)' }}>Tendencia</span>
             </div>
           </div>
@@ -328,8 +328,8 @@ export function DashboardClientPage() {
             <ComposedChart data={trendData}>
               <defs>
                 <linearGradient id="clientSalesGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#06b6d4" stopOpacity={0.9} />
-                  <stop offset="100%" stopColor="#06b6d4" stopOpacity={0.3} />
+                  <stop offset="0%" stopColor="var(--cyan)" stopOpacity={0.9} />
+                  <stop offset="100%" stopColor="var(--cyan)" stopOpacity={0.3} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--color-chart-grid)" vertical={false} />
@@ -337,7 +337,7 @@ export function DashboardClientPage() {
               <YAxis tick={{ fontSize: 10, fill: 'var(--color-chart-text)', fontFamily: 'JetBrains Mono' }} axisLine={false} tickLine={false} tickFormatter={(v) => formatCop(v)} />
               <Tooltip content={<CopTooltip />} />
               <Bar dataKey="sales" name="Ventas" fill="url(#clientSalesGrad)" radius={[4, 4, 0, 0]} />
-              <Line type="monotone" dataKey="trend" name="Tendencia" stroke="#f59e0b" strokeWidth={2} dot={false} strokeDasharray="5 3" />
+              <Line type="monotone" dataKey="trend" name="Tendencia" stroke="var(--warning)" strokeWidth={2} dot={false} strokeDasharray="5 3" />
             </ComposedChart>
           </ResponsiveContainer>
         </div>
@@ -354,11 +354,11 @@ export function DashboardClientPage() {
           </div>
           <div style={{ display: 'flex', gap: 16, marginBottom: 12 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-              <div style={{ width: 12, height: 2, background: '#8b5cf6', borderRadius: 1 }} />
+              <div style={{ width: 12, height: 2, background: 'var(--orange)', borderRadius: 1 }} />
               <span style={{ fontSize: '0.6rem', fontFamily: 'JetBrains Mono', color: 'var(--color-text-muted)' }}>Inversión</span>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-              <div style={{ width: 12, height: 2, background: '#f59e0b', borderRadius: 1 }} />
+              <div style={{ width: 12, height: 2, background: 'var(--warning)', borderRadius: 1 }} />
               <span style={{ fontSize: '0.6rem', fontFamily: 'JetBrains Mono', color: 'var(--color-text-muted)' }}>CTR%</span>
             </div>
           </div>
@@ -369,8 +369,8 @@ export function DashboardClientPage() {
               <YAxis yAxisId="left" tick={{ fontSize: 10, fill: 'var(--color-chart-text)', fontFamily: 'JetBrains Mono' }} axisLine={false} tickLine={false} tickFormatter={(v) => formatCop(v)} />
               <YAxis yAxisId="right" orientation="right" tick={{ fontSize: 10, fill: 'var(--color-chart-text)', fontFamily: 'JetBrains Mono' }} axisLine={false} tickLine={false} tickFormatter={(v) => `${v}%`} />
               <Tooltip content={<CopTooltip />} />
-              <Line yAxisId="left" type="monotone" dataKey="spend" name="Inversión" stroke="#8b5cf6" strokeWidth={2.5} dot={{ r: 3, fill: '#8b5cf6', strokeWidth: 0 }} activeDot={{ r: 5 }} />
-              <Line yAxisId="right" type="monotone" dataKey="ctr" name="CTR" stroke="#f59e0b" strokeWidth={2} dot={{ r: 3, fill: '#f59e0b', strokeWidth: 0 }} activeDot={{ r: 5 }} />
+              <Line yAxisId="left" type="monotone" dataKey="spend" name="Inversión" stroke="var(--orange)" strokeWidth={2.5} dot={{ r: 3, fill: 'var(--orange)', strokeWidth: 0 }} activeDot={{ r: 5 }} />
+              <Line yAxisId="right" type="monotone" dataKey="ctr" name="CTR" stroke="var(--warning)" strokeWidth={2} dot={{ r: 3, fill: 'var(--warning)', strokeWidth: 0 }} activeDot={{ r: 5 }} />
             </LineChart>
           </ResponsiveContainer>
         </div>
@@ -401,8 +401,8 @@ export function DashboardClientPage() {
                 </thead>
                 <tbody>
                   {campaignTableData.map((row, i) => {
-                    const ctrColor = row.ctr > 2 ? '#22c55e' : row.ctr >= 1 ? '#f59e0b' : '#ef4444';
-                    const ctrBg = row.ctr > 2 ? 'hsl(145 100% 45% / 0.1)' : row.ctr >= 1 ? 'hsl(38 92% 50% / 0.1)' : 'hsl(0 84% 60% / 0.1)';
+                    const ctrColor = row.ctr > 2 ? 'var(--success)' : row.ctr >= 1 ? 'var(--warning)' : 'var(--danger)';
+                    const ctrBg = row.ctr > 2 ? 'color-mix(in srgb, var(--success) 10%, transparent)' : row.ctr >= 1 ? 'color-mix(in srgb, var(--warning) 10%, transparent)' : 'color-mix(in srgb, var(--danger) 10%, transparent)';
                     return (
                       <tr key={i} style={{ borderBottom: '1px solid var(--color-border)' }}>
                         <td style={{ padding: '11px 16px', fontFamily: 'Outfit, sans-serif', fontSize: '0.82rem', color: 'var(--color-text-primary)', maxWidth: 280, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -415,7 +415,7 @@ export function DashboardClientPage() {
                           {formatNumber(row.impressions)}
                         </td>
                         <td style={{ padding: '11px 16px' }}>
-                          <span style={{ padding: '2px 8px', borderRadius: 20, fontSize: '0.64rem', fontWeight: 700, fontFamily: 'JetBrains Mono', background: ctrBg, color: ctrColor, border: `1px solid ${ctrColor}40` }}>
+                          <span style={{ padding: '2px 8px', borderRadius: 20, fontSize: '0.64rem', fontWeight: 700, fontFamily: 'JetBrains Mono', background: ctrBg, color: ctrColor, border: `1px solid ${withAlpha(ctrColor, '40')}` }}>
                             {row.ctr.toFixed(2)}%
                           </span>
                         </td>

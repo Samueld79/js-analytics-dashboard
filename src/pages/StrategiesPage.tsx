@@ -11,7 +11,7 @@ import { useClients } from '../hooks/useClients';
 import { useStrategies } from '../hooks/useStrategies';
 import { createOrTouchOperationalAlert } from '../services/alerts';
 import { upsertOptimizeTask } from '../services/tasks';
-import { formatCop, statusLabel } from '../lib/utils';
+import { formatCop, statusLabel, withAlpha } from '../lib/utils';
 import type { Strategy } from '../lib/supabase';
 
 const EMPTY_CLIENT_SCOPE = '00000000-0000-0000-0000-000000000000';
@@ -21,15 +21,15 @@ const ACTIVE_STATUSES: Strategy['status'][] = ['active', 'mounted', 'reviewed', 
 
 const STATUS_BORDER: Record<string, string> = {
   pending: 'var(--color-accent-cyan)',
-  active: 'hsl(145,100%,45%)',   // green
+  active: 'var(--success)',   // green
 };
 
 const OBJECTIVE_STYLE: Record<string, { background: string; color: string }> = {
-  Reconocimiento: { background: 'hsl(180 100% 50% / 0.12)', color: 'var(--color-accent-cyan)' },
-  Tráfico: { background: 'hsl(215 80% 55% / 0.15)', color: 'hsl(215,80%,70%)' },
+  Reconocimiento: { background: 'color-mix(in srgb, var(--cyan) 12%, transparent)', color: 'var(--color-accent-cyan)' },
+  Tráfico: { background: 'color-mix(in srgb, var(--fg-2) 15%, transparent)', color: 'var(--fg-2)' },
   Interacción: { background: 'hsl(280 80% 60% / 0.15)', color: 'hsl(280,80%,70%)' },
-  Ventas: { background: 'hsl(145 100% 45% / 0.12)', color: 'hsl(145,100%,55%)' },
-  General: { background: 'rgba(255,255,255,0.07)', color: 'hsl(215,15%,55%)' },
+  Ventas: { background: 'color-mix(in srgb, var(--success) 12%, transparent)', color: 'var(--success)' },
+  General: { background: 'color-mix(in srgb, var(--fg) 7%, transparent)', color: 'var(--fg-2)' },
 };
 
 function inferObjective(strategy: Strategy): string {
@@ -47,7 +47,7 @@ const DATE_INPUT_STYLE: React.CSSProperties = {
   flex: 1,
   padding: '4px 8px',
   fontSize: '0.76rem',
-  background: 'rgba(255,255,255,0.05)',
+  background: 'color-mix(in srgb, var(--fg) 5%, transparent)',
   border: '1px solid var(--color-border-strong)',
   borderRadius: 6,
   color: 'inherit',
@@ -63,7 +63,7 @@ const CAL_BTN_STYLE: React.CSSProperties = {
   borderRadius: 6,
   border: 'none',
   cursor: 'pointer',
-  background: 'hsl(180 100% 45% / 0.15)',
+  background: 'color-mix(in srgb, var(--cyan) 15%, transparent)',
   color: 'var(--color-accent-cyan)',
   flexShrink: 0,
 };
@@ -316,8 +316,8 @@ export function StrategiesPage() {
         onMouseEnter={() => setHoveredCardId(strategy.id)}
         onMouseLeave={() => setHoveredCardId(null)}
         style={{
-          background: 'rgba(255,255,255,0.03)',
-          border: '1px solid rgba(255,255,255,0.07)',
+          background: 'color-mix(in srgb, var(--fg) 3%, transparent)',
+          border: '1px solid color-mix(in srgb, var(--fg) 7%, transparent)',
           borderLeftColor: borderColor,
           borderLeftWidth: 3,
           borderLeftStyle: 'solid',
@@ -340,15 +340,15 @@ export function StrategiesPage() {
               alignItems: 'center', justifyContent: 'center', gap: 10, padding: 16,
             }}
           >
-            <p style={{ margin: 0, fontSize: '0.8rem', color: 'hsl(0,84%,70%)', textAlign: 'center', fontWeight: 600 }}>¿Eliminar esta estrategia?</p>
-            <p style={{ margin: 0, fontSize: '0.72rem', color: 'hsl(215,15%,52%)', textAlign: 'center' }}>Esta acción no se puede deshacer.</p>
+            <p style={{ margin: 0, fontSize: '0.8rem', color: 'var(--danger)', textAlign: 'center', fontWeight: 600 }}>¿Eliminar esta estrategia?</p>
+            <p style={{ margin: 0, fontSize: '0.72rem', color: 'var(--fg-muted)', textAlign: 'center' }}>Esta acción no se puede deshacer.</p>
             <div style={{ display: 'flex', gap: 8 }}>
               <button type="button" disabled={deletingId === strategy.id} onClick={() => void handleDeleteConfirm(strategy.id)}
-                style={{ padding: '5px 14px', borderRadius: 6, border: 'none', cursor: 'pointer', background: 'hsl(0,84%,55%)', color: '#fff', fontSize: '0.76rem', fontWeight: 700, opacity: deletingId === strategy.id ? 0.5 : 1 }}>
+                style={{ padding: '5px 14px', borderRadius: 6, border: 'none', cursor: 'pointer', background: 'var(--danger)', color: '#fff', fontSize: '0.76rem', fontWeight: 700, opacity: deletingId === strategy.id ? 0.5 : 1 }}>
                 {deletingId === strategy.id ? 'Eliminando...' : 'Eliminar'}
               </button>
               <button type="button" onClick={() => setConfirmDeleteId(null)}
-                style={{ padding: '5px 14px', borderRadius: 6, border: '1px solid rgba(255,255,255,0.1)', cursor: 'pointer', background: 'transparent', color: 'hsl(215,15%,65%)', fontSize: '0.76rem' }}>
+                style={{ padding: '5px 14px', borderRadius: 6, border: '1px solid color-mix(in srgb, var(--fg) 10%, transparent)', cursor: 'pointer', background: 'transparent', color: 'var(--fg-2)', fontSize: '0.76rem' }}>
                 Cancelar
               </button>
             </div>
@@ -361,7 +361,7 @@ export function StrategiesPage() {
             {client?.name ?? '—'}
           </span>
           {strategy.month && (
-            <span style={{ fontSize: '0.6rem', color: 'hsl(215,15%,42%)', background: 'rgba(255,255,255,0.05)', borderRadius: 4, padding: '1px 6px', border: '1px solid rgba(255,255,255,0.07)', flexShrink: 0 }}>
+            <span style={{ fontSize: '0.6rem', color: 'var(--fg-muted)', background: 'color-mix(in srgb, var(--fg) 5%, transparent)', borderRadius: 4, padding: '1px 6px', border: '1px solid color-mix(in srgb, var(--fg) 7%, transparent)', flexShrink: 0 }}>
               {new Date(`${strategy.month}T12:00:00`).toLocaleDateString('es-CO', { month: 'short', year: '2-digit' })}
             </span>
           )}
@@ -371,8 +371,8 @@ export function StrategiesPage() {
               style={{
                 display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                 width: 20, height: 20, borderRadius: 4, border: 'none', cursor: 'pointer',
-                background: isHovered ? 'hsl(0 84% 60% / 0.15)' : 'transparent',
-                color: 'hsl(0,84%,60%)',
+                background: isHovered ? 'color-mix(in srgb, var(--danger) 15%, transparent)' : 'transparent',
+                color: 'var(--danger)',
                 opacity: isHovered ? 1 : 0,
                 transition: 'opacity 0.15s, background 0.15s',
                 flexShrink: 0,
@@ -391,7 +391,7 @@ export function StrategiesPage() {
         {/* ROW 3: budget badge + objective + "Optimizando" amber badge */}
         <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', alignItems: 'center' }}>
           {strategy.monthly_budget != null && (
-            <span style={{ fontSize: '0.68rem', color: 'hsl(145,100%,55%)', fontWeight: 700, fontFamily: 'JetBrains Mono', background: 'hsl(145 100% 45% / 0.1)', padding: '1px 7px', borderRadius: 5, border: '1px solid hsl(145 100% 45% / 0.15)' }}>
+            <span style={{ fontSize: '0.68rem', color: 'var(--success)', fontWeight: 700, fontFamily: 'JetBrains Mono', background: 'color-mix(in srgb, var(--success) 10%, transparent)', padding: '1px 7px', borderRadius: 5, border: '1px solid color-mix(in srgb, var(--success) 15%, transparent)' }}>
               {formatCop(strategy.monthly_budget)}
             </span>
           )}
@@ -399,7 +399,7 @@ export function StrategiesPage() {
             {obj}
           </span>
           {strategy.is_optimizing && (
-            <span style={{ padding: '1px 8px', borderRadius: 8, fontSize: '0.61rem', fontWeight: 700, background: 'hsl(38 100% 55% / 0.12)', color: 'hsl(38,100%,62%)', border: '1px solid hsl(38 100% 55% / 0.2)' }}>
+            <span style={{ padding: '1px 8px', borderRadius: 8, fontSize: '0.61rem', fontWeight: 700, background: 'color-mix(in srgb, var(--warning) 12%, transparent)', color: 'var(--warning)', border: '1px solid color-mix(in srgb, var(--warning) 20%, transparent)' }}>
               🔧 Optimizando
             </span>
           )}
@@ -434,7 +434,7 @@ export function StrategiesPage() {
               onClick={(e) => { e.stopPropagation(); void toggleOptimizing(strategy.id, !strategy.is_optimizing); }}
               style={{
                 width: 34, height: 18, borderRadius: 9, padding: 0, border: 'none',
-                background: strategy.is_optimizing ? 'hsl(38,100%,50%)' : 'rgba(255,255,255,0.1)',
+                background: strategy.is_optimizing ? 'var(--warning)' : 'color-mix(in srgb, var(--fg) 10%, transparent)',
                 cursor: 'pointer', position: 'relative', flexShrink: 0, transition: 'background 0.2s',
               }}
             >
@@ -442,7 +442,7 @@ export function StrategiesPage() {
                 position: 'absolute', top: 2,
                 left: strategy.is_optimizing ? 16 : 2,
                 width: 14, height: 14, borderRadius: '50%',
-                background: strategy.is_optimizing ? '#000' : 'rgba(255,255,255,0.5)',
+                background: strategy.is_optimizing ? '#000' : 'color-mix(in srgb, var(--fg) 50%, transparent)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 fontSize: '0.5rem', transition: 'left 0.2s',
                 pointerEvents: 'none',
@@ -460,8 +460,8 @@ export function StrategiesPage() {
                 display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                 width: 22, height: 22, borderRadius: 5, cursor: 'pointer',
                 border: `1px solid ${isExpanded ? 'var(--color-accent-cyan)' : 'var(--color-border)'}`,
-                background: isExpanded ? 'hsl(180 100% 45% / 0.1)' : 'transparent',
-                color: isExpanded ? 'var(--color-accent-cyan)' : 'hsl(215,15%,38%)',
+                background: isExpanded ? 'color-mix(in srgb, var(--cyan) 10%, transparent)' : 'transparent',
+                color: isExpanded ? 'var(--color-accent-cyan)' : 'var(--fg-muted)',
                 flexShrink: 0,
               }}
             >
@@ -473,7 +473,7 @@ export function StrategiesPage() {
         {/* Date pickers panel (expandable) */}
         {isExpanded && isInternal && (
           <div onClick={(e) => e.stopPropagation()}
-            style={{ borderTop: '1px solid rgba(255,255,255,0.06)', paddingTop: 8, display: 'grid', gap: 8 }}>
+            style={{ borderTop: '1px solid color-mix(in srgb, var(--fg) 6%, transparent)', paddingTop: 8, display: 'grid', gap: 8 }}>
             <div>
               <p style={{ margin: '0 0 4px', fontSize: '0.58rem', color: 'var(--color-accent-cyan)', letterSpacing: '0.1em', fontFamily: 'JetBrains Mono' }}>📅 CREATIVOS</p>
               <div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
@@ -634,7 +634,7 @@ export function StrategiesPage() {
             return (
               <div key={col} className="status-lane">
                 <div className="lane-header">
-                  <span className="lane-dot" style={{ background: borderColor, boxShadow: `0 0 6px ${borderColor}55` }} />
+                  <span className="lane-dot" style={{ background: borderColor, boxShadow: `0 0 6px ${withAlpha(borderColor, '55')}` }} />
                   <span className="lane-title">{isPending ? 'Pendiente' : 'Activa'}</span>
                   <span className="lane-count">{group.length}</span>
                 </div>
@@ -652,15 +652,15 @@ export function StrategiesPage() {
                         style={{
                           width: '100%', display: 'flex', alignItems: 'center', gap: 7,
                           padding: '5px 10px', borderRadius: 7, marginBottom: 6,
-                          background: 'hsl(38 100% 55% / 0.08)',
-                          border: '1px solid hsl(38 100% 55% / 0.2)',
-                          cursor: 'pointer', color: 'hsl(38,100%,62%)', fontSize: '0.72rem', fontWeight: 700,
+                          background: 'color-mix(in srgb, var(--warning) 8%, transparent)',
+                          border: '1px solid color-mix(in srgb, var(--warning) 20%, transparent)',
+                          cursor: 'pointer', color: 'var(--warning)', fontSize: '0.72rem', fontWeight: 700,
                         }}
                       >
                         {optimizingSectionOpen ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
                         🔧 En optimización ({optimizingGroup.length})
                       </button>
-                      {optimizingSectionOpen && optimizingGroup.map((s) => renderCard(s, 'hsl(38,100%,55%)'))}
+                      {optimizingSectionOpen && optimizingGroup.map((s) => renderCard(s, 'var(--warning)'))}
                     </div>
                   )}
                 </div>
@@ -682,9 +682,9 @@ export function StrategiesPage() {
               style={{
                 display: 'flex', alignItems: 'center', gap: 8,
                 padding: '7px 14px', borderRadius: 8, marginBottom: archivedOpen ? 12 : 0,
-                background: 'rgba(255,255,255,0.03)',
-                border: '1px solid rgba(255,255,255,0.08)',
-                cursor: 'pointer', color: 'hsl(215,15%,50%)', fontSize: '0.75rem', fontWeight: 700,
+                background: 'color-mix(in srgb, var(--fg) 3%, transparent)',
+                border: '1px solid color-mix(in srgb, var(--fg) 8%, transparent)',
+                cursor: 'pointer', color: 'var(--fg-muted)', fontSize: '0.75rem', fontWeight: 700,
                 width: '100%',
               }}
             >
@@ -701,26 +701,26 @@ export function StrategiesPage() {
                     <div
                       key={s.id}
                       style={{
-                        background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.07)',
-                        borderLeftWidth: 3, borderLeftStyle: 'solid', borderLeftColor: 'hsl(215,15%,35%)',
+                        background: 'color-mix(in srgb, var(--fg) 2%, transparent)', border: '1px solid color-mix(in srgb, var(--fg) 7%, transparent)',
+                        borderLeftWidth: 3, borderLeftStyle: 'solid', borderLeftColor: 'var(--fg-muted)',
                         borderRadius: 10, padding: '10px 12px',
                         display: 'flex', flexDirection: 'column', gap: 6,
                       }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-                        <span style={{ flex: 1, fontSize: '0.63rem', fontWeight: 700, color: 'hsl(215,15%,50%)', textTransform: 'uppercase', letterSpacing: '0.07em', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        <span style={{ flex: 1, fontSize: '0.63rem', fontWeight: 700, color: 'var(--fg-muted)', textTransform: 'uppercase', letterSpacing: '0.07em', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                           {client?.name ?? '—'}
                         </span>
-                        <span style={{ fontSize: '0.6rem', color: 'hsl(215,15%,35%)', background: 'rgba(255,255,255,0.04)', borderRadius: 4, padding: '1px 6px', border: '1px solid rgba(255,255,255,0.06)', flexShrink: 0 }}>
+                        <span style={{ fontSize: '0.6rem', color: 'var(--fg-muted)', background: 'color-mix(in srgb, var(--fg) 4%, transparent)', borderRadius: 4, padding: '1px 6px', border: '1px solid color-mix(in srgb, var(--fg) 6%, transparent)', flexShrink: 0 }}>
                           ARCHIVADA
                         </span>
                       </div>
-                      <h4 style={{ margin: 0, fontSize: '0.88rem', fontWeight: 700, lineHeight: 1.25, color: 'hsl(215,15%,65%)' }}>
+                      <h4 style={{ margin: 0, fontSize: '0.88rem', fontWeight: 700, lineHeight: 1.25, color: 'var(--fg-2)' }}>
                         {s.title}
                       </h4>
                       <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap', alignItems: 'center' }}>
                         {s.monthly_budget != null && (
-                          <span style={{ fontSize: '0.67rem', color: 'hsl(215,15%,45%)', fontWeight: 700, fontFamily: 'JetBrains Mono' }}>
+                          <span style={{ fontSize: '0.67rem', color: 'var(--fg-muted)', fontWeight: 700, fontFamily: 'JetBrains Mono' }}>
                             {formatCop(s.monthly_budget)}
                           </span>
                         )}

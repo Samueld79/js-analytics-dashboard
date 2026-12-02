@@ -571,7 +571,7 @@ export function AIAgentPage() {
 
               <div className="campaign-blocks">
                 <div>
-                  <h3 style={{ color: '#00e676' }}>Campanas nuevas</h3>
+                  <h3 style={{ color: 'var(--success)' }}>Campanas nuevas</h3>
                   {structuredResult.strategy.campaigns_new.length === 0 ? (
                     <p className="empty-note">No se detectaron campanas nuevas.</p>
                   ) : (

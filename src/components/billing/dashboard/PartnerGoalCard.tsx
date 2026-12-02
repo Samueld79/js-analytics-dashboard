@@ -55,7 +55,7 @@ export function PartnerGoalCard({
   const share = (expectedJuanca + expectedSamuel) / 2;
   const partners = [
     { key: 'samuel', name: 'Samuel', color: 'var(--cyan)', got: collectedSamuel + received },
-    { key: 'juanca', name: 'Juanca', color: '#a78bfa', got: collectedJuanca - received },
+    { key: 'juanca', name: 'Juanca', color: 'var(--orange)', got: collectedJuanca - received },
   ].map((p) => ({ ...p, left: share - p.got }));
   const percent = goal > 0 ? Math.min(100, (received / goal) * 100) : received > 0 ? 100 : 0;
 

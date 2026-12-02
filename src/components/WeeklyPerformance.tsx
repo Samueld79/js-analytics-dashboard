@@ -1,3 +1,4 @@
+import { withAlpha } from '../lib/utils';
 import { useEffect, useState } from 'react';
 import { isSupabaseConfigured } from '../lib/supabase';
 import type { DailyChecklistEntry } from '../lib/supabase';
@@ -36,8 +37,8 @@ const SAMUEL_TASKS: ChecklistTask[] = [
 const MAX_POINTS = { juanca: 100, samuel: 100 };
 
 const USER_META = {
-  juanca: { label: 'Juan Camilo', initials: 'JC', color: '#00e5ff', bg: 'hsl(180 100% 50% / 0.12)', border: 'hsl(180 100% 50% / 0.25)', tasks: JUANCA_TASKS },
-  samuel: { label: 'Samuel Díaz', initials: 'SD', color: '#7c3aed', bg: 'hsl(270 80% 50% / 0.12)', border: 'hsl(270 80% 50% / 0.25)', tasks: SAMUEL_TASKS },
+  juanca: { label: 'Juan Camilo', initials: 'JC', color: 'var(--cyan)', bg: 'color-mix(in srgb, var(--cyan) 12%, transparent)', border: 'color-mix(in srgb, var(--cyan) 25%, transparent)', tasks: JUANCA_TASKS },
+  samuel: { label: 'Samuel Díaz', initials: 'SD', color: 'var(--orange)', bg: 'hsl(270 80% 50% / 0.12)', border: 'hsl(270 80% 50% / 0.25)', tasks: SAMUEL_TASKS },
 } as const;
 
 // ─── Condition levels ─────────────────────────────────────────────────────
@@ -51,12 +52,12 @@ interface ConditionLevel {
 }
 
 function getCondition(pct: number): ConditionLevel {
-  if (pct >= 95) return { label: 'Cambio de Poder', emoji: '⚡', color: 'hsl(180,100%,50%)',  bg: 'hsl(180 100% 50% / 0.12)', phrase: 'Rendimiento excepcional. Equipo en modo élite.' };
-  if (pct >= 85) return { label: 'Poder',           emoji: '🔵', color: 'hsl(215,80%,65%)',   bg: 'hsl(215 80% 65% / 0.12)', phrase: 'Excelente disciplina. Mantengan este ritmo.' };
-  if (pct >= 70) return { label: 'Afluencia',        emoji: '🟢', color: 'hsl(145,100%,50%)',  bg: 'hsl(145 100% 45% / 0.1)', phrase: 'Buen ritmo, mantener consistencia diaria.' };
+  if (pct >= 95) return { label: 'Cambio de Poder', emoji: '⚡', color: 'var(--cyan)',  bg: 'color-mix(in srgb, var(--cyan) 12%, transparent)', phrase: 'Rendimiento excepcional. Equipo en modo élite.' };
+  if (pct >= 85) return { label: 'Poder',           emoji: '🔵', color: 'var(--fg-2)',   bg: 'color-mix(in srgb, var(--fg-2) 12%, transparent)', phrase: 'Excelente disciplina. Mantengan este ritmo.' };
+  if (pct >= 70) return { label: 'Afluencia',        emoji: '🟢', color: 'var(--success)',  bg: 'color-mix(in srgb, var(--success) 10%, transparent)', phrase: 'Buen ritmo, mantener consistencia diaria.' };
   if (pct >= 55) return { label: 'Normal',           emoji: '🟡', color: 'hsl(50,100%,55%)',   bg: 'hsl(50 100% 55% / 0.1)',  phrase: 'Funcionando bien. Espacio para mejorar.' };
-  if (pct >= 40) return { label: 'Emergencia',       emoji: '🟠', color: 'hsl(30,100%,55%)',   bg: 'hsl(30 100% 55% / 0.1)',  phrase: 'Atención necesaria. Reforzar rutinas.' };
-  return           { label: 'Peligro',          emoji: '🔴', color: 'hsl(0,84%,60%)',    bg: 'hsl(0 84% 60% / 0.1)',   phrase: 'Acción inmediata. Retomar el ritmo hoy.' };
+  if (pct >= 40) return { label: 'Emergencia',       emoji: '🟠', color: 'var(--warning)',   bg: 'color-mix(in srgb, var(--warning) 10%, transparent)',  phrase: 'Atención necesaria. Reforzar rutinas.' };
+  return           { label: 'Peligro',          emoji: '🔴', color: 'var(--danger)',    bg: 'color-mix(in srgb, var(--danger) 10%, transparent)',   phrase: 'Acción inmediata. Retomar el ritmo hoy.' };
 }
 
 // ─── Stats helpers ────────────────────────────────────────────────────────
@@ -227,7 +228,7 @@ export function WeeklyPerformance() {
     return (
       <div
         className="card-glass"
-        style={{ padding: '14px 18px', marginBottom: 16, fontSize: '0.78rem', color: 'hsl(215,15%,50%)' }}
+        style={{ padding: '14px 18px', marginBottom: 16, fontSize: '0.78rem', color: 'var(--fg-muted)' }}
       >
         ⚡ Rendimiento semanal requiere Supabase configurado. Ejecuta el SQL de creación de tabla <code>daily_checklist</code>.
       </div>
@@ -240,10 +241,10 @@ export function WeeklyPerformance() {
         className="card-glass"
         style={{ padding: '14px 18px', marginBottom: 16 }}
       >
-        <p style={{ fontSize: '0.78rem', color: 'hsl(38,100%,60%)', margin: '0 0 8px' }}>
+        <p style={{ fontSize: '0.78rem', color: 'var(--warning)', margin: '0 0 8px' }}>
           ⚠ Tabla <code>daily_checklist</code> no encontrada. Ejecuta este SQL en Supabase:
         </p>
-        <pre style={{ fontSize: '0.68rem', color: 'hsl(215,15%,55%)', margin: 0, whiteSpace: 'pre-wrap', fontFamily: 'JetBrains Mono, monospace', background: 'rgba(0,0,0,0.3)', padding: '10px 12px', borderRadius: 6 }}>
+        <pre style={{ fontSize: '0.68rem', color: 'var(--fg-2)', margin: 0, whiteSpace: 'pre-wrap', fontFamily: 'JetBrains Mono, monospace', background: 'rgba(0,0,0,0.3)', padding: '10px 12px', borderRadius: 6 }}>
 {`create table public.daily_checklist (
   id          uuid  default gen_random_uuid() primary key,
   user_name   text  not null check (user_name in ('juanca','samuel')),
@@ -282,13 +283,13 @@ create policy "Allow all" on public.daily_checklist for all using (true);`}
             fontSize: '0.58rem',
             fontWeight: 700,
             letterSpacing: '0.12em',
-            color: 'hsl(180,100%,50%)',
+            color: 'var(--cyan)',
             fontFamily: 'JetBrains Mono',
           }}
         >
           RENDIMIENTO SEMANAL
         </span>
-        <div style={{ flex: 1, height: 1, background: 'hsl(180 100% 50% / 0.12)' }} />
+        <div style={{ flex: 1, height: 1, background: 'color-mix(in srgb, var(--cyan) 12%, transparent)' }} />
         {!loading && (
           <span
             style={{
@@ -298,7 +299,7 @@ create policy "Allow all" on public.daily_checklist for all using (true);`}
               borderRadius: 10,
               background: condition.bg,
               color: condition.color,
-              border: `1px solid ${condition.color}40`,
+              border: `1px solid ${withAlpha(condition.color, '40')}`,
               fontFamily: 'JetBrains Mono',
             }}
           >
@@ -329,7 +330,7 @@ create policy "Allow all" on public.daily_checklist for all using (true);`}
                   alignItems: 'center',
                   gap: 12,
                   background: condition.bg,
-                  borderColor: `${condition.color}30`,
+                  borderColor: `${withAlpha(condition.color, '30')}`,
                 }}
               >
                 <span style={{ fontSize: '1.2rem', lineHeight: 1, flexShrink: 0 }}>{condition.emoji}</span>
@@ -370,7 +371,7 @@ create policy "Allow all" on public.daily_checklist for all using (true);`}
                             style={{
                               width: 28, height: 28, borderRadius: '50%',
                               background: meta.bg,
-                              border: `2px solid ${meta.color}50`,
+                              border: `2px solid ${withAlpha(meta.color, '50')}`,
                               display: 'flex', alignItems: 'center', justifyContent: 'center',
                               fontSize: '0.62rem', fontWeight: 700, color: meta.color,
                               fontFamily: 'JetBrains Mono', flexShrink: 0,
@@ -410,7 +411,7 @@ create policy "Allow all" on public.daily_checklist for all using (true);`}
                                   cursor: isSaving ? 'wait' : 'pointer',
                                   padding: '4px 6px',
                                   borderRadius: 6,
-                                  background: checked ? `${meta.color}12` : 'transparent',
+                                  background: checked ? `${withAlpha(meta.color, '12')}` : 'transparent',
                                   transition: 'background 0.15s',
                                   userSelect: 'none',
                                 }}
@@ -453,7 +454,7 @@ create policy "Allow all" on public.daily_checklist for all using (true);`}
                                     fontWeight: 700,
                                     padding: '1px 5px',
                                     borderRadius: 4,
-                                    background: checked ? `${meta.color}20` : 'var(--color-badge-bg)',
+                                    background: checked ? `${withAlpha(meta.color, '20')}` : 'var(--color-badge-bg)',
                                     color: checked ? meta.color : 'var(--color-text-muted)',
                                     fontFamily: 'JetBrains Mono',
                                     flexShrink: 0,
@@ -476,7 +477,7 @@ create policy "Allow all" on public.daily_checklist for all using (true);`}
                   <span
                     style={{
                       fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.1em',
-                      color: 'hsl(180,100%,50%)', fontFamily: 'JetBrains Mono',
+                      color: 'var(--cyan)', fontFamily: 'JetBrains Mono',
                     }}
                   >
                     SEMANA ACTUAL
@@ -518,7 +519,7 @@ create policy "Allow all" on public.daily_checklist for all using (true);`}
                             style={{
                               width: 26, height: 26, borderRadius: '50%',
                               background: meta.bg,
-                              border: `2px solid ${isLeader ? meta.color : `${meta.color}50`}`,
+                              border: `2px solid ${isLeader ? meta.color : `${withAlpha(meta.color, '50')}`}`,
                               display: 'flex', alignItems: 'center', justifyContent: 'center',
                               fontSize: '0.58rem', fontWeight: 700, color: meta.color,
                               fontFamily: 'JetBrains Mono', flexShrink: 0,
@@ -543,8 +544,8 @@ create policy "Allow all" on public.daily_checklist for all using (true);`}
                             <span
                               style={{
                                 fontSize: '0.6rem', padding: '1px 6px', borderRadius: 4,
-                                background: `${meta.color}15`, color: meta.color,
-                                border: `1px solid ${meta.color}30`, fontFamily: 'JetBrains Mono',
+                                background: `${withAlpha(meta.color, '15')}`, color: meta.color,
+                                border: `1px solid ${withAlpha(meta.color, '30')}`, fontFamily: 'JetBrains Mono',
                               }}
                             >
                               ⚡ {perfect} día{perfect !== 1 ? 's' : ''} completo{perfect !== 1 ? 's' : ''}
@@ -625,13 +626,13 @@ create policy "Allow all" on public.daily_checklist for all using (true);`}
 
                 {/* Company mini */}
                 <div className="card-glass" style={{ padding: '10px 12px' }}>
-                  <div style={{ fontSize: '0.6rem', fontWeight: 700, color: 'hsl(180,100%,50%)', letterSpacing: '0.08em', fontFamily: 'JetBrains Mono', marginBottom: 6 }}>
+                  <div style={{ fontSize: '0.6rem', fontWeight: 700, color: 'var(--cyan)', letterSpacing: '0.08em', fontFamily: 'JetBrains Mono', marginBottom: 6 }}>
                     EMPRESA
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
                     <StatRow label="Promedio" value={`${companyPct}%`} color={condition.color} />
                     <StatRow label="Condición" value={condition.label} color={condition.color} />
-                    <StatRow label="Día" value={`${new Date().toLocaleDateString('es-CO', { weekday: 'short', day: 'numeric' })}`} color="hsl(215,15%,55%)" />
+                    <StatRow label="Día" value={`${new Date().toLocaleDateString('es-CO', { weekday: 'short', day: 'numeric' })}`} color="var(--fg-2)" />
                   </div>
                 </div>
               </div>

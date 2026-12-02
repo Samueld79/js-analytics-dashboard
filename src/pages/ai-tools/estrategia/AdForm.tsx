@@ -74,7 +74,7 @@ export function AdForm({ ad, index, onChange, onRemove, canRemove }: Props) {
             <button
               className="btn-ghost"
               onClick={(e) => { e.stopPropagation(); onRemove(); }}
-              style={{ padding: '2px 6px', color: '#ef4444' }}
+              style={{ padding: '2px 6px', color: 'var(--danger)' }}
             >
               <Trash2 size={13} />
             </button>
@@ -138,7 +138,7 @@ export function AdForm({ ad, index, onChange, onRemove, canRemove }: Props) {
 
           {/* Copy */}
           <div>
-            <label style={S.label}>Copy del anuncio <span style={{ color: '#ef4444' }}>*</span></label>
+            <label style={S.label}>Copy del anuncio <span style={{ color: 'var(--danger)' }}>*</span></label>
             <textarea
               className="form-textarea"
               rows={4}

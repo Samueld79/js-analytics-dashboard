@@ -36,6 +36,7 @@ import {
   formatDateTime,
   getAlertSnoozedUntil,
   isAlertSnoozed,
+  withAlpha,
 } from '../lib/utils';
 import type { Alert, AlertSeverity, Client, Task } from '../lib/supabase';
 
@@ -65,8 +66,8 @@ function toCustomIso(dateKey: string): string | null {
 }
 
 function severityColor(severity: AlertSeverity): string {
-  if (severity === 'critical') return 'hsl(0,84%,60%)';
-  if (severity === 'warning') return 'hsl(38,100%,55%)';
+  if (severity === 'critical') return 'var(--danger)';
+  if (severity === 'warning') return 'var(--warning)';
   return 'var(--color-accent-cyan)';
 }
 
@@ -97,10 +98,10 @@ function taskDueness(task: Task): Dueness {
 }
 
 function taskBorderColor(d: Dueness): string {
-  if (d === 'overdue') return 'hsl(0,84%,60%)';
-  if (d === 'today') return 'hsl(38,100%,55%)';
+  if (d === 'overdue') return 'var(--danger)';
+  if (d === 'today') return 'var(--warning)';
   if (d === 'upcoming') return 'var(--color-accent-cyan)';
-  return 'rgba(255,255,255,0.07)';
+  return 'color-mix(in srgb, var(--fg) 7%, transparent)';
 }
 
 const COLUMN_STYLE: React.CSSProperties = {
@@ -158,8 +159,8 @@ function TaskCreateModal({
 
   const PRIORITIES: Array<{ key: 'low' | 'medium' | 'high'; label: string; color: string }> = [
     { key: 'low',    label: 'LOW',    color: 'var(--color-accent-cyan)' },
-    { key: 'medium', label: 'MEDIUM', color: 'hsl(38,100%,55%)' },
-    { key: 'high',   label: 'HIGH',   color: 'hsl(0,84%,60%)' },
+    { key: 'medium', label: 'MEDIUM', color: 'var(--warning)' },
+    { key: 'high',   label: 'HIGH',   color: 'var(--danger)' },
   ];
 
   return (
@@ -187,7 +188,7 @@ function TaskCreateModal({
             <h2 className="modal-title" style={{ color: 'var(--color-accent-cyan)', fontSize: '1rem' }}>
               + Nueva tarea
             </h2>
-            <p className="modal-subtitle" style={{ color: 'hsl(215,15%,45%)', fontSize: '0.72rem' }}>
+            <p className="modal-subtitle" style={{ color: 'var(--fg-muted)', fontSize: '0.72rem' }}>
               Tarea operativa · se guarda en Supabase
             </p>
           </div>
@@ -197,7 +198,7 @@ function TaskCreateModal({
         <div className="modal-body" style={{ display: 'grid', gap: 14, padding: '18px 22px' }}>
           {/* Title */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-            <label style={{ fontSize: '0.68rem', color: 'hsl(215,15%,52%)', fontWeight: 600, letterSpacing: '0.04em' }}>
+            <label style={{ fontSize: '0.68rem', color: 'var(--fg-muted)', fontWeight: 600, letterSpacing: '0.04em' }}>
               TÍTULO *
             </label>
             <input
@@ -208,7 +209,7 @@ function TaskCreateModal({
               placeholder="Ej. Revisar anuncios activos de cliente X"
               style={{
                 padding: '8px 10px', fontSize: '0.86rem',
-                background: 'rgba(255,255,255,0.05)',
+                background: 'color-mix(in srgb, var(--fg) 5%, transparent)',
                 border: '1px solid var(--color-border-strong)',
                 borderRadius: 7, color: 'inherit', outline: 'none',
               }}
@@ -217,7 +218,7 @@ function TaskCreateModal({
 
           {/* Client */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-            <label style={{ fontSize: '0.68rem', color: 'hsl(215,15%,52%)', fontWeight: 600, letterSpacing: '0.04em' }}>
+            <label style={{ fontSize: '0.68rem', color: 'var(--fg-muted)', fontWeight: 600, letterSpacing: '0.04em' }}>
               CLIENTE
             </label>
             <select
@@ -225,7 +226,7 @@ function TaskCreateModal({
               onChange={(e) => setClientId(e.target.value)}
               style={{
                 padding: '7px 10px', fontSize: '0.84rem',
-                background: 'rgba(255,255,255,0.05)',
+                background: 'color-mix(in srgb, var(--fg) 5%, transparent)',
                 border: '1px solid var(--color-border-strong)',
                 borderRadius: 7, color: 'inherit',
               }}
@@ -237,7 +238,7 @@ function TaskCreateModal({
 
           {/* Due date */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-            <label style={{ fontSize: '0.68rem', color: 'hsl(215,15%,52%)', fontWeight: 600, letterSpacing: '0.04em' }}>
+            <label style={{ fontSize: '0.68rem', color: 'var(--fg-muted)', fontWeight: 600, letterSpacing: '0.04em' }}>
               FECHA LÍMITE
             </label>
             <input
@@ -246,7 +247,7 @@ function TaskCreateModal({
               onChange={(e) => setDueDate(e.target.value)}
               style={{
                 padding: '7px 10px', fontSize: '0.84rem',
-                background: 'rgba(255,255,255,0.05)',
+                background: 'color-mix(in srgb, var(--fg) 5%, transparent)',
                 border: '1px solid var(--color-border-strong)',
                 borderRadius: 7, color: 'inherit',
               }}
@@ -255,7 +256,7 @@ function TaskCreateModal({
 
           {/* Priority pills */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <label style={{ fontSize: '0.68rem', color: 'hsl(215,15%,52%)', fontWeight: 600, letterSpacing: '0.04em' }}>
+            <label style={{ fontSize: '0.68rem', color: 'var(--fg-muted)', fontWeight: 600, letterSpacing: '0.04em' }}>
               PRIORIDAD
             </label>
             <div style={{ display: 'flex', gap: 8 }}>
@@ -266,11 +267,11 @@ function TaskCreateModal({
                   onClick={() => setPriority(key)}
                   style={{
                     flex: 1, padding: '6px 0', borderRadius: 7,
-                    border: `1px solid ${priority === key ? color : 'rgba(255,255,255,0.1)'}`,
+                    border: `1px solid ${priority === key ? color : 'color-mix(in srgb, var(--fg) 10%, transparent)'}`,
                     cursor: 'pointer', fontSize: '0.7rem', fontWeight: 700,
                     letterSpacing: '0.06em', fontFamily: 'JetBrains Mono, monospace',
-                    background: priority === key ? `${color}1a` : 'transparent',
-                    color: priority === key ? color : 'hsl(215,15%,50%)',
+                    background: priority === key ? `${withAlpha(color, '1a')}` : 'transparent',
+                    color: priority === key ? color : 'var(--fg-muted)',
                     transition: 'all 0.15s',
                   }}
                 >
@@ -282,8 +283,8 @@ function TaskCreateModal({
 
           {/* Notes */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
-            <label style={{ fontSize: '0.68rem', color: 'hsl(215,15%,52%)', fontWeight: 600, letterSpacing: '0.04em' }}>
-              NOTAS <span style={{ color: 'hsl(215,15%,40%)', fontWeight: 400 }}>(opcional)</span>
+            <label style={{ fontSize: '0.68rem', color: 'var(--fg-muted)', fontWeight: 600, letterSpacing: '0.04em' }}>
+              NOTAS <span style={{ color: 'var(--fg-muted)', fontWeight: 400 }}>(opcional)</span>
             </label>
             <textarea
               rows={3}
@@ -292,7 +293,7 @@ function TaskCreateModal({
               placeholder="Contexto adicional, links, referencias..."
               style={{
                 padding: '7px 10px', fontSize: '0.82rem',
-                background: 'rgba(255,255,255,0.04)',
+                background: 'color-mix(in srgb, var(--fg) 4%, transparent)',
                 border: '1px solid var(--color-border)',
                 borderRadius: 7, color: 'inherit', resize: 'vertical',
                 fontFamily: 'inherit', lineHeight: 1.5,
@@ -301,7 +302,7 @@ function TaskCreateModal({
           </div>
 
           {error && (
-            <p style={{ margin: 0, fontSize: '0.78rem', color: 'hsl(0,84%,65%)' }}>{error}</p>
+            <p style={{ margin: 0, fontSize: '0.78rem', color: 'var(--danger)' }}>{error}</p>
           )}
         </div>
 
@@ -496,7 +497,7 @@ export function AlertsPage() {
           </h1>
           <p className="page-subtitle" style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
             <span>{unread} nuevas · {openAlerts.length} abiertas · {snoozedAlerts.length} pospuestas</span>
-            {warningCount > 0 && <span style={{ color: 'hsl(38,100%,60%)' }}>· {warningCount} pendientes</span>}
+            {warningCount > 0 && <span style={{ color: 'var(--warning)' }}>· {warningCount} pendientes</span>}
           </p>
         </div>
       </div>
@@ -508,7 +509,7 @@ export function AlertsPage() {
       )}
 
       {/* Mobile tab bar — hidden on desktop via CSS */}
-      <div className="alerts-mobile-tabs" style={{ display: 'none', flexShrink: 0, gap: 0, borderBottom: '1px solid rgba(255,255,255,0.06)', marginBottom: 4 }}>
+      <div className="alerts-mobile-tabs" style={{ display: 'none', flexShrink: 0, gap: 0, borderBottom: '1px solid color-mix(in srgb, var(--fg) 6%, transparent)', marginBottom: 4 }}>
         <button
           className={`alerts-tab-btn${mobileTab === 'alerts' ? ' active' : ''}`}
           onClick={() => setMobileTab('alerts')}
@@ -546,7 +547,7 @@ export function AlertsPage() {
               >
                 {v === 'open' ? 'Activas' : v === 'snoozed' ? 'Pospuestas' : v === 'resolved' ? 'Realizadas' : 'Descartadas'}
                 {v === 'open' && openAlerts.length > 0 && (
-                  <span style={{ marginLeft: 5, background: 'hsl(38,100%,55%)', color: '#000', borderRadius: 999, fontSize: '0.6rem', padding: '1px 5px', fontWeight: 700 }}>
+                  <span style={{ marginLeft: 5, background: 'var(--warning)', color: '#000', borderRadius: 999, fontSize: '0.6rem', padding: '1px 5px', fontWeight: 700 }}>
                     {openAlerts.length}
                   </span>
                 )}
@@ -555,7 +556,7 @@ export function AlertsPage() {
             <select
               value={selectedClient}
               onChange={(e) => setSelectedClient(e.target.value)}
-              style={{ fontSize: '0.76rem', padding: '4px 8px', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 6, color: 'inherit' }}
+              style={{ fontSize: '0.76rem', padding: '4px 8px', background: 'color-mix(in srgb, var(--fg) 5%, transparent)', border: '1px solid color-mix(in srgb, var(--fg) 10%, transparent)', borderRadius: 6, color: 'inherit' }}
             >
               <option value="all">Todos</option>
               {clients.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
@@ -567,15 +568,15 @@ export function AlertsPage() {
             <div style={{ marginBottom: 10, flexShrink: 0 }}>
               <p
                 className="number-label"
-                style={{ fontSize: '0.58rem', letterSpacing: '0.1em', marginBottom: 6, color: 'hsl(215,15%,40%)' }}
+                style={{ fontSize: '0.58rem', letterSpacing: '0.1em', marginBottom: 6, color: 'var(--fg-muted)' }}
               >
                 METAS DE VENTAS
               </p>
               <div style={{ display: 'grid', gap: 6 }}>
                 {goalAlerts.map(({ client, monthly, goal, status, pct }) => {
                   const isRed = status === 'red';
-                  const borderColor = isRed ? 'hsl(0,84%,60%)' : 'hsl(38,100%,55%)';
-                  const borderAlpha = isRed ? 'hsl(0 84% 60% / 0.22)' : 'hsl(38 100% 55% / 0.22)';
+                  const borderColor = isRed ? 'var(--danger)' : 'var(--warning)';
+                  const borderAlpha = isRed ? 'color-mix(in srgb, var(--danger) 22%, transparent)' : 'color-mix(in srgb, var(--warning) 22%, transparent)';
                   return (
                     <div
                       key={client.id}
@@ -593,13 +594,13 @@ export function AlertsPage() {
                         <p style={{ margin: '0 0 3px', fontSize: '0.82rem', fontWeight: 600, lineHeight: 1.3 }}>
                           {isRed ? '⚠️' : '📊'} {client.name}
                         </p>
-                        <p style={{ margin: '0 0 6px', fontSize: '0.74rem', color: 'hsl(215,15%,50%)', lineHeight: 1.4 }}>
+                        <p style={{ margin: '0 0 6px', fontSize: '0.74rem', color: 'var(--fg-muted)', lineHeight: 1.4 }}>
                           {isRed
                             ? `Lleva ${pct}% de su meta mensual (${formatCOP(monthly)} de ${formatCOP(goal)}). Requiere atención inmediata.`
                             : `Lleva ${pct}% de su meta mensual (${formatCOP(monthly)} de ${formatCOP(goal)}). Revisar estrategia.`}
                         </p>
                         {/* Mini progress bar */}
-                        <div style={{ height: 3, borderRadius: 999, background: 'rgba(255,255,255,0.08)' }}>
+                        <div style={{ height: 3, borderRadius: 999, background: 'color-mix(in srgb, var(--fg) 8%, transparent)' }}>
                           <div
                             style={{
                               height: '100%',
@@ -626,8 +627,8 @@ export function AlertsPage() {
                 ))}
               </div>
             ) : filtered.length === 0 ? (
-              <div style={{ textAlign: 'center', padding: '40px 0', color: 'hsl(215,15%,42%)' }}>
-                <CheckCircle2 size={28} style={{ color: 'hsl(145,100%,45%)', marginBottom: 8 }} />
+              <div style={{ textAlign: 'center', padding: '40px 0', color: 'var(--fg-muted)' }}>
+                <CheckCircle2 size={28} style={{ color: 'var(--success)', marginBottom: 8 }} />
                 <p style={{ fontSize: '0.84rem' }}>Sin alertas en este filtro</p>
               </div>
             ) : (
@@ -646,13 +647,13 @@ export function AlertsPage() {
                           style={{
                             display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                             width: '100%', padding: '7px 12px', marginBottom: 6,
-                            background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.07)',
+                            background: 'color-mix(in srgb, var(--fg) 4%, transparent)', border: '1px solid color-mix(in srgb, var(--fg) 7%, transparent)',
                             borderRadius: 8, cursor: 'pointer', color: 'inherit',
                           }}
                         >
                           <span style={{ display: 'flex', gap: 8, alignItems: 'center', fontSize: '0.76rem', fontWeight: 600 }}>
                             {groupClient?.name ?? 'General'}
-                            <span style={{ fontSize: '0.66rem', color: 'hsl(215,15%,48%)', fontWeight: 400 }}>
+                            <span style={{ fontSize: '0.66rem', color: 'var(--fg-muted)', fontWeight: 400 }}>
                               ({groupAlerts.length}{groupCritical > 0 ? ` · ${groupCritical} 🔴` : ''})
                             </span>
                           </span>
@@ -674,7 +675,7 @@ export function AlertsPage() {
                                 style={{
                                   display: 'flex', gap: 10, padding: '10px 14px', borderRadius: 8,
                                   background: 'rgba(6,10,18,0.85)',
-                                  border: `1px solid ${sc}20`,
+                                  border: `1px solid ${withAlpha(sc, '20')}`,
                                   borderLeft: `3px solid ${sc}`,
                                   opacity: ['resolved', 'dismissed'].includes(alert.status) ? 0.55 : 1,
                                 }}
@@ -689,7 +690,7 @@ export function AlertsPage() {
                                       {alert.title}
                                     </span>
                                     {alertClient && alertsByClient.size === 1 && (
-                                      <span style={{ fontSize: '0.62rem', padding: '1px 6px', borderRadius: 8, background: 'rgba(255,255,255,0.07)', color: 'var(--color-text-secondary)', flexShrink: 0 }}>
+                                      <span style={{ fontSize: '0.62rem', padding: '1px 6px', borderRadius: 8, background: 'color-mix(in srgb, var(--fg) 7%, transparent)', color: 'var(--color-text-secondary)', flexShrink: 0 }}>
                                         {alertClient.name}
                                       </span>
                                     )}
@@ -698,11 +699,11 @@ export function AlertsPage() {
                                     </span>
                                   </div>
                                   {alert.body && (
-                                    <p style={{ margin: '0 0 4px', fontSize: '0.74rem', color: 'hsl(215,15%,50%)', lineHeight: 1.4 }}>
+                                    <p style={{ margin: '0 0 4px', fontSize: '0.74rem', color: 'var(--fg-muted)', lineHeight: 1.4 }}>
                                       {alert.body}
                                     </p>
                                   )}
-                                  <span style={{ fontSize: '0.66rem', color: 'hsl(215,15%,36%)' }}>
+                                  <span style={{ fontSize: '0.66rem', color: 'var(--fg-muted)' }}>
                                     {new Date(alert.created_at).toLocaleDateString('es-CO', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
                                     {snoozedUntil ? ` · pospuesta ${formatDateTime(snoozedUntil)}` : ''}
                                   </span>
@@ -740,21 +741,21 @@ export function AlertsPage() {
                                     <button
                                       title="Resolver"
                                       onClick={() => void handleResolve(alert.id)}
-                                      style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 26, height: 26, borderRadius: 6, border: 'none', cursor: 'pointer', background: 'hsl(145 100% 45% / 0.12)', color: 'hsl(145,100%,55%)' }}
+                                      style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 26, height: 26, borderRadius: 6, border: 'none', cursor: 'pointer', background: 'color-mix(in srgb, var(--success) 12%, transparent)', color: 'var(--success)' }}
                                     >
                                       <CheckCircle2 size={13} />
                                     </button>
                                     <button
                                       title="Posponer"
                                       onClick={() => setPostponeTargetId((p) => p === alert.id ? null : alert.id)}
-                                      style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 26, height: 26, borderRadius: 6, border: 'none', cursor: 'pointer', background: 'rgba(255,255,255,0.07)', color: 'hsl(215,15%,55%)' }}
+                                      style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 26, height: 26, borderRadius: 6, border: 'none', cursor: 'pointer', background: 'color-mix(in srgb, var(--fg) 7%, transparent)', color: 'var(--fg-2)' }}
                                     >
                                       <Clock3 size={13} />
                                     </button>
                                     <button
                                       title="Descartar"
                                       onClick={() => void handleDismiss(alert.id)}
-                                      style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 26, height: 26, borderRadius: 6, border: 'none', cursor: 'pointer', background: 'hsl(0 84% 60% / 0.1)', color: 'hsl(0,84%,60%)' }}
+                                      style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 26, height: 26, borderRadius: 6, border: 'none', cursor: 'pointer', background: 'color-mix(in srgb, var(--danger) 10%, transparent)', color: 'var(--danger)' }}
                                     >
                                       <XCircle size={13} />
                                     </button>
@@ -799,8 +800,8 @@ export function AlertsPage() {
 // ── Tasks panel ───────────────────────────────────────────────────────────────
 const PRIORITY_COLORS: Record<string, string> = {
   low:    'var(--color-accent-cyan)',
-  medium: 'hsl(38,100%,55%)',
-  high:   'hsl(0,84%,60%)',
+  medium: 'var(--warning)',
+  high:   'var(--danger)',
   urgent: 'hsl(300,84%,60%)',
 };
 
@@ -916,7 +917,7 @@ function TasksPanel({
       <div
         style={{
           background: 'var(--color-bg-secondary)',
-          border: '1px solid rgba(255,255,255,0.08)',
+          border: '1px solid color-mix(in srgb, var(--fg) 8%, transparent)',
           borderRadius: 10, padding: '14px 16px',
           display: 'flex', flexDirection: 'column', flexShrink: 0,
         }}
@@ -925,12 +926,12 @@ function TasksPanel({
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 10, flexShrink: 0, flexWrap: 'wrap' }}>
           <span className="number-label" style={{ fontSize: '0.62rem', letterSpacing: '0.1em' }}>TAREAS DE CAMPAÑAS</span>
           {overdueCount > 0 && (
-            <span style={{ fontSize: '0.64rem', fontWeight: 700, padding: '2px 8px', borderRadius: 20, background: 'hsl(0 84% 60% / 0.15)', color: 'hsl(0,84%,65%)', border: '1px solid hsl(0 84% 60% / 0.3)' }}>
+            <span style={{ fontSize: '0.64rem', fontWeight: 700, padding: '2px 8px', borderRadius: 20, background: 'color-mix(in srgb, var(--danger) 15%, transparent)', color: 'var(--danger)', border: '1px solid color-mix(in srgb, var(--danger) 30%, transparent)' }}>
               ⚠ {overdueCount} vencida{overdueCount !== 1 ? 's' : ''}
             </span>
           )}
           {todayCount > 0 && (
-            <span className="task-due-today-badge" style={{ fontSize: '0.64rem', fontWeight: 700, padding: '2px 8px', borderRadius: 20, background: 'hsl(38 100% 55% / 0.15)', color: 'hsl(38,100%,65%)', border: '1px solid hsl(38 100% 55% / 0.3)' }}>
+            <span className="task-due-today-badge" style={{ fontSize: '0.64rem', fontWeight: 700, padding: '2px 8px', borderRadius: 20, background: 'color-mix(in srgb, var(--warning) 15%, transparent)', color: 'var(--warning)', border: '1px solid color-mix(in srgb, var(--warning) 30%, transparent)' }}>
               ⏰ {todayCount} vence hoy
             </span>
           )}
@@ -943,7 +944,7 @@ function TasksPanel({
         </div>
 
         {/* Tabs: Pendientes | Realizadas + client filter */}
-        <div style={{ display: 'flex', alignItems: 'stretch', marginBottom: 10, flexShrink: 0, borderBottom: '1px solid rgba(255,255,255,0.07)', gap: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'stretch', marginBottom: 10, flexShrink: 0, borderBottom: '1px solid color-mix(in srgb, var(--fg) 7%, transparent)', gap: 0 }}>
           {([
             { key: 'pending' as const, label: 'Pendientes', count: pendingTasks.length },
             { key: 'done'    as const, label: 'Realizadas', count: doneTasks.length },
@@ -954,13 +955,13 @@ function TasksPanel({
               style={{
                 padding: '7px 14px', border: 'none', cursor: 'pointer', background: 'transparent',
                 borderBottom: taskTab === key ? '2px solid var(--color-accent-cyan)' : '2px solid transparent',
-                color: taskTab === key ? 'var(--color-accent-cyan)' : 'hsl(215,15%,48%)',
+                color: taskTab === key ? 'var(--color-accent-cyan)' : 'var(--fg-muted)',
                 fontSize: '0.76rem', fontWeight: taskTab === key ? 700 : 400,
                 transition: 'all 0.15s', display: 'flex', alignItems: 'center', gap: 6,
               }}
             >
               {label}
-              <span style={{ fontSize: '0.62rem', fontWeight: 700, padding: '1px 6px', borderRadius: 10, background: taskTab === key ? 'color-mix(in srgb, var(--color-accent-cyan) 15%, transparent)' : 'rgba(255,255,255,0.06)', color: taskTab === key ? 'var(--color-accent-cyan)' : 'hsl(215,15%,45%)' }}>
+              <span style={{ fontSize: '0.62rem', fontWeight: 700, padding: '1px 6px', borderRadius: 10, background: taskTab === key ? 'color-mix(in srgb, var(--color-accent-cyan) 15%, transparent)' : 'color-mix(in srgb, var(--fg) 6%, transparent)', color: taskTab === key ? 'var(--color-accent-cyan)' : 'var(--fg-muted)' }}>
                 {count}
               </span>
             </button>
@@ -968,7 +969,7 @@ function TasksPanel({
           <select
             value={filterClient}
             onChange={(e) => setFilterClient(e.target.value)}
-            style={{ marginLeft: 'auto', fontSize: '0.72rem', padding: '3px 7px', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.09)', borderRadius: 5, color: 'inherit', alignSelf: 'center' }}
+            style={{ marginLeft: 'auto', fontSize: '0.72rem', padding: '3px 7px', background: 'color-mix(in srgb, var(--fg) 4%, transparent)', border: '1px solid color-mix(in srgb, var(--fg) 9%, transparent)', borderRadius: 5, color: 'inherit', alignSelf: 'center' }}
           >
             <option value="all">Todos</option>
             {clients.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
@@ -980,7 +981,7 @@ function TasksPanel({
         {/* Task list */}
         <div style={{ maxHeight: 440, overflowY: 'auto', overflowX: 'hidden', paddingRight: 2 }}>
           {displayedTasks.length === 0 ? (
-            <p style={{ fontSize: '0.8rem', color: 'hsl(215,15%,42%)', textAlign: 'center', padding: '24px 0' }}>
+            <p style={{ fontSize: '0.8rem', color: 'var(--fg-muted)', textAlign: 'center', padding: '24px 0' }}>
               {taskTab === 'pending' ? 'Sin tareas pendientes' : 'Sin tareas realizadas'}
             </p>
           ) : (
@@ -992,16 +993,16 @@ function TasksPanel({
                 const client = clients.find((c) => c.id === task.client_id);
                 const isEditing = editingId === task.id;
                 const isExpanded = expandedIds.has(task.id);
-                const prioColor = PRIORITY_COLORS[task.priority] ?? 'hsl(215,15%,45%)';
-                const doneBorder = 'hsl(145,100%,45%)';
+                const prioColor = PRIORITY_COLORS[task.priority] ?? 'var(--fg-muted)';
+                const doneBorder = 'var(--success)';
 
                 return (
                   <div
                     key={task.id}
                     style={{
                       borderRadius: 8,
-                      background: isDone ? 'rgba(255,255,255,0.02)' : 'rgba(6,10,18,0.7)',
-                      border: `1px solid ${isDone ? 'rgba(255,255,255,0.05)' : `${borderColor}25`}`,
+                      background: isDone ? 'color-mix(in srgb, var(--fg) 2%, transparent)' : 'rgba(6,10,18,0.7)',
+                      border: `1px solid ${isDone ? 'color-mix(in srgb, var(--fg) 5%, transparent)' : `${withAlpha(borderColor, '25')}`}`,
                       borderLeft: `3px solid ${isDone ? doneBorder : borderColor}`,
                       transition: 'border-color 0.2s',
                       overflow: 'hidden',
@@ -1015,19 +1016,19 @@ function TasksPanel({
                           value={editFields.title}
                           onChange={(e) => setEditFields((f) => ({ ...f, title: e.target.value }))}
                           placeholder="Título"
-                          style={{ padding: '6px 9px', fontSize: '0.82rem', background: 'rgba(255,255,255,0.06)', border: '1px solid var(--color-border-strong)', borderRadius: 6, color: 'inherit', outline: 'none' }}
+                          style={{ padding: '6px 9px', fontSize: '0.82rem', background: 'color-mix(in srgb, var(--fg) 6%, transparent)', border: '1px solid var(--color-border-strong)', borderRadius: 6, color: 'inherit', outline: 'none' }}
                         />
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
                           <input
                             type="date"
                             value={editFields.due_date}
                             onChange={(e) => setEditFields((f) => ({ ...f, due_date: e.target.value }))}
-                            style={{ padding: '5px 8px', fontSize: '0.78rem', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 6, color: 'inherit' }}
+                            style={{ padding: '5px 8px', fontSize: '0.78rem', background: 'color-mix(in srgb, var(--fg) 5%, transparent)', border: '1px solid color-mix(in srgb, var(--fg) 12%, transparent)', borderRadius: 6, color: 'inherit' }}
                           />
                           <select
                             value={editFields.priority}
                             onChange={(e) => setEditFields((f) => ({ ...f, priority: e.target.value as 'low' | 'medium' | 'high' }))}
-                            style={{ padding: '5px 8px', fontSize: '0.78rem', background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 6, color: 'inherit' }}
+                            style={{ padding: '5px 8px', fontSize: '0.78rem', background: 'color-mix(in srgb, var(--fg) 5%, transparent)', border: '1px solid color-mix(in srgb, var(--fg) 12%, transparent)', borderRadius: 6, color: 'inherit' }}
                           >
                             <option value="low">LOW</option>
                             <option value="medium">MEDIUM</option>
@@ -1039,7 +1040,7 @@ function TasksPanel({
                           value={editFields.description}
                           onChange={(e) => setEditFields((f) => ({ ...f, description: e.target.value }))}
                           placeholder="Notas (opcional)"
-                          style={{ padding: '5px 8px', fontSize: '0.78rem', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)', borderRadius: 6, color: 'inherit', resize: 'vertical', fontFamily: 'inherit', lineHeight: 1.45 }}
+                          style={{ padding: '5px 8px', fontSize: '0.78rem', background: 'color-mix(in srgb, var(--fg) 4%, transparent)', border: '1px solid color-mix(in srgb, var(--fg) 10%, transparent)', borderRadius: 6, color: 'inherit', resize: 'vertical', fontFamily: 'inherit', lineHeight: 1.45 }}
                         />
                         <div style={{ display: 'flex', gap: 6 }}>
                           <button
@@ -1050,7 +1051,7 @@ function TasksPanel({
                           </button>
                           <button
                             onClick={() => setEditingId(null)}
-                            style={{ flex: 1, padding: '6px', borderRadius: 6, border: '1px solid rgba(255,255,255,0.12)', cursor: 'pointer', background: 'transparent', color: 'var(--color-text-secondary)', fontSize: '0.72rem', fontFamily: 'JetBrains Mono, monospace' }}
+                            style={{ flex: 1, padding: '6px', borderRadius: 6, border: '1px solid color-mix(in srgb, var(--fg) 12%, transparent)', cursor: 'pointer', background: 'transparent', color: 'var(--color-text-secondary)', fontSize: '0.72rem', fontFamily: 'JetBrains Mono, monospace' }}
                           >
                             ✕ CANCELAR
                           </button>
@@ -1069,9 +1070,9 @@ function TasksPanel({
                             style={{
                               flexShrink: 0, width: 18, height: 18, marginTop: 3, borderRadius: 4,
                               border: `1.5px solid ${isDone ? doneBorder : borderColor}`,
-                              background: isDone ? 'hsl(145 100% 45% / 0.18)' : 'transparent',
+                              background: isDone ? 'color-mix(in srgb, var(--success) 18%, transparent)' : 'transparent',
                               cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                              color: 'hsl(145,100%,55%)', fontSize: '0.7rem', fontWeight: 700, transition: 'all 0.15s',
+                              color: 'var(--success)', fontSize: '0.7rem', fontWeight: 700, transition: 'all 0.15s',
                             }}
                           >
                             {isDone ? '✓' : ''}
@@ -1085,21 +1086,21 @@ function TasksPanel({
                               onClick={() => toggleExpand(task.id)}
                               style={{ cursor: 'pointer', display: 'flex', gap: 6, alignItems: 'flex-start', flexWrap: 'wrap', marginBottom: 4 }}
                             >
-                              <span style={{ fontSize: '0.82rem', fontWeight: 600, lineHeight: 1.4, textDecoration: isDone ? 'line-through' : 'none', color: isDone ? 'hsl(215,15%,45%)' : 'hsl(215,15%,88%)', flex: 1, transition: 'color 0.2s' }}>
+                              <span style={{ fontSize: '0.82rem', fontWeight: 600, lineHeight: 1.4, textDecoration: isDone ? 'line-through' : 'none', color: isDone ? 'var(--fg-muted)' : 'var(--fg)', flex: 1, transition: 'color 0.2s' }}>
                                 {task.title}
                               </span>
                               {isDone && (
-                                <span style={{ fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.08em', color: 'hsl(145,100%,55%)', fontFamily: 'JetBrains Mono, monospace', flexShrink: 0, marginTop: 2 }}>
+                                <span style={{ fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.08em', color: 'var(--success)', fontFamily: 'JetBrains Mono, monospace', flexShrink: 0, marginTop: 2 }}>
                                   REALIZADA
                                 </span>
                               )}
                               {!isDone && dueness === 'overdue' && (
-                                <span style={{ fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.08em', color: 'hsl(0,84%,65%)', fontFamily: 'JetBrains Mono, monospace', flexShrink: 0, marginTop: 2 }}>
+                                <span style={{ fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.08em', color: 'var(--danger)', fontFamily: 'JetBrains Mono, monospace', flexShrink: 0, marginTop: 2 }}>
                                   VENCIDA
                                 </span>
                               )}
                               {!isDone && dueness === 'today' && (
-                                <span className="task-label-today" style={{ fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.08em', color: 'hsl(38,100%,65%)', fontFamily: 'JetBrains Mono, monospace', flexShrink: 0, marginTop: 2 }}>
+                                <span className="task-label-today" style={{ fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.08em', color: 'var(--warning)', fontFamily: 'JetBrains Mono, monospace', flexShrink: 0, marginTop: 2 }}>
                                   HOY
                                 </span>
                               )}
@@ -1108,16 +1109,16 @@ function TasksPanel({
                             {/* Meta: client + due date + priority */}
                             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center', marginBottom: task.description ? 5 : 0 }}>
                               {client && (
-                                <span style={{ fontSize: '0.65rem', padding: '1px 6px', borderRadius: 6, background: 'rgba(255,255,255,0.06)', color: 'hsl(215,15%,55%)' }}>
+                                <span style={{ fontSize: '0.65rem', padding: '1px 6px', borderRadius: 6, background: 'color-mix(in srgb, var(--fg) 6%, transparent)', color: 'var(--fg-2)' }}>
                                   {client.name}
                                 </span>
                               )}
                               {task.due_date && (
-                                <span style={{ fontSize: '0.65rem', fontWeight: 500, color: dueness === 'overdue' ? 'hsl(0,84%,58%)' : dueness === 'today' ? 'hsl(38,100%,55%)' : 'hsl(215,15%,48%)' }}>
+                                <span style={{ fontSize: '0.65rem', fontWeight: 500, color: dueness === 'overdue' ? 'var(--danger)' : dueness === 'today' ? 'var(--warning)' : 'var(--fg-muted)' }}>
                                   Vence {new Date(`${task.due_date}T12:00:00`).toLocaleDateString('es-CO', { day: 'numeric', month: 'short' })}
                                 </span>
                               )}
-                              <span style={{ fontSize: '0.6rem', fontWeight: 700, padding: '1px 6px', borderRadius: 6, background: `${prioColor}18`, color: prioColor, border: `1px solid ${prioColor}30`, fontFamily: 'JetBrains Mono, monospace', letterSpacing: '0.04em' }}>
+                              <span style={{ fontSize: '0.6rem', fontWeight: 700, padding: '1px 6px', borderRadius: 6, background: `${withAlpha(prioColor, '18')}`, color: prioColor, border: `1px solid ${withAlpha(prioColor, '30')}`, fontFamily: 'JetBrains Mono, monospace', letterSpacing: '0.04em' }}>
                                 {task.priority.toUpperCase()}
                               </span>
                             </div>
@@ -1125,7 +1126,7 @@ function TasksPanel({
                             {/* Notes — 2-line clamp when collapsed */}
                             {task.description && (
                               <p style={{
-                                margin: 0, fontSize: '0.74rem', color: 'hsl(215,15%,46%)', lineHeight: 1.45,
+                                margin: 0, fontSize: '0.74rem', color: 'var(--fg-muted)', lineHeight: 1.45,
                                 ...(isExpanded ? {} : { overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }),
                               }}>
                                 {task.description}
@@ -1134,7 +1135,7 @@ function TasksPanel({
 
                             {/* Expanded: creation date */}
                             <div style={{ maxHeight: isExpanded ? '40px' : '0', overflow: 'hidden', transition: 'max-height 0.22s ease' }}>
-                              <p style={{ margin: '5px 0 0', fontSize: '0.64rem', color: 'hsl(215,15%,34%)' }}>
+                              <p style={{ margin: '5px 0 0', fontSize: '0.64rem', color: 'var(--fg-muted)' }}>
                                 Creada {new Date(task.created_at).toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' })}
                               </p>
                             </div>
@@ -1145,7 +1146,7 @@ function TasksPanel({
                             {isDone ? (
                               <button
                                 onClick={() => void handleToggleDone(task)}
-                                style={{ fontSize: '0.62rem', padding: '3px 7px', borderRadius: 5, border: '1px solid rgba(255,255,255,0.12)', cursor: 'pointer', background: 'transparent', color: 'var(--color-text-secondary)', fontFamily: 'JetBrains Mono, monospace', whiteSpace: 'nowrap' }}
+                                style={{ fontSize: '0.62rem', padding: '3px 7px', borderRadius: 5, border: '1px solid color-mix(in srgb, var(--fg) 12%, transparent)', cursor: 'pointer', background: 'transparent', color: 'var(--color-text-secondary)', fontFamily: 'JetBrains Mono, monospace', whiteSpace: 'nowrap' }}
                               >
                                 Deshacer
                               </button>
