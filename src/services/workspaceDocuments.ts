@@ -1,6 +1,6 @@
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
 
-export type DocType = 'acta' | 'historias' | 'cotizacion' | 'plan';
+export type DocType = 'acta' | 'historias' | 'cotizacion' | 'plan' | 'guia';
 export type DocStatus = 'draft' | 'ready' | 'sent';
 
 export type ActaItem = { task: string; owner?: string; due?: string };
@@ -25,6 +25,16 @@ export type PlanProblem = {
 };
 export type PlanContent = { intro?: string; problems: PlanProblem[]; needs_from_client?: string[]; notes?: string };
 
+export type GuiaSection = {
+  heading: string;
+  text?: string;
+  bullets?: string[];
+  quotes?: { label?: string; text: string }[];
+  table?: { headers: string[]; rows: string[][] };
+  note?: string;
+};
+export type GuiaContent = { intro?: string; sections: GuiaSection[]; notes?: string };
+
 export type WorkspaceDocument = {
   id: string;
   client_id: string;
@@ -32,7 +42,7 @@ export type WorkspaceDocument = {
   title: string;
   week_start: string | null;
   status: DocStatus;
-  content: ActaContent | HistoriasContent | CotizacionContent | PlanContent;
+  content: ActaContent | HistoriasContent | CotizacionContent | PlanContent | GuiaContent;
   created_by: string | null;
   created_at: string;
   updated_at: string;
@@ -43,6 +53,7 @@ export const DOC_TYPE_LABEL: Record<DocType, string> = {
   historias: 'Planeación de historias',
   cotizacion: 'Cotización',
   plan: 'Plan de soluciones',
+  guia: 'Guía',
 };
 export const DOC_STATUS_LABEL: Record<DocStatus, string> = { draft: 'Borrador', ready: 'Listo para enviar', sent: 'Enviado' };
 
