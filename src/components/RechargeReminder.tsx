@@ -69,7 +69,7 @@ export function RechargeReminder() {
           width: '100%',
           maxWidth: 440,
           background: 'var(--surface, #FBF7F0)',
-          color: 'var(--text, #0A0F14)',
+          color: 'var(--fg, #0A0F14)',
           border: '1px solid var(--border, #E3DCCF)',
           borderRadius: 16,
           padding: 24,
