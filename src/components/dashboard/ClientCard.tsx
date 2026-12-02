@@ -14,6 +14,11 @@ import { MiniDonut, type DonutSegment } from './MiniDonut';
 export interface ClientCardData {
   client:           Client;
   badge:            BadgeStatus;
+  /** Meta del periodo que se está mirando (mes elegido o suma del año); null si no hay. */
+  periodGoal:       number | null;
+  /** true si el periodo es el mes en curso (muestra día/semana); false = mes pasado o año. */
+  isCurrentPeriod:  boolean;
+  isAllYear:        boolean;
   // Sales
   monthlySales:     number;
   daySales:         number;
@@ -75,11 +80,14 @@ export function ClientCard({ data: d, onHide }: { data: ClientCardData; onHide?:
   const { client: c } = d;
 
   const campaignDelta  = d.campaignCountPrev > 0 ? d.campaignCount - d.campaignCountPrev : null;
-  const hasGoal        = c.monthly_goal != null && c.monthly_goal > 0;
+  const goal           = d.periodGoal;
+  const hasGoal        = goal != null && goal > 0;
+  const goalPct        = hasGoal ? Math.round((d.monthlySales / goal!) * 100) : 0;
+  const goalMet        = hasGoal && d.monthlySales >= goal!;
   const hasAds         = d.monthSpend > 0 || d.campaignCount > 0;
   // Puramente derivado de monthly_goal — nada que guardar, se recalcula cada
   // vez que se renderiza la tarjeta.
-  const weeklyGoal      = hasGoal ? c.monthly_goal! / AVG_WEEKS_PER_MONTH : null;
+  const weeklyGoal      = hasGoal && d.isCurrentPeriod ? goal! / AVG_WEEKS_PER_MONTH : null;
 
   return (
     <Link
@@ -155,13 +163,24 @@ export function ClientCard({ data: d, onHide }: { data: ClientCardData; onHide?:
 
         {SEP}
 
-        {/* ── PeriodToggle: DÍA / SEMANA ── */}
+        {/* ── Mes en curso: DÍA / SEMANA. Mes pasado o año: ventas del periodo ── */}
         <div style={{ padding: '12px 18px' }}>
-          <PeriodToggle
-            dayValue={d.daySales}
-            weekValue={d.weekSales}
-            weekDelta={d.weekDelta}
-          />
+          {d.isCurrentPeriod ? (
+            <PeriodToggle
+              dayValue={d.daySales}
+              weekValue={d.weekSales}
+              weekDelta={d.weekDelta}
+            />
+          ) : (
+            <div style={{ fontFamily: 'JetBrains Mono, monospace', fontVariantNumeric: 'tabular-nums' }}>
+              <p style={{ margin: '0 0 6px', fontSize: '0.52rem', letterSpacing: '0.12em', color: 'var(--color-text-muted)', textTransform: 'uppercase' }}>
+                {d.isAllYear ? 'Ventas del año' : 'Ventas del mes'}
+              </p>
+              <p style={{ margin: 0, fontSize: '1.35rem', fontWeight: 800, color: 'var(--color-text-primary)', lineHeight: 1, letterSpacing: '-0.03em' }}>
+                {d.monthlySales > 0 ? formatCop(d.monthlySales) : '—'}
+              </p>
+            </div>
+          )}
         </div>
 
         {SEP}
@@ -170,15 +189,21 @@ export function ClientCard({ data: d, onHide }: { data: ClientCardData; onHide?:
         <div style={{ padding: '12px 18px' }}>
           {hasGoal ? (
             <>
-              <ProgressBar current={d.monthlySales} target={c.monthly_goal!} />
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 6 }}>
-                <span style={{ fontSize: '0.56rem', color: 'var(--color-text-muted)', fontFamily: 'JetBrains Mono, monospace' }}>
-                  Meta semanal
-                </span>
-                <span style={{ fontSize: '0.6rem', fontWeight: 600, color: 'var(--color-text-secondary)', fontFamily: 'JetBrains Mono, monospace', fontVariantNumeric: 'tabular-nums' }}>
-                  {formatCop(weeklyGoal!)}
-                </span>
-              </div>
+              <ProgressBar current={d.monthlySales} target={goal!} label={d.isAllYear ? 'Meta del año' : 'Meta mensual'} />
+              {d.isCurrentPeriod ? (
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 6 }}>
+                  <span style={{ fontSize: '0.56rem', color: 'var(--color-text-muted)', fontFamily: 'JetBrains Mono, monospace' }}>
+                    Meta semanal
+                  </span>
+                  <span style={{ fontSize: '0.6rem', fontWeight: 600, color: 'var(--color-text-secondary)', fontFamily: 'JetBrains Mono, monospace', fontVariantNumeric: 'tabular-nums' }}>
+                    {formatCop(weeklyGoal!)}
+                  </span>
+                </div>
+              ) : (
+                <div style={{ marginTop: 8, fontSize: '0.64rem', fontWeight: 700, fontFamily: 'JetBrains Mono, monospace', color: goalMet ? '#22c55e' : '#ef4444' }}>
+                  {goalMet ? '✓ Cumplió la meta' : '✗ No cumplió la meta'} ({goalPct}%)
+                </div>
+              )}
             </>
           ) : (
             <span style={{ fontSize: '0.6rem', color: 'var(--color-text-muted)', fontFamily: 'JetBrains Mono, monospace' }}>
@@ -192,7 +217,7 @@ export function ClientCard({ data: d, onHide }: { data: ClientCardData; onHide?:
         {/* ── Mix inversión + stats de ads ── */}
         <div style={{ padding: '12px 18px' }}>
           <p style={{ margin: '0 0 10px', fontSize: '0.52rem', fontFamily: 'JetBrains Mono, monospace', letterSpacing: '0.12em', color: 'var(--color-text-muted)', textTransform: 'uppercase' }}>
-            Ads del mes
+            {d.isAllYear ? 'Ads del año' : 'Ads del mes'}
           </p>
           {hasAds ? (
             <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start' }}>

@@ -963,8 +963,8 @@ tbody td.tabular { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; 
   overflow: hidden;
   display: grid;
   grid-template-columns: auto auto 1fr;
-  gap: 28px;
-  padding: 22px 26px;
+  gap: 18px;
+  padding: 12px 18px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
@@ -1022,7 +1022,7 @@ tbody td.tabular { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; 
 
 .ypw-percent {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 2rem;
+  font-size: 1.25rem;
   font-weight: 700;
   color: var(--color-text-primary);
   letter-spacing: -0.03em;
@@ -1031,7 +1031,7 @@ tbody td.tabular { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; 
 
 .ypw-percent-sub {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.56rem;
+  font-size: 0.48rem;
   letter-spacing: 0.14em;
   color: var(--color-text-muted);
 }
@@ -1044,7 +1044,7 @@ tbody td.tabular { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; 
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin-bottom: 14px;
+  margin-bottom: 6px;
   font-family: 'JetBrains Mono', monospace;
 }
 
@@ -1060,7 +1060,7 @@ tbody td.tabular { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; 
 .ypw-months-grid {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  gap: 14px 16px;
+  gap: 4px 12px;
 }
 
 @media (max-width: 1100px) { .ypw-months-grid { grid-template-columns: repeat(4, 1fr); } }
@@ -1071,12 +1071,12 @@ tbody td.tabular { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; 
   .ypw-months-grid { grid-template-columns: repeat(3, 1fr); }
 }
 
-.ypw-month { padding: 6px 4px; border-radius: 8px; transition: background 200ms ease; }
+.ypw-month { padding: 2px 3px; border-radius: 8px; transition: background 200ms ease; }
 .ypw-month.is-current { background: var(--cyan-dim); }
 
 .ypw-month-label {
-  margin: 0 0 5px;
-  font-size: 0.58rem;
+  margin: 0 0 2px;
+  font-size: 0.54rem;
   font-family: 'JetBrains Mono', monospace;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1088,7 +1088,7 @@ tbody td.tabular { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; 
 .ypw-weekday-row, .ypw-days-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 3px;
+  gap: 2px;
 }
 
 .ypw-weekday-row span {
