@@ -149,9 +149,6 @@ export function MonthlyReport({ client, campaignRows, campaignByMonth, sales }: 
   const bestCampaignId = withResult.length > 1
     ? withResult.reduce((a, b) => (a.costPerResult! < b.costPerResult! ? a : b)).campaignId
     : null;
-  const worstCampaignId = withResult.length > 1
-    ? withResult.reduce((a, b) => (a.costPerResult! > b.costPerResult! ? a : b)).campaignId
-    : null;
 
   const salesTarget = salesTargets.find((t) => t.month.slice(0, 7) === activeMonth) ?? null;
   const monthSales = sales.filter((s) => s.date.startsWith(activeMonth)).reduce((sum, s) => sum + s.total_sales, 0);
@@ -294,13 +291,11 @@ export function MonthlyReport({ client, campaignRows, campaignByMonth, sales }: 
                 const result = c.messages > 0 ? c.messages : c.leads > 0 ? c.leads : c.purchases;
                 const cpr = result > 0 ? c.spend / result : null;
                 const isBest = c.campaignId === bestCampaignId;
-                const isWorst = c.campaignId === worstCampaignId;
                 return (
                   <tr key={c.campaignId || 'sin-id'}>
                     <td className="portal-campaign-name">
                       {c.campaignId ? c.campaignName : `${c.campaignName} (histórico sin ID de campaña)`}
-                      {isBest && <span style={{ marginLeft: 6, fontSize: '0.62rem', color: 'var(--success)' }}>● mejor</span>}
-                      {isWorst && <span style={{ marginLeft: 6, fontSize: '0.62rem', color: 'var(--danger)' }}>● peor</span>}
+                      {isBest && <span style={{ marginLeft: 6, fontSize: '0.62rem', color: 'var(--success)' }}>★ destacada</span>}
                     </td>
                     <td className="num-col">{formatCopExact(c.spend)}</td>
                     <td className="num-col">{formatNumber(c.reach)}</td>
