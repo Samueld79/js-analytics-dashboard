@@ -1,7 +1,7 @@
 import { forwardRef, type CSSProperties, type ReactNode } from 'react';
 import brandLogo from '../../assets/brand-logo.png';
 import type {
-  ActaContent, CotizacionContent, HistoriasContent, WorkspaceDocument,
+  ActaContent, CotizacionContent, HistoriasContent, PlanContent, WorkspaceDocument,
 } from '../../services/workspaceDocuments';
 
 // Hoja A4 para PDF. Solo colores hexadecimales y estilos en línea: html2canvas
@@ -146,10 +146,72 @@ function Cotizacion({ c }: { c: CotizacionContent }) {
   );
 }
 
+function Plan({ c }: { c: PlanContent }) {
+  const meta: CSSProperties = { fontSize: 11, color: TEXT2, marginTop: 6 };
+  return (
+    <>
+      {c.intro && <p style={{ ...p, fontSize: 13, color: INK }}>{c.intro}</p>}
+      <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: 14 }}>
+        <thead>
+          <tr>
+            <th style={{ textAlign: 'left', padding: '6px 8px', fontSize: 10.5, color: TEXT2, width: 24 }}>#</th>
+            <th style={{ textAlign: 'left', padding: '6px 8px', fontSize: 10.5, color: TEXT2 }}>Problema</th>
+            <th style={{ textAlign: 'left', padding: '6px 8px', fontSize: 10.5, color: TEXT2, width: 110 }}>Prioridad</th>
+          </tr>
+        </thead>
+        <tbody>
+          {c.problems.map((pr, i) => (
+            <tr key={i}>
+              <td style={{ padding: '6px 8px', fontSize: 12, fontWeight: 700, color: ORANGE, borderTop: `1px solid ${LINE}` }}>{i + 1}</td>
+              <td style={{ padding: '6px 8px', fontSize: 12, color: INK, borderTop: `1px solid ${LINE}` }}>{pr.title}</td>
+              <td style={{ padding: '6px 8px', fontSize: 11, color: TEAL, fontWeight: 700, borderTop: `1px solid ${LINE}` }}>{pr.priority ?? ''}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {c.problems.map((pr, i) => (
+        <div key={i} style={{ marginTop: 26, pageBreakInside: 'avoid' }}>
+          <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, borderBottom: `2px solid ${INK}`, paddingBottom: 6 }}>
+            <span style={{ fontSize: 26, fontWeight: 800, color: ORANGE }}>{i + 1}</span>
+            <span style={{ fontSize: 16, fontWeight: 700, color: INK }}>{pr.title}</span>
+          </div>
+          {pr.context && <p style={p}>{pr.context}</p>}
+          <h2 style={{ ...h2, margin: '12px 0 6px' }}>Solución</h2>
+          {pr.solution.map((x, k) => <p key={k} style={p}>• {x}</p>)}
+          <h2 style={{ ...h2, margin: '12px 0 6px' }}>Entregables</h2>
+          {pr.deliverables.map((d, k) => (
+            <Row key={k}>
+              <span style={{ color: ORANGE, fontWeight: 700 }}>☐</span>
+              <span style={{ flex: 1 }}>{d.item}</span>
+              {d.owner && <span style={{ color: TEXT2, fontSize: 11, whiteSpace: 'nowrap' }}>{d.owner}</span>}
+            </Row>
+          ))}
+          {(pr.owner || pr.decides) && (
+            <p style={meta}>
+              {pr.owner && <><strong style={{ color: INK }}>Responsable:</strong> {pr.owner}</>}
+              {pr.owner && pr.decides && '   ·   '}
+              {pr.decides && <><strong style={{ color: INK }}>Decide:</strong> {pr.decides}</>}
+            </p>
+          )}
+          {pr.needs_from_client && <p style={meta}><strong style={{ color: INK }}>Necesitamos de ustedes:</strong> {pr.needs_from_client}</p>}
+          {pr.note && <p style={meta}>{pr.note}</p>}
+        </div>
+      ))}
+      {c.needs_from_client && c.needs_from_client.length > 0 && (
+        <>
+          <h2 style={{ ...h2, borderTop: `2px solid ${INK}`, paddingTop: 14, marginTop: 28, color: INK }}>Resumen de lo que necesitamos</h2>
+          {c.needs_from_client.map((x, i) => <p key={i} style={p}>• {x}</p>)}
+        </>
+      )}
+      {c.notes && <p style={p}>{c.notes}</p>}
+    </>
+  );
+}
+
 type Props = { doc: WorkspaceDocument; clientName: string };
 
 export const DocumentSheet = forwardRef<HTMLDivElement, Props>(function DocumentSheet({ doc, clientName }, ref) {
-  const label = doc.doc_type === 'acta' ? 'ACTA SEMANAL' : doc.doc_type === 'historias' ? 'PLANEACIÓN DE HISTORIAS' : 'COTIZACIÓN';
+  const label = doc.doc_type === 'acta' ? 'ACTA SEMANAL' : doc.doc_type === 'historias' ? 'PLANEACIÓN DE HISTORIAS' : doc.doc_type === 'plan' ? 'PLAN DE SOLUCIONES' : 'COTIZACIÓN';
   return (
     <div
       ref={ref}
@@ -177,6 +239,7 @@ export const DocumentSheet = forwardRef<HTMLDivElement, Props>(function Document
       {doc.doc_type === 'acta' && <Acta c={doc.content as ActaContent} doc={doc} />}
       {doc.doc_type === 'historias' && <Historias c={doc.content as HistoriasContent} />}
       {doc.doc_type === 'cotizacion' && <Cotizacion c={doc.content as CotizacionContent} />}
+      {doc.doc_type === 'plan' && <Plan c={doc.content as PlanContent} />}
 
       <div style={{ marginTop: 34, paddingTop: 10, borderTop: `1px solid ${LINE}`, fontSize: 10, color: TEXT2, background: CREAM, display: 'flex', justifyContent: 'space-between' }}>
         <span>Growth Strategy · Medellín, Colombia</span>

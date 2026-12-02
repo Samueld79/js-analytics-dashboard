@@ -225,7 +225,7 @@ export function WorkspaceClientPage() {
       {tab === 'documentos' && (
         <div className="glass" style={card}>
           <div style={{ fontSize: '0.74rem', color: 'var(--fg-muted)', marginBottom: 12 }}>
-            Los documentos los carga Claude (acta semanal, planeación de historias y cotizaciones). Aquí los revisas, los descargas en PDF y los marcas como enviados.
+            Los documentos los carga Claude (acta semanal, planeación de historias, cotizaciones y planes de soluciones). Aquí los revisas, los descargas en PDF y los marcas como enviados.
           </div>
           {error && <p style={{ color: 'var(--danger)', fontSize: '0.78rem' }}>{error}</p>}
           {documents.length === 0 ? (
