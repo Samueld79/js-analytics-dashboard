@@ -1,6 +1,6 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Download, ExternalLink, Trash2, X } from 'lucide-react';
+import { ArrowLeft, Download, ExternalLink, Trash2, Upload, X } from 'lucide-react';
 import { ClientAvatar } from '../components/ClientAvatar';
 import { useAuth } from '../hooks/useAuth';
 import { useClients } from '../hooks/useClients';
@@ -16,6 +16,9 @@ import {
 } from '../services/workspaceChecklist';
 import {
   deleteDocument,
+  getPdfUrl,
+  uploadPdfDocument,
+  type ArchivoContent,
   DOC_STATUS_LABEL,
   DOC_TYPE_LABEL,
   setDocumentStatus,
@@ -40,6 +43,38 @@ export function WorkspaceClientPage() {
   const [openDoc, setOpenDoc] = useState<WorkspaceDocument | null>(null);
   const [downloading, setDownloading] = useState(false);
   const sheetRef = useRef<HTMLDivElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [uploading, setUploading] = useState(false);
+  const [pdfUrl, setPdfUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    setPdfUrl(null);
+    if (openDoc?.doc_type !== 'archivo') return;
+    let alive = true;
+    void getPdfUrl((openDoc.content as ArchivoContent).path).then((u) => { if (alive) setPdfUrl(u); });
+    return () => { alive = false; };
+  }, [openDoc]);
+
+  async function handleUpload(files: FileList | null) {
+    const list = Array.from(files ?? []);
+    if (list.length === 0) return;
+    setUploading(true);
+    setError(null);
+    for (const f of list) {
+      const res = await uploadPdfDocument(clientId, f);
+      if (res.error) { setError(res.error); break; }
+    }
+    setUploading(false);
+    if (fileInputRef.current) fileInputRef.current.value = '';
+    await reloadDocs();
+  }
+
+  async function handlePdfDownload(doc: WorkspaceDocument) {
+    const c = doc.content as ArchivoContent;
+    const url = await getPdfUrl(c.path, c.filename);
+    if (url) window.open(url, '_blank');
+    else setError('No se pudo generar el enlace de descarga.');
+  }
 
   const client = clients.find((c) => c.id === clientId);
   const week = currentWeekStart();
@@ -69,7 +104,7 @@ export function WorkspaceClientPage() {
 
   async function handleDocDelete(doc: WorkspaceDocument) {
     if (!window.confirm(`¿Eliminar "${doc.title}"? No se puede deshacer.`)) return;
-    const res = await deleteDocument(doc.id);
+    const res = await deleteDocument(doc.id, doc.doc_type === 'archivo' ? (doc.content as ArchivoContent).path : undefined);
     setError(res.error);
     setOpenDoc(null);
     await reloadDocs();
@@ -225,7 +260,14 @@ export function WorkspaceClientPage() {
       {tab === 'documentos' && (
         <div className="glass" style={card}>
           <div style={{ fontSize: '0.74rem', color: 'var(--fg-muted)', marginBottom: 12 }}>
-            Los documentos los carga Claude (acta semanal, planeación de historias, cotizaciones y planes de soluciones). Aquí los revisas, los descargas en PDF y los marcas como enviados.
+            Claude carga acta semanal, historias, cotizaciones, planes y guías. Aquí los revisas, los descargas en PDF y los marcas como enviados. También puedes subir PDFs.
+          </div>
+          <div style={{ marginBottom: 12 }}>
+            <input ref={fileInputRef} type="file" accept="application/pdf" multiple hidden onChange={(e) => void handleUpload(e.target.files)} />
+            <button type="button" className="btn-primary" disabled={uploading} onClick={() => fileInputRef.current?.click()} style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
+              <Upload size={14} /> {uploading ? 'Subiendo…' : 'Subir PDF'}
+            </button>
+            <span style={{ marginLeft: 10, fontSize: '0.72rem', color: 'var(--fg-muted)' }}>Briefs y otros PDF que te manda Juanca: se guardan tal cual y los descargas cuando quieras.</span>
           </div>
           {error && <p style={{ color: 'var(--danger)', fontSize: '0.78rem' }}>{error}</p>}
           {documents.length === 0 ? (
@@ -263,7 +305,7 @@ export function WorkspaceClientPage() {
           style={{ position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(10,15,20,0.62)', overflow: 'auto', padding: '24px 16px' }}
         >
           <div style={{ maxWidth: 794, margin: '0 auto 12px', display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-            <button type="button" className="btn-primary" disabled={downloading} onClick={() => void handleDownload(openDoc)} style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
+            <button type="button" className="btn-primary" disabled={downloading} onClick={() => void (openDoc.doc_type === 'archivo' ? handlePdfDownload(openDoc) : handleDownload(openDoc))} style={{ display: 'inline-flex', gap: 6, alignItems: 'center' }}>
               <Download size={14} /> {downloading ? 'Generando…' : 'Descargar PDF'}
             </button>
             {openDoc.status !== 'ready' && openDoc.status !== 'sent' && (
@@ -285,7 +327,11 @@ export function WorkspaceClientPage() {
             </button>
           </div>
           <div style={{ maxWidth: 794, margin: '0 auto', boxShadow: '0 20px 50px rgba(0,0,0,0.35)' }}>
-            <DocumentSheet ref={sheetRef} doc={openDoc} clientName={client.name} />
+            {openDoc.doc_type === 'archivo' ? (
+              pdfUrl ? <iframe title={openDoc.title} src={pdfUrl} style={{ width: '100%', height: '80vh', border: 'none', background: '#fff' }} /> : <p style={{ color: '#fff' }}>Cargando PDF…</p>
+            ) : (
+              <DocumentSheet ref={sheetRef} doc={openDoc} clientName={client.name} />
+            )}
           </div>
         </div>
       )}
