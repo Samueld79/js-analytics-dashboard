@@ -1,6 +1,6 @@
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
 
-export type DocType = 'acta' | 'historias' | 'cotizacion' | 'plan' | 'guia';
+export type DocType = 'acta' | 'historias' | 'cotizacion' | 'plan' | 'guia' | 'archivo';
 export type DocStatus = 'draft' | 'ready' | 'sent';
 
 export type ActaItem = { task: string; owner?: string; due?: string };
@@ -35,6 +35,8 @@ export type GuiaSection = {
 };
 export type GuiaContent = { intro?: string; sections: GuiaSection[]; notes?: string };
 
+export type ArchivoContent = { path: string; filename: string; size: number };
+
 export type WorkspaceDocument = {
   id: string;
   client_id: string;
@@ -42,7 +44,7 @@ export type WorkspaceDocument = {
   title: string;
   week_start: string | null;
   status: DocStatus;
-  content: ActaContent | HistoriasContent | CotizacionContent | PlanContent | GuiaContent;
+  content: ActaContent | HistoriasContent | CotizacionContent | PlanContent | GuiaContent | ArchivoContent;
   created_by: string | null;
   created_at: string;
   updated_at: string;
@@ -54,6 +56,7 @@ export const DOC_TYPE_LABEL: Record<DocType, string> = {
   cotizacion: 'Cotización',
   plan: 'Plan de soluciones',
   guia: 'Guía',
+  archivo: 'PDF',
 };
 export const DOC_STATUS_LABEL: Record<DocStatus, string> = { draft: 'Borrador', ready: 'Listo para enviar', sent: 'Enviado' };
 
@@ -74,8 +77,9 @@ export async function setDocumentStatus(id: string, status: DocStatus) {
   return { error: error?.message ?? null };
 }
 
-export async function deleteDocument(id: string) {
+export async function deleteDocument(id: string, filePath?: string) {
   if (!supabase) return { error: 'Supabase no configurado' };
+  if (filePath) await supabase.storage.from(BUCKET).remove([filePath]);
   const { error } = await supabase.from('workspace_documents').delete().eq('id', id);
   return { error: error?.message ?? null };
 }
@@ -89,4 +93,40 @@ export function subscribeDocuments(onChange: () => void): () => void {
   return () => {
     void supabase?.removeChannel(channel);
   };
+}
+
+const BUCKET = 'workspace-files';
+
+export async function uploadPdfDocument(clientId: string, file: File) {
+  if (!supabase) return { error: 'Supabase no configurado' };
+  if (file.type !== 'application/pdf') return { error: 'Solo se permiten archivos PDF.' };
+  if (file.size > 15 * 1024 * 1024) return { error: 'El PDF pesa más de 15 MB.' };
+  const safe = file.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+  const path = `${clientId}/${Date.now()}_${safe}`;
+  const up = await supabase.storage.from(BUCKET).upload(path, file, { contentType: 'application/pdf' });
+  if (up.error) return { error: up.error.message };
+  const { error } = await supabase.from('workspace_documents').insert({
+    client_id: clientId,
+    doc_type: 'archivo',
+    title: file.name.replace(/\.pdf$/i, ''),
+    status: 'draft',
+    content: { path, filename: file.name, size: file.size },
+    created_by: 'muel',
+  });
+  if (error) {
+    await supabase.storage.from(BUCKET).remove([path]);
+    return { error: error.message };
+  }
+  return { error: null };
+}
+
+export async function getPdfUrl(path: string, download?: string) {
+  if (!supabase) return null;
+  const { data } = await supabase.storage.from(BUCKET).createSignedUrl(path, 600, download ? { download } : undefined);
+  return data?.signedUrl ?? null;
+}
+
+export async function removePdfFile(path: string) {
+  if (!supabase) return;
+  await supabase.storage.from(BUCKET).remove([path]);
 }
